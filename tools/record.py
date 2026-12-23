@@ -1,7 +1,7 @@
 """Fill the generated figures on index.html and llms.txt from GitHub's record of my upstream pull requests.
 
 python3 tools/record.py render                     # rewrite the pages from data/record.json and data/contributions.json
-GITHUB_TOKEN=... python3 tools/record.py update    # fetch the record from GitHub first, then render
+python3 tools/record.py update                     # fetch the record from GitHub search first, then render
 
 Inputs:
   data/record.json         every PR opened in other people's public projects: merged, open, closed unmerged, with
@@ -22,6 +22,7 @@ import os
 import re
 import statistics
 import sys
+import time
 import urllib.parse
 import urllib.request
 from datetime import datetime
@@ -47,18 +48,20 @@ class Hold(Exception):
 # ---------- fetching ----------
 
 def rest(path):
-    """GET from GitHub's REST API. Everything read is public; the token only raises the rate limit.
-    (GraphQL search under the Actions token returned counts with no pull requests, so REST it is.)"""
+    """GET from GitHub's REST API without a token. Search under the Actions token, REST or GraphQL, returned only a
+    fraction of these public pull requests (0 of 127 merged, 47 of 210 open on 23 Dec 2026), while an anonymous
+    search returns them all. The three searches a run makes fit the anonymous limit of 10 a minute.
+    Retries once on a timeout, a server error or the rate limit."""
     headers = {"Accept": "application/vnd.github+json", "User-Agent": "workpapers-record", "X-GitHub-Api-Version": "2022-11-28"}
-    if os.environ.get("GITHUB_TOKEN"):
-        headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
-    for attempt in (1, 2):  # one retry on a timeout or server error
+    for attempt in (1, 2):
         try:
             with urllib.request.urlopen(urllib.request.Request("https://api.github.com" + path, headers=headers), timeout=60) as reply:
                 return json.load(reply)
         except (TimeoutError, OSError) as error:  # urllib's HTTP and network errors are OSErrors
-            if attempt == 2 or getattr(error, "code", 500) < 500:
+            code = getattr(error, "code", 500)
+            if attempt == 2 or code not in (403, 429) and code < 500:
                 raise
+            time.sleep(61 if code in (403, 429) else 5)
 
 
 def fetch(get=None):
