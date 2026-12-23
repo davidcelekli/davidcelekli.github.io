@@ -821,6 +821,34 @@
   "OfinTech/ofinTech-Desk#188": {
    "theme": "P",
    "kind": "feature"
+  },
+  "Ade-Adeleke/judge-checker#52": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "Ade-Adeleke/judge-checker#53": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "SeraphimSerapis/tool-eval-bench#414": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "ifixai-ai/iFixAi#478": {
+   "theme": "J",
+   "kind": "feature"
+  },
+  "FinancePy-Org/FinancePy#615": {
+   "theme": "Q",
+   "kind": "feature"
+  },
+  "DRYTRIX/TimeTracker#1121": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "DRYTRIX/TimeTracker#1122": {
+   "theme": "R",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -962,11 +990,10 @@
    "what": "A split panel looked unanimous. A setting for several judges was accepted, but only one ever ran.",
    "merged": [
     "ifixai-ai/iFixAi#472",
-    "wshobson/agents#891"
-   ],
-   "open": [
+    "wshobson/agents#891",
     "ifixai-ai/iFixAi#478"
-   ]
+   ],
+   "open": []
   },
   {
    "stage": "sum",
@@ -1058,6 +1085,7 @@
   "wealthfolio/wealthfolio": "Wealthfolio",
   "wshobson/agents": "wshobson/agents",
   "AgenticDataBench/AgenticDataBench": "AgenticDataBench",
-  "google-deepmind/gbench": "gbench"
+  "google-deepmind/gbench": "gbench",
+  "SeraphimSerapis/tool-eval-bench": "tool-eval-bench"
  }
 }
