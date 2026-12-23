@@ -11,6 +11,7 @@ on:
     paths: [data/contributions.json]
   workflow_dispatch:
 permissions:
+  actions: write  # only for the keep-alive step below
   contents: write
   issues: write
 concurrency: record
@@ -49,3 +50,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update the record: $(python3 -c 'import json; r=json.load(open("data/record.json")); print(len(r["merged"]), "merged,", len(r["open"]), "open")')" index.html llms.txt data/record.json
           git push
+      - name: Keep the daily schedule alive
+        # GitHub turns off schedules in a public repo after 60 days without activity, and this workflow only commits
+        # when the record changes. Re-enabling it through the API resets that count without a commit.
+        if: always()
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/record.yml/enable"
