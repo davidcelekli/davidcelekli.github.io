@@ -390,7 +390,8 @@
   {"pr": "we-promise/sure#6516", "created": "2026-12-16T01:09:45Z"},
   {"pr": "wealthfolio/wealthfolio#2974", "created": "2026-12-12T23:45:56Z"},
   {"pr": "wealthfolio/wealthfolio#2975", "created": "2026-12-12T23:45:58Z"},
-  {"pr": "wshobson/agents#926", "created": "2026-12-23T07:56:44Z"}
+  {"pr": "wshobson/agents#926", "created": "2026-12-23T07:56:44Z"},
+  {"pr": "wshobson/agents#927", "created": "2026-12-23T08:32:57Z"}
  ],
  "closed": [
   {"pr": "akaunting/akaunting#3467", "created": "2026-12-11T06:32:28Z", "closed": "2026-12-16T13:26:18Z"},
