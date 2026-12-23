@@ -629,6 +629,38 @@
   "ZUGFeRD/mustangproject#1387": {
    "theme": "P",
    "kind": "fix"
+  },
+  "DRYTRIX/TimeTracker#1116": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "DRYTRIX/TimeTracker#1117": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "freescout-help-desk/freescout#5996": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "melgarafael/DeskcommCRM#6911": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "melgarafael/DeskcommCRM#6912": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "espocrm/espocrm#3942": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "fatfreecrm/fat_free_crm#1820": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "AgenticDataBench/AgenticDataBench#5": {
+   "theme": "E",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -744,7 +776,8 @@
    "what": "Crashed runs were left out, so 2 passes in 10 runs showed as 100%. Failed comparisons still counted as always right or always wrong.",
    "merged": [
     "hidai25/eval-view#289",
-    "agentscope-ai/OpenJudge#295"
+    "agentscope-ai/OpenJudge#295",
+    "AgenticDataBench/AgenticDataBench#5"
    ],
    "open": [
     "ruvnet/ruflo#5424"
@@ -859,6 +892,7 @@
   "umami-software/umami": "Umami",
   "we-promise/sure": "Sure",
   "wealthfolio/wealthfolio": "Wealthfolio",
-  "wshobson/agents": "wshobson/agents"
+  "wshobson/agents": "wshobson/agents",
+  "AgenticDataBench/AgenticDataBench": "AgenticDataBench"
  }
 }
