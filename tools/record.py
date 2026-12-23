@@ -22,6 +22,7 @@ import os
 import re
 import statistics
 import sys
+import urllib.parse
 import urllib.request
 from datetime import datetime
 from pathlib import Path
@@ -35,11 +36,6 @@ AUTHOR = "davidcelekli"
 SEARCH = f"author:{AUTHOR} type:pr is:public -user:davidcelekli -user:rudycelekli -repo:espocrm/cla"
 STATES = {"merged": "is:merged", "open": "is:open", "closed": "is:closed is:unmerged"}
 HOLD = 3
-QUERY = """query($q: String!, $after: String) { search(query: $q, type: ISSUE, first: 100, after: $after) {
-  issueCount pageInfo { hasNextPage endCursor }
-  nodes { ... on PullRequest { number title createdAt mergedAt closedAt repository { nameWithOwner isPrivate } } } } }"""
-
-
 class Hold(Exception):
     """Merged PRs that nobody has classified yet."""
 
@@ -50,32 +46,38 @@ class Hold(Exception):
 
 # ---------- fetching ----------
 
-def graphql(variables):
-    body = json.dumps({"query": QUERY, "variables": variables}).encode()
-    request = urllib.request.Request("https://api.github.com/graphql", body, {
-        "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "User-Agent": "workpapers-record"})
-    with urllib.request.urlopen(request, timeout=60) as reply:
-        data = json.load(reply)
-    if data.get("errors"):
-        sys.exit(f"GitHub returned errors: {data['errors']}")
-    return data["data"]["search"]
+def rest(path):
+    """GET from GitHub's REST API. Everything read is public; the token only raises the rate limit.
+    (GraphQL search under the Actions token returned counts with no pull requests, so REST it is.)"""
+    headers = {"Accept": "application/vnd.github+json", "User-Agent": "workpapers-record", "X-GitHub-Api-Version": "2022-11-28"}
+    if os.environ.get("GITHUB_TOKEN"):
+        headers["Authorization"] = f"Bearer {os.environ['GITHUB_TOKEN']}"
+    for attempt in (1, 2):  # one retry on a timeout or server error
+        try:
+            with urllib.request.urlopen(urllib.request.Request("https://api.github.com" + path, headers=headers), timeout=60) as reply:
+                return json.load(reply)
+        except (TimeoutError, OSError) as error:  # urllib's HTTP and network errors are OSErrors
+            if attempt == 2 or getattr(error, "code", 500) < 500:
+                raise
 
 
-def fetch(search=None):
-    """{'merged'|'open'|'closed': [PR node]}, every page read, or exit."""
-    search = search or graphql
+def fetch(get=None):
+    """{'merged'|'open'|'closed': [search item]}, every page read, or exit. The query already excludes private repos."""
+    get = get or rest
     found = {}
     for state, qualifier in STATES.items():
-        nodes, after = {}, None
+        items, page = {}, 1
         while True:
-            page = search({"q": f"{SEARCH} {qualifier}", "after": after})
-            nodes.update({(n["repository"]["nameWithOwner"], n["number"]): n for n in page["nodes"] if n})
-            if not page["pageInfo"]["hasNextPage"]:
+            data = get("/search/issues?" + urllib.parse.urlencode({"q": f"{SEARCH} {qualifier}", "sort": "created", "order": "asc", "per_page": 100, "page": page}))
+            if data.get("incomplete_results"):
+                sys.exit(f"{state}: GitHub search timed out; nothing written")
+            items.update({i["html_url"]: i for i in data["items"]})
+            if len(data["items"]) < 100 or len(items) >= data["total_count"]:
                 break
-            after = page["pageInfo"]["endCursor"]
-        if len(nodes) != page["issueCount"]:
-            sys.exit(f"{state}: read {len(nodes)} of {page['issueCount']}; nothing written")
-        found[state] = [n for n in nodes.values() if not n["repository"]["isPrivate"]]
+            page += 1
+        if len(items) != data["total_count"]:
+            sys.exit(f"{state}: read {len(items)} of {data['total_count']}; nothing written")
+        found[state] = list(items.values())
     return found
 
 
@@ -84,13 +86,14 @@ def to_record(found):
     for state in STATES:
         rows = []
         for n in found[state]:
-            key = f"{n['repository']['nameWithOwner']}#{n['number']}"
+            repo = n["html_url"].split("https://github.com/", 1)[1].rsplit("/pull/", 1)[0]
+            key = f"{repo}#{n['number']}"
             titles[key] = n["title"]
-            row = {"pr": key, "created": n["createdAt"]}
+            row = {"pr": key, "created": n["created_at"]}
             if state == "merged":
-                row["merged"] = n["mergedAt"]
+                row["merged"] = n["pull_request"]["merged_at"]
             if state == "closed":
-                row["closed"] = n["closedAt"]
+                row["closed"] = n["closed_at"]
             rows.append(row)
         record[state] = sorted(rows, key=lambda r: r["pr"].lower())
     return record, titles

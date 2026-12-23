@@ -7,6 +7,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+import urllib.parse
 from datetime import date
 from pathlib import Path
 
@@ -24,7 +25,7 @@ class Sandbox(unittest.TestCase):
         (self.dir / "data").mkdir()
         for name in ("index.html", "llms.txt", "data/record.json", "data/contributions.json"):
             shutil.copy(FROZEN / Path(name).name, self.dir / name)
-        self.saved = {k: getattr(record, k) for k in ("INDEX", "LLMS", "RECORD", "DATA", "graphql")}
+        self.saved = {k: getattr(record, k) for k in ("INDEX", "LLMS", "RECORD", "DATA", "rest")}
         record.INDEX, record.LLMS = self.dir / "index.html", self.dir / "llms.txt"
         record.RECORD, record.DATA = self.dir / "data/record.json", self.dir / "data/contributions.json"
 
@@ -44,25 +45,24 @@ class Sandbox(unittest.TestCase):
 
 
 def search_from(rec, titles=None, drop_last_page=False):
-    """A stand-in for GitHub search that serves a record in pages of 100, as the API does."""
+    """A stand-in for GitHub's REST search that serves a record in pages of 100, as the API does."""
     by_state = {"is:merged": rec["merged"], "is:open": rec["open"], "is:closed is:unmerged": rec["closed"]}
 
-    def search(variables):
-        state = next(s for s in sorted(by_state, key=len, reverse=True) if variables["q"].endswith(s))
-        rows = by_state[state]
-        start = int(variables["after"] or 0)
-        page = rows[start:start + 100]
-        more = start + 100 < len(rows)
-        if drop_last_page and not more:
-            page = page[:-1]
-        nodes = []
-        for r in page:
+    def rest(path):
+        query = urllib.parse.parse_qs(urllib.parse.urlsplit(path).query)
+        q, page = query["q"][0], int(query["page"][0])
+        rows = by_state[next(s for s in sorted(by_state, key=len, reverse=True) if q.endswith(s))]
+        chunk = rows[(page - 1) * 100:page * 100]
+        if drop_last_page and page * 100 >= len(rows):
+            chunk = chunk[:-1]
+        items = []
+        for r in chunk:
             repo, number = r["pr"].split("#")
-            nodes.append({"number": int(number), "title": (titles or {}).get(r["pr"], "a title"), "createdAt": r["created"],
-                          "mergedAt": r.get("merged"), "closedAt": r.get("closed"),
-                          "repository": {"nameWithOwner": repo, "isPrivate": False}})
-        return {"issueCount": len(rows), "pageInfo": {"hasNextPage": more, "endCursor": str(start + 100)}, "nodes": nodes}
-    return search
+            items.append({"number": int(number), "title": (titles or {}).get(r["pr"], "a title"), "created_at": r["created"],
+                          "closed_at": r.get("closed") or r.get("merged"), "pull_request": {"merged_at": r.get("merged")},
+                          "html_url": f"https://github.com/{repo}/pull/{number}"})
+        return {"total_count": len(rows), "incomplete_results": False, "items": items}
+    return rest
 
 
 class TodaysPages(Sandbox):
@@ -102,7 +102,7 @@ class NewMerge(Sandbox):
 
     def test_a_merge_with_no_theme_holds_the_page_and_writes_an_issue(self):
         rec = self.add_merge()
-        record.graphql = search_from(rec, {"example-org/example#7": "Fix the totals"})
+        record.rest = search_from(rec, {"example-org/example#7": "Fix the totals"})
         before = {n: self.read(n) for n in ("index.html", "llms.txt", "data/record.json")}
         body = self.dir / "issue.md"
         self.assertEqual(record.main(["update", "--issue-body", str(body)]), record.HOLD)
@@ -117,7 +117,7 @@ class NewMerge(Sandbox):
         data = self.data()
         data["prs"]["example-org/example#7"] = {"theme": "M", "kind": "fix"}
         (self.dir / "data/contributions.json").write_text(json.dumps(data))
-        record.graphql = search_from(rec)
+        record.rest = search_from(rec)
         self.assertEqual(record.main(["update"]), 0)
         page, llms = self.read("index.html"), self.read("llms.txt")
         self.assertIn('<td class="n">124</td><td>Across 50 projects</td>', page)
@@ -137,14 +137,14 @@ class NewMerge(Sandbox):
 
 class Doubts(Sandbox):
     def test_a_short_read_from_search_writes_nothing(self):
-        record.graphql = search_from(self.rec(), drop_last_page=True)
+        record.rest = search_from(self.rec(), drop_last_page=True)
         with self.assertRaises(SystemExit):
             record.main(["update"])
 
     def test_a_merge_vanishing_from_search_writes_nothing(self):
         rec = copy.deepcopy(self.rec())
         rec["merged"] = rec["merged"][1:]
-        record.graphql = search_from(rec)
+        record.rest = search_from(rec)
         before = self.read("index.html")
         with self.assertRaises(SystemExit) as stop:
             record.main(["update"])
