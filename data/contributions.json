@@ -665,6 +665,114 @@
   "JerBouma/FinanceToolkit#1037": {
    "theme": "Q",
    "kind": "feature"
+  },
+  "hidai25/eval-view#292": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "pdovhomilja/nextcrm-app#646": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "pdovhomilja/nextcrm-app#650": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "pdovhomilja/nextcrm-app#652": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "OfinTech/ofinTech-Desk#185": {
+   "theme": "P",
+   "kind": "fix"
+  },
+  "howeyc/ledger#84": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "OfinTech/ofinTech-Desk#186": {
+   "theme": "X",
+   "kind": "feature"
+  },
+  "howeyc/ledger#85": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "AgenticDataBench/AgenticDataBench#6": {
+   "theme": "E",
+   "kind": "test"
+  },
+  "Ade-Adeleke/judge-checker#49": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "Ade-Adeleke/judge-checker#50": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "FinancePy-Org/FinancePy#611": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "wshobson/agents#926": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "DRYTRIX/TimeTracker#1119": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "freescout-help-desk/freescout#5997": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "wshobson/agents#927": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "melgarafael/DeskcommCRM#6916": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "pigontech/inkvoice#94": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "DRYTRIX/TimeTracker#1120": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "pdovhomilja/nextcrm-app#655": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "moov-io/ach#2115": {
+   "theme": "P",
+   "kind": "fix"
+  },
+  "espocrm/espocrm#3944": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "JerBouma/FinanceToolkit#1042": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "melgarafael/DeskcommCRM#6930": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "Ade-Adeleke/judge-checker#51": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "JerBouma/FinanceToolkit#1045": {
+   "theme": "Q",
+   "kind": "feature"
+  },
+  "JerBouma/FinanceToolkit#1048": {
+   "theme": "Q",
+   "kind": "feature"
   }
  },
  "stages": [
@@ -731,7 +839,8 @@
    "what": "Asked for 0 to 10, the judge said 85 and it was stored as 0.84. \"NaN\" and 85/10 were graded as passes.",
    "merged": [
     "comet-ml/opik#10427",
-    "MigoXLab/dingo#563"
+    "MigoXLab/dingo#563",
+    "hidai25/eval-view#292"
    ],
    "open": [
     "truera/trulens#3191"
@@ -819,7 +928,8 @@
     "rhesis-ai/rhesis#3529",
     "comet-ml/opik#10527",
     "OfinTech/ofinTech-Desk#179",
-    "dgunning/edgartools#2168"
+    "dgunning/edgartools#2168",
+    "wshobson/agents#927"
    ],
    "open": []
   },
