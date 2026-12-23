@@ -1,6 +1,6 @@
 # David M. Celekli: workpapers
 
-> The method behind David M. Celekli's upstream open-source fixes, RevOps wiki, agent skills and evals. Revenue operations leader, more than 14 years. Figures as of 22 December 2026.
+> The method behind David M. Celekli's upstream open-source fixes, RevOps wiki, agent skills and evals. Revenue operations leader, more than 14 years. Figures as of 23 December 2026.
 
 Career and results: https://davidcelekli.com
 Every merged upstream fix, one line each: https://github.com/davidcelekli
@@ -11,10 +11,10 @@ LinkedIn: https://www.linkedin.com/in/davidmcelekli
 Eval method: Gradia (https://www.gradiahq.com), the evaluation framework by Rudy Celekli that David collaborates on. Used for dataset checks and judge-agreement statistics; no Gradia code is in the public repositories or upstream pull requests.
 
 ## A. Upstream fixes
-- 367 pull requests opened 10-22 Dec 2026; 131 merged across 52 projects; 13 closed unmerged; 223 open. 91% of decided PRs merged; median time to merge 16.1 hours.
+- 383 pull requests opened 10-23 Dec 2026; 133 merged across 52 projects; 13 closed unmerged; 237 open. 91% of decided PRs merged; median time to merge 14.2 hours.
 - Gate before any code: active repo, recent outsider merges, a confirmed unclaimed bug, contributing guide, licence-agreement terms and AI policy read.
 - Every PR: reproduce first, a test that fails before the fix, values checked by hand where possible, one focused change per project, written fresh, untested parts stated, AI assistance disclosed per project rules.
-- Themes: AI-judge output 24, eval harnesses 18, AI assistants in finance/CRM apps 7, money arithmetic 19, dates and time zones 12, revenue lifecycle 20, quant and statistics 9, payment files and data contracts 7, report tests 4, product 11.
+- Themes: AI-judge output 24, eval harnesses 18, AI assistants in finance/CRM apps 7, money arithmetic 19, dates and time zones 12, revenue lifecycle 22, quant and statistics 9, payment files and data contracts 7, report tests 4, product 11.
 
 ## B. AI-judge failure modes (merged fixes in 16 projects)
 Judge error became a score; failed reply counted as a pass; unreadable reply got a middle score; off-scale score accepted; reply misread; judge's arithmetic trusted; rounding landed on a threshold; failures dropped from the denominator; baseline used the wrong weights; judge disagreement hidden; small sample shown as certain; setting ignored without warning; judge never checked against people; guard test stopped checking.
