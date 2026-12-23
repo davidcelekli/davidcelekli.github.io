@@ -298,6 +298,10 @@
    "theme": "A",
    "kind": "fix"
   },
+  "google-deepmind/gbench#130": {
+   "theme": "E",
+   "kind": "fix"
+  },
   "google-deepmind/gbench#131": {
    "theme": "E",
    "kind": "fix"
@@ -321,6 +325,10 @@
   "howeyc/ledger#82": {
    "theme": "M",
    "kind": "fix"
+  },
+  "howeyc/ledger#83": {
+   "theme": "X",
+   "kind": "feature"
   },
   "ifixai-ai/iFixAi#472": {
    "theme": "J",
