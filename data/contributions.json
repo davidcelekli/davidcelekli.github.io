@@ -661,6 +661,10 @@
   "AgenticDataBench/AgenticDataBench#5": {
    "theme": "E",
    "kind": "fix"
+  },
+  "JerBouma/FinanceToolkit#1037": {
+   "theme": "Q",
+   "kind": "feature"
   }
  },
  "stages": [
