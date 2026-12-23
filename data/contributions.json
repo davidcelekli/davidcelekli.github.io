@@ -318,6 +318,10 @@
    "theme": "X",
    "kind": "fix"
   },
+  "howeyc/ledger#82": {
+   "theme": "M",
+   "kind": "fix"
+  },
   "ifixai-ai/iFixAi#472": {
    "theme": "J",
    "kind": "feature"
