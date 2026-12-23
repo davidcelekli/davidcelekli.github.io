@@ -1,0 +1,824 @@
+{
+ "_about": "Hand-kept data behind the generated figures on index.html and llms.txt. tools/record.py reads it with data/record.json. Every merged PR needs a theme and a kind before the page updates.",
+ "themes": [
+  {
+   "id": "J",
+   "name": "AI-judge output and score aggregation",
+   "short": "AI-judge output",
+   "examples": [
+    "agentscope-ai/OpenJudge#296",
+    "comet-ml/opik#10427"
+   ]
+  },
+  {
+   "id": "E",
+   "name": "Eval harnesses, golden sets, repeat runs",
+   "short": "eval harnesses",
+   "examples": [
+    "hidai25/eval-view#289",
+    "OfinTech/ofinTech-Desk#179"
+   ]
+  },
+  {
+   "id": "A",
+   "name": "AI assistants in finance and CRM apps",
+   "short": "AI assistants in finance/CRM apps",
+   "examples": [
+    "we-promise/sure#6499",
+    "wealthfolio/wealthfolio#2973"
+   ]
+  },
+  {
+   "id": "M",
+   "name": "Money arithmetic",
+   "short": "money arithmetic",
+   "examples": [
+    "actualbudget/actual#9945",
+    "invoiceninja/invoiceninja#13609"
+   ]
+  },
+  {
+   "id": "D",
+   "name": "Dates, time zones, period edges",
+   "short": "dates and time zones",
+   "examples": [
+    "Countly/countly-server#8349",
+    "espocrm/espocrm#3930"
+   ]
+  },
+  {
+   "id": "R",
+   "name": "Revenue lifecycle: deals, forecasts, quotes, overdue",
+   "short": "revenue lifecycle",
+   "examples": [
+    "ever-co/gauzy#12450",
+    "pdovhomilja/nextcrm-app#620"
+   ]
+  },
+  {
+   "id": "Q",
+   "name": "Quant models and statistics",
+   "short": "quant and statistics",
+   "examples": [
+    "FinancePy-Org/FinancePy#567",
+    "maks-sh/scikit-uplift#303"
+   ]
+  },
+  {
+   "id": "P",
+   "name": "Payment files and data contracts",
+   "short": "payment files and data contracts",
+   "examples": [
+    "moov-io/ach#2056",
+    "datacontract/datacontract-cli#1923"
+   ]
+  },
+  {
+   "id": "T",
+   "name": "Report tests in finance and analytics apps",
+   "short": "report tests",
+   "examples": [
+    "umami-software/umami#4886",
+    "akaunting/akaunting#3466"
+   ]
+  },
+  {
+   "id": "X",
+   "name": "Product fixes and features",
+   "short": "product",
+   "examples": [
+    "freescout-help-desk/freescout#5951",
+    "cube-js/cube#13449"
+   ]
+  }
+ ],
+ "kinds": [
+  "fix",
+  "feature",
+  "test"
+ ],
+ "prs": {
+  "actualbudget/actual#9945": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "agentscope-ai/OpenJudge#295": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "agentscope-ai/OpenJudge#296": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "akaunting/akaunting#3465": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "akaunting/akaunting#3466": {
+   "theme": "T",
+   "kind": "test"
+  },
+  "akaunting/akaunting#3468": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "Asymptote-Labs/agent-beacon#1871": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "bigcapitalhq/bigcapital#1842": {
+   "theme": "T",
+   "kind": "test"
+  },
+  "comet-ml/opik#10314": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "comet-ml/opik#10427": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "comet-ml/opik#10527": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "comet-ml/opik#10537": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "comet-ml/opik#10558": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "coreyhaines31/marketingskills#1177": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "coreyhaines31/marketingskills#1178": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "Countly/countly-server#8349": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "Countly/countly-server#8368": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "cube-js/cube#13449": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "datacontract/datacontract-cli#1923": {
+   "theme": "P",
+   "kind": "fix"
+  },
+  "dgunning/edgartools#2146": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "dgunning/edgartools#2168": {
+   "theme": "J",
+   "kind": "feature"
+  },
+  "Dolibarr/dolibarr#44269": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "Dolibarr/dolibarr#44555": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "Dolibarr/dolibarr#44566": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "Dolibarr/dolibarr#44567": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "Dolibarr/dolibarr#44608": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "DRYTRIX/TimeTracker#1087": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "DRYTRIX/TimeTracker#1088": {
+   "theme": "A",
+   "kind": "fix"
+  },
+  "DRYTRIX/TimeTracker#1094": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "DRYTRIX/TimeTracker#1099": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "DRYTRIX/TimeTracker#1100": {
+   "theme": "D",
+   "kind": "test"
+  },
+  "dynamiq-ai/dynamiq#1232": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "dynamiq-ai/dynamiq#1240": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "dynamiq-ai/dynamiq#1241": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "espocrm/espocrm#3920": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "espocrm/espocrm#3930": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "ever-co/gauzy#12450": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "FinancePy-Org/FinancePy#562": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "FinancePy-Org/FinancePy#567": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "FinancePy-Org/FinancePy#572": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "FinancePy-Org/FinancePy#574": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "FinancePy-Org/FinancePy#582": {
+   "theme": "Q",
+   "kind": "test"
+  },
+  "FinancePy-Org/FinancePy#599": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "FOSSBilling/FOSSBilling#4806": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "freescout-help-desk/freescout#5951": {
+   "theme": "X",
+   "kind": "feature"
+  },
+  "freescout-help-desk/freescout#5964": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "freescout-help-desk/freescout#5965": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "freescout-help-desk/freescout#5972": {
+   "theme": "X",
+   "kind": "feature"
+  },
+  "ghostfolio/ghostfolio#8582": {
+   "theme": "A",
+   "kind": "fix"
+  },
+  "hidai25/eval-view#289": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "hidai25/eval-view#290": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "ifixai-ai/iFixAi#472": {
+   "theme": "J",
+   "kind": "feature"
+  },
+  "invoiceninja/invoiceninja#13588": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "invoiceninja/invoiceninja#13591": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "invoiceninja/invoiceninja#13606": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "invoiceninja/invoiceninja#13609": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "kittendevv/Invio#212": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "laravel/cashier-stripe#1898": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "laravel/cashier-stripe#1902": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "maks-sh/scikit-uplift#303": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "marmelab/atomic-crm#456": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "mautic/mautic#18590": {
+   "theme": "T",
+   "kind": "test"
+  },
+  "melgarafael/DeskcommCRM#6360": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "melgarafael/DeskcommCRM#6469": {
+   "theme": "E",
+   "kind": "test"
+  },
+  "melgarafael/DeskcommCRM#6471": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "melgarafael/DeskcommCRM#6573": {
+   "theme": "E",
+   "kind": "test"
+  },
+  "melgarafael/DeskcommCRM#6588": {
+   "theme": "E",
+   "kind": "test"
+  },
+  "melgarafael/DeskcommCRM#6597": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "melgarafael/DeskcommCRM#6628": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "melgarafael/DeskcommCRM#6640": {
+   "theme": "E",
+   "kind": "test"
+  },
+  "melgarafael/DeskcommCRM#6643": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "melgarafael/DeskcommCRM#6672": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "MigoXLab/dingo#563": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "MigoXLab/dingo#564": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "MigoXLab/dingo#565": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "MigoXLab/dingo#566": {
+   "theme": "J",
+   "kind": "feature"
+  },
+  "monicahq/monica#8196": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "monicahq/monica#8197": {
+   "theme": "D",
+   "kind": "test"
+  },
+  "monicahq/monica#8198": {
+   "theme": "X",
+   "kind": "feature"
+  },
+  "moov-io/ach#2056": {
+   "theme": "P",
+   "kind": "fix"
+  },
+  "moov-io/ach#2057": {
+   "theme": "P",
+   "kind": "test"
+  },
+  "moov-io/ach#2058": {
+   "theme": "P",
+   "kind": "feature"
+  },
+  "moov-io/ach#2085": {
+   "theme": "P",
+   "kind": "fix"
+  },
+  "moov-io/ach#2086": {
+   "theme": "P",
+   "kind": "feature"
+  },
+  "NVIDIA/AutoFA#73": {
+   "theme": "E",
+   "kind": "test"
+  },
+  "NVIDIA/SkillEvaluator#1157": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "NVIDIA/SkillEvaluator#1158": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "NVIDIA/SkillEvaluator#1159": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "NVIDIA/SkillEvaluator#1166": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "OfinTech/ofinTech-Desk#157": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "OfinTech/ofinTech-Desk#174": {
+   "theme": "E",
+   "kind": "test"
+  },
+  "OfinTech/ofinTech-Desk#178": {
+   "theme": "A",
+   "kind": "feature"
+  },
+  "OfinTech/ofinTech-Desk#179": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "OfinTech/ofinTech-Desk#180": {
+   "theme": "A",
+   "kind": "feature"
+  },
+  "Openpanel-dev/openpanel#707": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "opensourcepos/opensourcepos#4928": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "oumi-ai/oumi#2816": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "pdovhomilja/nextcrm-app#620": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "pdovhomilja/nextcrm-app#635": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "pdovhomilja/nextcrm-app#636": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "pdovhomilja/nextcrm-app#639": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "pdovhomilja/nextcrm-app#643": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "pigontech/inkvoice#78": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "pigontech/inkvoice#82": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "piratuks/invoice-builder#394": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "piratuks/invoice-builder#396": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "portfolio-performance/portfolio#6501": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "portfolio-performance/portfolio#6503": {
+   "theme": "Q",
+   "kind": "test"
+  },
+  "rhesis-ai/rhesis#3529": {
+   "theme": "J",
+   "kind": "feature"
+  },
+  "rhesis-ai/rhesis#3550": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "rhesis-ai/rhesis#3554": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "rhesis-ai/rhesis#3585": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "securo-finance/securo#2514": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "securo-finance/securo#2628": {
+   "theme": "M",
+   "kind": "feature"
+  },
+  "umami-software/umami#4886": {
+   "theme": "T",
+   "kind": "test"
+  },
+  "we-promise/sure#6406": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "we-promise/sure#6407": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "we-promise/sure#6499": {
+   "theme": "A",
+   "kind": "fix"
+  },
+  "wealthfolio/wealthfolio#2973": {
+   "theme": "A",
+   "kind": "fix"
+  },
+  "wshobson/agents#878": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "wshobson/agents#891": {
+   "theme": "J",
+   "kind": "feature"
+  },
+  "ZUGFeRD/mustangproject#1386": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "ZUGFeRD/mustangproject#1387": {
+   "theme": "P",
+   "kind": "fix"
+  }
+ },
+ "stages": [
+  {
+   "id": "call",
+   "name": "Calling the judge"
+  },
+  {
+   "id": "read",
+   "name": "Reading the reply"
+  },
+  {
+   "id": "sum",
+   "name": "Adding it up"
+  },
+  {
+   "id": "check",
+   "name": "Checking the checker"
+  }
+ ],
+ "judge_modes": [
+  {
+   "stage": "call",
+   "name": "A judge error became a score",
+   "short": "judge error became a score",
+   "what": "A timeout was scored 0, the same as the worst verdict, so a network fault looked like a bad agent. A skipped question was averaged in as 0.",
+   "merged": [
+    "agentscope-ai/OpenJudge#296",
+    "Asymptote-Labs/agent-beacon#1871",
+    "NVIDIA/AutoFA#73"
+   ],
+   "open": [
+    "Giskard-AI/giskard-oss#3052"
+   ]
+  },
+  {
+   "stage": "call",
+   "name": "A failed reply counted as a pass",
+   "short": "failed reply counted as a pass",
+   "what": "The judge failed, and the record still passed in the summary, or the metric reported success.",
+   "merged": [
+    "MigoXLab/dingo#564",
+    "rhesis-ai/rhesis#3550"
+   ],
+   "open": [
+    "hidai25/eval-view#293"
+   ]
+  },
+  {
+   "stage": "read",
+   "name": "An unreadable reply got a middle score",
+   "short": "unreadable reply got a middle score",
+   "what": "A reply that couldn't be parsed was scored 3 out of 5, and could decide an A/B comparison, or was counted as a \"No\".",
+   "merged": [
+    "dgunning/edgartools#2146",
+    "oumi-ai/oumi#2816"
+   ],
+   "open": []
+  },
+  {
+   "stage": "read",
+   "name": "An off-scale score was accepted",
+   "short": "off-scale score accepted",
+   "what": "Asked for 0 to 10, the judge said 85 and it was stored as 0.84. \"NaN\" and 85/10 were graded as passes.",
+   "merged": [
+    "comet-ml/opik#10427",
+    "MigoXLab/dingo#563"
+   ],
+   "open": [
+    "truera/trulens#3191"
+   ]
+  },
+  {
+   "stage": "read",
+   "name": "The reply was misread",
+   "short": "reply misread",
+   "what": "\"Lost, not won\" was recorded as won. A one-line risk was split into one risk per letter. A <code>null</code> list crashed three evaluators.",
+   "merged": [
+    "melgarafael/DeskcommCRM#6643",
+    "DRYTRIX/TimeTracker#1088",
+    "dynamiq-ai/dynamiq#1241"
+   ],
+   "open": [
+    "Agenta-AI/agenta#9011"
+   ]
+  },
+  {
+   "stage": "read",
+   "name": "The judge's own arithmetic was trusted",
+   "short": "judge's arithmetic trusted",
+   "what": "A difficulty score copied the judge's total even when its sum was wrong. It's now worked out from the three ratings.",
+   "merged": [
+    "MigoXLab/dingo#565"
+   ],
+   "open": []
+  },
+  {
+   "stage": "sum",
+   "name": "Rounding landed on the threshold",
+   "short": "rounding landed on a threshold",
+   "what": "A perfect 10/10 failed about 1 time in 100 on float error. A report said \"0.40, FAIL, below the 0.40 threshold\" for 0.3958.",
+   "merged": [
+    "comet-ml/opik#10537",
+    "NVIDIA/SkillEvaluator#1159",
+    "comet-ml/opik#10558"
+   ],
+   "open": []
+  },
+  {
+   "stage": "sum",
+   "name": "Failures dropped from the denominator",
+   "short": "failures dropped from the denominator",
+   "what": "Crashed runs were left out, so 2 passes in 10 runs showed as 100%. Failed comparisons still counted as always right or always wrong.",
+   "merged": [
+    "hidai25/eval-view#289",
+    "agentscope-ai/OpenJudge#295"
+   ],
+   "open": [
+    "ruvnet/ruflo#5424"
+   ]
+  },
+  {
+   "stage": "sum",
+   "name": "The baseline used the wrong weights",
+   "short": "baseline used the wrong weights",
+   "what": "With and without a skill were scored on different checks, and the baseline came out as 1.4 on a 0-to-1 scale.",
+   "merged": [
+    "NVIDIA/SkillEvaluator#1157"
+   ],
+   "open": []
+  },
+  {
+   "stage": "sum",
+   "name": "Judge disagreement was hidden",
+   "short": "judge disagreement hidden",
+   "what": "A split panel looked unanimous. A setting for several judges was accepted, but only one ever ran.",
+   "merged": [
+    "ifixai-ai/iFixAi#472",
+    "wshobson/agents#891"
+   ],
+   "open": [
+    "ifixai-ai/iFixAi#478"
+   ]
+  },
+  {
+   "stage": "sum",
+   "name": "A small sample shown as certain",
+   "short": "small sample shown as certain",
+   "what": "One accepted case out of one showed as a green 100%. A score change wasn't tested against chance. One run hid a flaky agent.",
+   "merged": [
+    "rhesis-ai/rhesis#3529",
+    "comet-ml/opik#10527",
+    "OfinTech/ofinTech-Desk#179",
+    "dgunning/edgartools#2168"
+   ],
+   "open": []
+  },
+  {
+   "stage": "check",
+   "name": "A setting was ignored without warning",
+   "short": "setting ignored without warning",
+   "what": "Window size 0 scored an empty conversation. A mode spelled \"PRECISION\" scored every answer 0. A text-similarity score read only the first sentence.",
+   "merged": [
+    "comet-ml/opik#10314",
+    "dynamiq-ai/dynamiq#1240",
+    "dynamiq-ai/dynamiq#1232"
+   ],
+   "open": []
+  },
+  {
+   "stage": "check",
+   "name": "The judge was never checked against people",
+   "short": "judge never checked against people",
+   "what": "No measure of agreement with human labels, wrong passes or wrong fails. Golden sets now replace grading by a second model.",
+   "merged": [
+    "MigoXLab/dingo#566",
+    "melgarafael/DeskcommCRM#6640",
+    "melgarafael/DeskcommCRM#6672"
+   ],
+   "open": []
+  },
+  {
+   "stage": "check",
+   "name": "A guard test stopped checking",
+   "short": "guard test stopped checking",
+   "what": "A test meant to keep one workspace out of another's data had lost its check, and still passed.",
+   "merged": [
+    "OfinTech/ofinTech-Desk#174"
+   ],
+   "open": [
+    "Asymptote-Labs/agent-beacon#1876"
+   ]
+  }
+ ],
+ "labels": {
+  "actualbudget/actual": "Actual",
+  "Agenta-AI/agenta": "Agenta",
+  "agentscope-ai/OpenJudge": "OpenJudge",
+  "akaunting/akaunting": "Akaunting",
+  "Asymptote-Labs/agent-beacon": "Agent Beacon",
+  "comet-ml/opik": "Opik",
+  "Countly/countly-server": "Countly",
+  "cube-js/cube": "Cube",
+  "datacontract/datacontract-cli": "datacontract",
+  "dgunning/edgartools": "EdgarTools",
+  "DRYTRIX/TimeTracker": "TimeTracker",
+  "dynamiq-ai/dynamiq": "Dynamiq",
+  "espocrm/espocrm": "EspoCRM",
+  "ever-co/gauzy": "Gauzy",
+  "FinancePy-Org/FinancePy": "FinancePy",
+  "freescout-help-desk/freescout": "FreeScout",
+  "Giskard-AI/giskard-oss": "Giskard",
+  "hidai25/eval-view": "EvalView",
+  "ifixai-ai/iFixAi": "iFixAi",
+  "invoiceninja/invoiceninja": "Invoice Ninja",
+  "maks-sh/scikit-uplift": "scikit-uplift",
+  "melgarafael/DeskcommCRM": "DeskcommCRM",
+  "MigoXLab/dingo": "Dingo",
+  "moov-io/ach": "moov ACH",
+  "NVIDIA/AutoFA": "AutoFA",
+  "NVIDIA/SkillEvaluator": "SkillEvaluator",
+  "OfinTech/ofinTech-Desk": "ofinTech",
+  "oumi-ai/oumi": "Oumi",
+  "pdovhomilja/nextcrm-app": "NextCRM",
+  "rhesis-ai/rhesis": "Rhesis",
+  "ruvnet/ruflo": "Ruflo",
+  "truera/trulens": "TruLens",
+  "umami-software/umami": "Umami",
+  "we-promise/sure": "Sure",
+  "wealthfolio/wealthfolio": "Wealthfolio",
+  "wshobson/agents": "wshobson/agents"
+ }
+}

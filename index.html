@@ -75,16 +75,16 @@
     </div>
 
     <aside class="index" aria-labelledby="index-title">
-      <header><strong id="index-title">Index of workpapers</strong><span>Figures as of 22 Dec 2026</span></header>
+      <header><strong id="index-title">Index of workpapers</strong><span>Figures as of <!--g:asof-->22 Dec 2026<!--/g:asof--></span></header>
       <ol>
-        <li><a class="row" href="#upstream"><span class="r">A</span><span class="t">Picking and proving upstream fixes<span class="s">The gate, the procedure, the record</span></span><span class="f">91% merged</span></a></li>
-        <li><a class="row" href="#judges"><span class="r">B</span><span class="t">When the AI judge is wrong<span class="s">A failure catalogue built from merged fixes</span></span><span class="f">14 modes</span></a></li>
+        <li><a class="row" href="#upstream"><span class="r">A</span><span class="t">Picking and proving upstream fixes<span class="s">The gate, the procedure, the record</span></span><span class="f"><!--g:decided_pct-->91%<!--/g:decided_pct--> merged</span></a></li>
+        <li><a class="row" href="#judges"><span class="r">B</span><span class="t">When the AI judge is wrong<span class="s">A failure catalogue built from merged fixes</span></span><span class="f"><!--g:modes-->14<!--/g:modes--> modes</span></a></li>
         <li><a class="row" href="#wiki"><span class="r">C</span><span class="t">The RevOps wiki<span class="s">A graph agents can walk, with sourced claims</span></span><span class="f">588 notes</span></a></li>
         <li><a class="row" href="#skills"><span class="r">D</span><span class="t">The agent skills<span class="s">What they refuse to guess, and how they're tested</span></span><span class="f">5,056 tests</span></a></li>
         <li><a class="row" href="#evals"><span class="r">E</span><span class="t">The evals<span class="s">Four layers, every round, including the misses</span></span><span class="f">4 rounds</span></a></li>
         <li><a class="row" href="#roadmap"><span class="r">F</span><span class="t">Roadmap<span class="s">Harbor tasks on RevBench-style environments</span></span><span class="f">Not built</span></a></li>
       </ol>
-      <footer>Merge figures: GitHub search, 22 Dec 2026, excluding my own and collaborators' repositories.</footer>
+      <footer>Merge figures: GitHub search, <!--g:asof-->22 Dec 2026<!--/g:asof-->, excluding my own and collaborators' repositories.</footer>
     </aside>
   </div>
 </section>
@@ -95,7 +95,7 @@
     <div class="margin"><span class="ref">W/P A</span><span class="meta">Upstream</span><span class="meta">Source: GitHub search, PR bodies</span></div>
     <div class="sheet-body">
       <h2 id="a-title">Picking and proving upstream fixes</h2>
-      <p class="signoff"><span>340 PRs opened, 10–22 Dec 2026</span><span>123 merged across 49 projects</span></p>
+      <p class="signoff"><span><!--g:opened-->345<!--/g:opened--> PRs opened, <!--g:opened_range-->10–22 Dec 2026<!--/g:opened_range--></span><span><!--g:merged-->125<!--/g:merged--> merged across <!--g:merged_projects-->50<!--/g:merged_projects--> projects</span></p>
       <div class="prose">
         <p class="lede">Most wrong numbers in business software aren't crashes. A report adds euros to yen, a forecast counts deals that already closed, an AI judge times out and the agent gets a zero. Nobody notices, because the output looks like a number. I go looking for those.</p>
         <p>The full list of merged fixes, one plain sentence each, is on my <a href="https://github.com/davidcelekli">GitHub profile</a>. This workpaper covers what that list can't: how a target gets picked, what every pull request has to show before it's opened, and what the record looks like in aggregate.</p>
@@ -109,47 +109,47 @@
       <h3>The procedure: what every pull request shows</h3>
       <ol class="procedure">
         <li><div><strong>Reproduce it first</strong><p>Find the input that gives the wrong number, on the project's own main branch, before touching the code.</p></div></li>
-        <li><div><strong>A test that fails before the fix</strong><p>At least 55 of the 123 merged descriptions show the new test failing on the old code <a class="tml" href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Amerged%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests" aria-label="Source: merged pull requests on GitHub"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a>. The count is a keyword lower bound, so the real number is higher.</p></div></li>
+        <li><div><strong>A test that fails before the fix</strong><p>At least 55 of the <!--g:merged-->125<!--/g:merged--> merged descriptions show the new test failing on the old code <a class="tml" href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Amerged%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests" aria-label="Source: merged pull requests on GitHub"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a>. The count is a keyword lower bound, so the real number is higher.</p></div></li>
         <li><div><strong>Check against numbers worked by hand</strong><p>At least 43 compare the result with values worked out independently, such as option sensitivities against central differences of the price across 3,200 cases in <a href="https://github.com/FinancePy-Org/FinancePy/pull/582">FinancePy #582</a>, or ACH control totals summed by hand in <a href="https://github.com/moov-io/ach/pull/2057">moov ACH #2057</a>.</p></div></li>
-        <li><div><strong>One focused change per project, then follow-ups</strong><p>19 of the 49 projects with a merge have exactly one. Where a project got several, the later ones built on what the maintainers had already accepted or asked for.</p></div></li>
+        <li><div><strong>One focused change per project, then follow-ups</strong><p><!--g:single_merge_projects-->19<!--/g:single_merge_projects--> of the <!--g:merged_projects-->50<!--/g:merged_projects--> projects with a merge have exactly one. Where a project got several, the later ones built on what the maintainers had already accepted or asked for.</p></div></li>
         <li><div><strong>Written fresh, in the project's own style</strong><p>No code carried between repositories. Sign-offs where a project requires them, and the maintainer's language where they write in it.</p></div></li>
         <li><div><strong>Say what wasn't run</strong><p>Descriptions list the tests run, what couldn't run locally and why, and anything that already fails the same way on main.</p></div></li>
-        <li><div><strong>Disclose the tools</strong><p>At least 106 of 123 merged descriptions state AI assistance in the form each project asks for. Where a project forbids that line, its rule wins.</p></div></li>
+        <li><div><strong>Disclose the tools</strong><p>At least 106 of <!--g:merged-->125<!--/g:merged--> merged descriptions state AI assistance in the form each project asks for. Where a project forbids that line, its rule wins.</p></div></li>
       </ol>
 
       <div class="schedule-wrap">
         <table>
-          <caption>Schedule A-1 · Merged pull requests by what was wrong<small>Each PR counted once under its main theme · 123 in total · 22 Dec 2026</small></caption>
+          <caption>Schedule A-1 · Merged pull requests by what was wrong<small>Each PR counted once under its main theme · <!--g:merged-->125<!--/g:merged--> in total · <!--g:asof-->22 Dec 2026<!--/g:asof--></small></caption>
           <thead><tr><th scope="col">Theme</th><th scope="col" class="n">PRs</th><th scope="col" class="n">Projects</th><th scope="col">Examples</th></tr></thead>
-          <tbody>
+          <tbody><!--g:a1_rows-->
             <tr><th scope="row">AI-judge output and score aggregation</th><td class="n">24</td><td class="n">12</td><td><a class="pr" href="https://github.com/agentscope-ai/OpenJudge/pull/296">OpenJudge #296</a><a class="pr" href="https://github.com/comet-ml/opik/pull/10427">Opik #10427</a></td></tr>
             <tr><th scope="row">Eval harnesses, golden sets, repeat runs</th><td class="n">15</td><td class="n">8</td><td><a class="pr" href="https://github.com/hidai25/eval-view/pull/289">EvalView #289</a><a class="pr" href="https://github.com/OfinTech/ofinTech-Desk/pull/179">ofinTech #179</a></td></tr>
             <tr><th scope="row">AI assistants in finance and CRM apps</th><td class="n">6</td><td class="n">5</td><td><a class="pr" href="https://github.com/we-promise/sure/pull/6499">Sure #6499</a><a class="pr" href="https://github.com/wealthfolio/wealthfolio/pull/2973">Wealthfolio #2973</a></td></tr>
-            <tr><th scope="row">Money arithmetic</th><td class="n">19</td><td class="n">13</td><td><a class="pr" href="https://github.com/actualbudget/actual/pull/9945">Actual #9945</a><a class="pr" href="https://github.com/invoiceninja/invoiceninja/pull/13609">Invoice Ninja #13609</a></td></tr>
+            <tr><th scope="row">Money arithmetic</th><td class="n">20</td><td class="n">14</td><td><a class="pr" href="https://github.com/actualbudget/actual/pull/9945">Actual #9945</a><a class="pr" href="https://github.com/invoiceninja/invoiceninja/pull/13609">Invoice Ninja #13609</a></td></tr>
             <tr><th scope="row">Dates, time zones, period edges</th><td class="n">10</td><td class="n">8</td><td><a class="pr" href="https://github.com/Countly/countly-server/pull/8349">Countly #8349</a><a class="pr" href="https://github.com/espocrm/espocrm/pull/3930">EspoCRM #3930</a></td></tr>
             <tr><th scope="row">Revenue lifecycle: deals, forecasts, quotes, overdue</th><td class="n">21</td><td class="n">12</td><td><a class="pr" href="https://github.com/ever-co/gauzy/pull/12450">Gauzy #12450</a><a class="pr" href="https://github.com/pdovhomilja/nextcrm-app/pull/620">NextCRM #620</a></td></tr>
             <tr><th scope="row">Quant models and statistics</th><td class="n">9</td><td class="n">4</td><td><a class="pr" href="https://github.com/FinancePy-Org/FinancePy/pull/567">FinancePy #567</a><a class="pr" href="https://github.com/maks-sh/scikit-uplift/pull/303">scikit-uplift #303</a></td></tr>
             <tr><th scope="row">Payment files and data contracts</th><td class="n">7</td><td class="n">3</td><td><a class="pr" href="https://github.com/moov-io/ach/pull/2056">moov ACH #2056</a><a class="pr" href="https://github.com/datacontract/datacontract-cli/pull/1923">datacontract #1923</a></td></tr>
             <tr><th scope="row">Report tests in finance and analytics apps</th><td class="n">4</td><td class="n">4</td><td><a class="pr" href="https://github.com/umami-software/umami/pull/4886">Umami #4886</a><a class="pr" href="https://github.com/akaunting/akaunting/pull/3466">Akaunting #3466</a></td></tr>
-            <tr><th scope="row">Product fixes and features</th><td class="n">8</td><td class="n">5</td><td><a class="pr" href="https://github.com/freescout-help-desk/freescout/pull/5951">FreeScout #5951</a><a class="pr" href="https://github.com/cube-js/cube/pull/13449">Cube #13449</a></td></tr>
-            <tr class="total"><th scope="row">Total</th><td class="n">123</td><td class="n">49</td><td>80 fixes, 28 features or new checks, 15 test-only</td></tr>
-          </tbody>
+            <tr><th scope="row">Product fixes and features</th><td class="n">9</td><td class="n">6</td><td><a class="pr" href="https://github.com/freescout-help-desk/freescout/pull/5951">FreeScout #5951</a><a class="pr" href="https://github.com/cube-js/cube/pull/13449">Cube #13449</a></td></tr>
+            <tr class="total"><th scope="row">Total</th><td class="n">125</td><td class="n">50</td><td>82 fixes, 28 features or new checks, 15 test-only</td></tr>
+          <!--/g:a1_rows--></tbody>
         </table>
       </div>
-      <p class="prose">The first three rows are the AI and evaluation work, 45 pull requests. The middle three are money, time and revenue meaning, 50. Those two groups are the same skill pointed at different software: knowing what the number is supposed to mean and testing whether it does.</p>
+      <p class="prose">The first three rows are the AI and evaluation work, <!--g:ai_prs-->45<!--/g:ai_prs--> pull requests. The middle three are money, time and revenue meaning, <!--g:money_prs-->51<!--/g:money_prs-->. Those two groups are the same skill pointed at different software: knowing what the number is supposed to mean and testing whether it does.</p>
 
       <div class="schedule-wrap">
         <table>
-          <caption>Schedule A-2 · The record<small>GitHub search, 22 Dec 2026, excluding my own and collaborators' repositories · <a href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Amerged%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests">merged</a> · <a href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Aopen%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests">open</a> · <a href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Aclosed%20is%3Aunmerged%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests">closed</a></small></caption>
+          <caption>Schedule A-2 · The record<small>GitHub search, <!--g:asof-->22 Dec 2026<!--/g:asof-->, excluding my own and collaborators' repositories · <a href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Amerged%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests">merged</a> · <a href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Aopen%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests">open</a> · <a href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Aclosed%20is%3Aunmerged%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests">closed</a></small></caption>
           <thead><tr><th scope="col">Measure</th><th scope="col" class="n">Value</th><th scope="col">Note</th></tr></thead>
-          <tbody>
-            <tr><th scope="row">Pull requests opened</th><td class="n">340</td><td>From 10 to 22 December 2026</td></tr>
-            <tr><th scope="row">Merged</th><td class="n">123</td><td>Across 49 projects</td></tr>
+          <tbody><!--g:a2_rows-->
+            <tr><th scope="row">Pull requests opened</th><td class="n">345</td><td>From 10 to 22 December 2026</td></tr>
+            <tr><th scope="row">Merged</th><td class="n">125</td><td>Across 50 projects</td></tr>
             <tr><th scope="row">Closed without merging</th><td class="n">12</td><td>Across 11 projects</td></tr>
-            <tr><th scope="row">Still open</th><td class="n">205</td><td>Across 123 projects <svg class="tm tm-pending" aria-label="still open" role="img"><use href="#t-pending"/></svg></td></tr>
-            <tr><th scope="row">Merged, of those decided</th><td class="n">91%</td><td>123 of 135. Not a rate over everything opened.</td></tr>
-            <tr><th scope="row">Median time to merge</th><td class="n">17.0 h</td><td>70 of 123 within a day; slowest 11.5 days</td></tr>
-          </tbody>
+            <tr><th scope="row">Still open</th><td class="n">208</td><td>Across 124 projects <svg class="tm tm-pending" aria-label="still open" role="img"><use href="#t-pending"/></svg></td></tr>
+            <tr><th scope="row">Merged, of those decided</th><td class="n">91%</td><td>125 of 137. Not a rate over everything opened.</td></tr>
+            <tr><th scope="row">Median time to merge</th><td class="n">16.5 h</td><td>72 of 125 within a day; slowest 11.5 days</td></tr>
+          <!--/g:a2_rows--></tbody>
         </table>
       </div>
     </div>
@@ -159,29 +159,29 @@
 <!-- ================= B. JUDGES ================= -->
 <section class="wp wrap" id="judges" aria-labelledby="b-title">
   <div class="paper">
-    <div class="margin"><span class="ref">W/P B</span><span class="meta">AI judges</span><span class="meta">Source: merged PRs in 16 projects</span></div>
+    <div class="margin"><span class="ref">W/P B</span><span class="meta">AI judges</span><span class="meta">Source: merged PRs in <!--g:judge_projects-->16<!--/g:judge_projects--> projects</span></div>
     <div class="sheet-body">
       <h2 id="b-title">When the AI judge is wrong, the score still looks fine</h2>
-      <p class="signoff"><span>14 failure modes</span><span>Fixes merged in 16 evaluation and AI projects</span></p>
+      <p class="signoff"><span><!--g:modes-->14<!--/g:modes--> failure modes</span><span>Fixes merged in <!--g:judge_projects-->16<!--/g:judge_projects--> evaluation and AI projects</span></p>
       <div class="prose">
-        <p class="lede">Evaluation tools ask a model to grade another model's work, then turn the grades into a score people ship on. Across 45 merged fixes, the same mistakes kept coming back. The judge didn't answer, or answered something unreadable, and the tool recorded a number anyway.</p>
+        <p class="lede">Evaluation tools ask a model to grade another model's work, then turn the grades into a score people ship on. Across <!--g:ai_prs-->45<!--/g:ai_prs--> merged fixes, the same mistakes kept coming back. The judge didn't answer, or answered something unreadable, and the tool recorded a number anyway.</p>
         <p>This schedule groups them by where in the pipeline they happen. Each row links to the merged fixes, and, where the same mode turned up again, to the pull request still under review. Open ones aren't counted anywhere.</p>
       </div>
 
-      <div class="filters" data-filter-for="taxonomy" data-status="tax-status" role="group" aria-label="Filter by pipeline stage" hidden>
+      <div class="filters" data-filter-for="taxonomy" data-status="tax-status" role="group" aria-label="Filter by pipeline stage" hidden><!--g:b1_filters-->
         <button type="button" data-stage="all" aria-pressed="true">All<span class="c">14</span></button>
         <button type="button" data-stage="call" aria-pressed="false">Calling the judge<span class="c">2</span></button>
         <button type="button" data-stage="read" aria-pressed="false">Reading the reply<span class="c">4</span></button>
         <button type="button" data-stage="sum" aria-pressed="false">Adding it up<span class="c">5</span></button>
         <button type="button" data-stage="check" aria-pressed="false">Checking the checker<span class="c">3</span></button>
-      </div>
+      <!--/g:b1_filters--></div>
       <p class="status-line" id="tax-status" aria-live="polite"></p>
 
       <div class="schedule-wrap">
         <table id="taxonomy" class="stack">
           <caption>Schedule B-1 · How a wrong judge became a believable score<small>Merged fixes count; open PRs are listed for reference only</small></caption>
           <thead><tr><th scope="col">Failure mode</th><th scope="col">What happened</th><th scope="col">Merged fixes</th><th scope="col">Same mode, open</th></tr></thead>
-          <tbody>
+          <tbody><!--g:b1_rows-->
             <tr data-stage="call"><th scope="row">A judge error became a score</th><td>A timeout was scored 0, the same as the worst verdict, so a network fault looked like a bad agent. A skipped question was averaged in as 0.</td><td><a class="pr" href="https://github.com/agentscope-ai/OpenJudge/pull/296">OpenJudge #296</a><a class="pr" href="https://github.com/Asymptote-Labs/agent-beacon/pull/1871">Agent Beacon #1871</a><a class="pr" href="https://github.com/NVIDIA/AutoFA/pull/73">AutoFA #73</a></td><td><a class="pr" href="https://github.com/Giskard-AI/giskard-oss/pull/3052">Giskard #3052</a></td></tr>
             <tr data-stage="call"><th scope="row">A failed reply counted as a pass</th><td>The judge failed, and the record still passed in the summary, or the metric reported success.</td><td><a class="pr" href="https://github.com/MigoXLab/dingo/pull/564">Dingo #564</a><a class="pr" href="https://github.com/rhesis-ai/rhesis/pull/3550">Rhesis #3550</a></td><td><a class="pr" href="https://github.com/hidai25/eval-view/pull/293">EvalView #293</a></td></tr>
             <tr data-stage="read"><th scope="row">An unreadable reply got a middle score</th><td>A reply that couldn't be parsed was scored 3 out of 5, and could decide an A/B comparison, or was counted as a "No".</td><td><a class="pr" href="https://github.com/dgunning/edgartools/pull/2146">EdgarTools #2146</a><a class="pr" href="https://github.com/oumi-ai/oumi/pull/2816">Oumi #2816</a></td><td></td></tr>
@@ -196,7 +196,7 @@
             <tr data-stage="check"><th scope="row">A setting was ignored without warning</th><td>Window size 0 scored an empty conversation. A mode spelled "PRECISION" scored every answer 0. A text-similarity score read only the first sentence.</td><td><a class="pr" href="https://github.com/comet-ml/opik/pull/10314">Opik #10314</a><a class="pr" href="https://github.com/dynamiq-ai/dynamiq/pull/1240">Dynamiq #1240</a><a class="pr" href="https://github.com/dynamiq-ai/dynamiq/pull/1232">Dynamiq #1232</a></td><td></td></tr>
             <tr data-stage="check"><th scope="row">The judge was never checked against people</th><td>No measure of agreement with human labels, wrong passes or wrong fails. Golden sets now replace grading by a second model.</td><td><a class="pr" href="https://github.com/MigoXLab/dingo/pull/566">Dingo #566</a><a class="pr" href="https://github.com/melgarafael/DeskcommCRM/pull/6640">DeskcommCRM #6640</a><a class="pr" href="https://github.com/melgarafael/DeskcommCRM/pull/6672">DeskcommCRM #6672</a></td><td></td></tr>
             <tr data-stage="check"><th scope="row">A guard test stopped checking</th><td>A test meant to keep one workspace out of another's data had lost its check, and still passed.</td><td><a class="pr" href="https://github.com/OfinTech/ofinTech-Desk/pull/174">ofinTech #174</a></td><td><a class="pr" href="https://github.com/Asymptote-Labs/agent-beacon/pull/1876">Agent Beacon #1876</a></td></tr>
-          </tbody>
+          <!--/g:b1_rows--></tbody>
         </table>
       </div>
 
@@ -465,7 +465,7 @@
     </div>
     <div>
       <h2>About these figures</h2>
-      <p>Upstream figures come from GitHub's public search on 22 December 2026. Skill, wiki and eval figures come from the repository files linked beside them. <a href="llms.txt">A plain-text summary for agents</a> is also available.</p>
+      <p>Upstream figures come from GitHub's public search on <!--g:asof_long-->22 December 2026<!--/g:asof_long-->. Skill, wiki and eval figures come from the repository files linked beside them. <a href="llms.txt">A plain-text summary for agents</a> is also available.</p>
     </div>
   </div>
   <p class="fine">Evaluation method credit: <a href="https://www.gradiahq.com">Gradia</a>, by Rudy Celekli. Fonts: Bricolage Grotesque and Figtree, SIL Open Font License.</p>

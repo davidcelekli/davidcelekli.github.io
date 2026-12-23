@@ -1,0 +1,51 @@
+# Keeps the upstream record on index.html and llms.txt current. GitHub sends no event when a PR merges in someone
+# else's project, so this polls search once a day; it commits only when the set of PRs changed.
+# A merged PR with no theme in data/contributions.json holds the page and opens an issue instead.
+name: Update the record
+on:
+  schedule:
+    - cron: "27 5 * * *"
+      timezone: "America/New_York"
+  push:
+    branches: [main]
+    paths: [data/contributions.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+  issues: write
+concurrency: record
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      ISSUE_TITLE: Merged pull requests waiting for a theme
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - run: python3 -m unittest discover tests
+      - id: record
+        run: |
+          set +e
+          python3 tools/record.py update --issue-body "$RUNNER_TEMP/issue.md"
+          code=$?
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ "$code" = 0 ] || [ "$code" = 3 ]
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+      - name: Ask for themes
+        if: steps.record.outputs.code == '3'
+        run: |
+          number=$(gh issue list --state open --search "in:title \"$ISSUE_TITLE\"" --json number --jq '.[0].number // empty')
+          if [ -n "$number" ]; then gh issue edit "$number" --body-file "$RUNNER_TEMP/issue.md"
+          else gh issue create --title "$ISSUE_TITLE" --body-file "$RUNNER_TEMP/issue.md"; fi
+      - name: Publish
+        if: steps.record.outputs.code == '0'
+        run: |
+          number=$(gh issue list --state open --search "in:title \"$ISSUE_TITLE\"" --json number --jq '.[0].number // empty')
+          [ -z "$number" ] || gh issue close "$number" --comment "Every merged pull request has a theme; the record is published."
+          git diff --quiet index.html llms.txt data/record.json && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the record: $(python3 -c 'import json; r=json.load(open("data/record.json")); print(len(r["merged"]), "merged,", len(r["open"]), "open")')" index.html llms.txt data/record.json
+          git push

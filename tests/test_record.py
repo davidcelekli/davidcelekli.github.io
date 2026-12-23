@@ -1,0 +1,190 @@
+"""python3 -m unittest discover tests"""
+import copy
+import json
+import os
+import re
+import shutil
+import sys
+import tempfile
+import unittest
+from datetime import date
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FROZEN = Path(__file__).resolve().parent / "fixtures" / "2026-12-22"  # the pages and data as published on 22 Dec 2026
+sys.path.insert(0, str(ROOT / "tools"))
+import record  # noqa: E402
+
+
+class Sandbox(unittest.TestCase):
+    """Each test works on copies of the frozen 22 Dec pages and data, never the live files, which move every hour."""
+
+    def setUp(self):
+        self.dir = Path(tempfile.mkdtemp())
+        (self.dir / "data").mkdir()
+        for name in ("index.html", "llms.txt", "data/record.json", "data/contributions.json"):
+            shutil.copy(FROZEN / Path(name).name, self.dir / name)
+        self.saved = {k: getattr(record, k) for k in ("INDEX", "LLMS", "RECORD", "DATA", "graphql")}
+        record.INDEX, record.LLMS = self.dir / "index.html", self.dir / "llms.txt"
+        record.RECORD, record.DATA = self.dir / "data/record.json", self.dir / "data/contributions.json"
+
+    def tearDown(self):
+        for k, v in self.saved.items():
+            setattr(record, k, v)
+        shutil.rmtree(self.dir)
+
+    def read(self, name):
+        return (self.dir / name).read_text()
+
+    def data(self):
+        return json.loads(self.read("data/contributions.json"))
+
+    def rec(self):
+        return json.loads(self.read("data/record.json"))
+
+
+def search_from(rec, titles=None, drop_last_page=False):
+    """A stand-in for GitHub search that serves a record in pages of 100, as the API does."""
+    by_state = {"is:merged": rec["merged"], "is:open": rec["open"], "is:closed is:unmerged": rec["closed"]}
+
+    def search(variables):
+        state = next(s for s in sorted(by_state, key=len, reverse=True) if variables["q"].endswith(s))
+        rows = by_state[state]
+        start = int(variables["after"] or 0)
+        page = rows[start:start + 100]
+        more = start + 100 < len(rows)
+        if drop_last_page and not more:
+            page = page[:-1]
+        nodes = []
+        for r in page:
+            repo, number = r["pr"].split("#")
+            nodes.append({"number": int(number), "title": (titles or {}).get(r["pr"], "a title"), "createdAt": r["created"],
+                          "mergedAt": r.get("merged"), "closedAt": r.get("closed"),
+                          "repository": {"nameWithOwner": repo, "isPrivate": False}})
+        return {"issueCount": len(rows), "pageInfo": {"hasNextPage": more, "endCursor": str(start + 100)}, "nodes": nodes}
+    return search
+
+
+class TodaysPages(Sandbox):
+    def test_render_reproduces_the_published_pages(self):
+        """The figures typed by hand on 22 Dec are exactly what the record and data give: a quiet run has no diff."""
+        before = {n: self.read(n) for n in ("index.html", "llms.txt", "data/record.json")}
+        self.assertEqual(record.main(["render"]), 0)
+        for name, text in before.items():
+            self.assertEqual(self.read(name), text, name)
+
+    def test_the_figures_of_22_december(self):
+        f = record.figures(self.rec(), self.data())
+        self.assertEqual((f["opened"], f["merged"], f["merged_projects"], f["closed"], f["closed_projects"], f["open"],
+                          f["open_projects"]), (340, 123, 49, 12, 11, 205, 123))
+        self.assertEqual((f["decided_pct"], f["median_hours"], f["within_day"], f["slowest_days"]), ("91%", "17.0", 70, "11.5"))
+        self.assertEqual((f["asof"], f["opened_range"], f["single_merge_projects"]), ("22 Dec 2026", "10–22 Dec 2026", 19))
+        self.assertEqual(f["kinds"], {"fix": 80, "feature": 28, "test": 15})
+        self.assertEqual([(len(k), len(record.projects(k))) for _, k in f["theme_rows"]],
+                         [(24, 12), (15, 8), (6, 5), (19, 13), (10, 8), (21, 12), (9, 4), (7, 3), (4, 4), (8, 5)])
+        self.assertEqual((f["ai_prs"], f["money_prs"], f["modes"], f["judge_projects"]), (45, 50, 14, 16))
+
+    def test_markers_hide_nothing_visible(self):
+        """With the markers taken out, the page reads as it did when the figures were typed by hand."""
+        text = self.read("index.html")
+        bare = re.sub(r"<!--/?g:\w+-->", "", text)
+        self.assertIn('<span class="f">91% merged</span>', bare)
+        self.assertIn("<td>From 10 to 22 December 2026</td>", bare)
+        self.assertIn("80 fixes, 28 features or new checks, 15 test-only", bare)
+        self.assertNotIn("<!--g:", self.read("llms.txt"))
+
+
+class NewMerge(Sandbox):
+    def add_merge(self, key="example-org/example#7", merged="2026-12-23T15:00:00Z"):
+        rec = self.rec()
+        rec["merged"].append({"pr": key, "created": "2026-12-23T12:00:00Z", "merged": merged})
+        return rec
+
+    def test_a_merge_with_no_theme_holds_the_page_and_writes_an_issue(self):
+        rec = self.add_merge()
+        record.graphql = search_from(rec, {"example-org/example#7": "Fix the totals"})
+        before = {n: self.read(n) for n in ("index.html", "llms.txt", "data/record.json")}
+        body = self.dir / "issue.md"
+        self.assertEqual(record.main(["update", "--issue-body", str(body)]), record.HOLD)
+        for name, text in before.items():
+            self.assertEqual(self.read(name), text, f"{name} was written while held")
+        issue = body.read_text()
+        self.assertIn("[example-org/example#7](https://github.com/example-org/example/pull/7) Fix the totals", issue)
+        self.assertIn("`theme`", issue)
+
+    def test_a_classified_merge_updates_every_figure(self):
+        rec = self.add_merge()
+        data = self.data()
+        data["prs"]["example-org/example#7"] = {"theme": "M", "kind": "fix"}
+        (self.dir / "data/contributions.json").write_text(json.dumps(data))
+        record.graphql = search_from(rec)
+        self.assertEqual(record.main(["update"]), 0)
+        page, llms = self.read("index.html"), self.read("llms.txt")
+        self.assertIn('<td class="n">124</td><td>Across 50 projects</td>', page)
+        self.assertIn('<tr><th scope="row">Money arithmetic</th><td class="n">20</td><td class="n">14</td>', page)
+        self.assertIn("81 fixes, 28 features or new checks, 15 test-only", page)
+        self.assertIn("<!--g:opened-->341<!--/g:opened--> PRs opened, <!--g:opened_range-->10–23 Dec 2026", page)
+        self.assertIn("Figures as of <!--g:asof-->23 Dec 2026", page)
+        self.assertIn("- 341 pull requests opened 10-23 Dec 2026; 124 merged across 50 projects;", llms)
+        self.assertIn("money arithmetic 20,", llms)
+        self.assertIn("Figures as of 23 December 2026.", llms)
+        self.assertIn("example-org/example#7", [r["pr"] for r in self.rec()["merged"]])
+        # and a second run with nothing new changes nothing
+        before = {n: self.read(n) for n in ("index.html", "llms.txt", "data/record.json")}
+        self.assertEqual(record.main(["update"]), 0)
+        self.assertEqual(before, {n: self.read(n) for n in before})
+
+
+class Doubts(Sandbox):
+    def test_a_short_read_from_search_writes_nothing(self):
+        record.graphql = search_from(self.rec(), drop_last_page=True)
+        with self.assertRaises(SystemExit):
+            record.main(["update"])
+
+    def test_a_merge_vanishing_from_search_writes_nothing(self):
+        rec = copy.deepcopy(self.rec())
+        rec["merged"] = rec["merged"][1:]
+        record.graphql = search_from(rec)
+        before = self.read("index.html")
+        with self.assertRaises(SystemExit) as stop:
+            record.main(["update"])
+        self.assertIn("missing from search", str(stop.exception))
+        self.assertEqual(self.read("index.html"), before)
+
+    def test_a_judge_mode_citing_an_unmerged_pr_is_refused(self):
+        data = self.data()
+        data["judge_modes"][0]["merged"].append("Giskard-AI/giskard-oss#3052")
+        with self.assertRaises(SystemExit):
+            record.figures(self.rec(), data)
+
+    def test_an_unknown_marker_is_refused(self):
+        page = self.read("index.html").replace("<!--g:modes-->14<!--/g:modes--> modes", "<!--g:nonsense-->14<!--/g:nonsense--> modes")
+        (self.dir / "index.html").write_text(page)
+        with self.assertRaises(SystemExit):
+            record.main(["render"])
+
+
+@unittest.skipIf(os.environ.get("GITHUB_ACTIONS"), "the workflow checks the live tree by running it")
+class LiveTree(unittest.TestCase):
+    def test_the_committed_pages_match_their_data(self):
+        """Locally: index.html and llms.txt as committed are what render would write, so nobody hand-edited a figure."""
+        index, llms = record.render(json.loads(record.RECORD.read_text()), json.loads(record.DATA.read_text()))
+        self.assertEqual(index, record.INDEX.read_text())
+        self.assertEqual(llms, record.LLMS.read_text())
+
+
+class Dates(unittest.TestCase):
+    def test_ranges(self):
+        r = record.date_range
+        self.assertEqual(r(date(2026, 12, 10), date(2026, 12, 22), "–", "short"), "10–22 Dec 2026")
+        self.assertEqual(r(date(2026, 12, 10), date(2026, 12, 22), "to", "long"), "10 to 22 December 2026")
+        self.assertEqual(r(date(2026, 12, 10), date(2027, 1, 3), "–", "short"), "10 Dec 2026 – 3 Jan 2027")
+        self.assertEqual(r(date(2027, 1, 10), date(2027, 2, 3), "to", "long"), "10 January to 3 February 2027")
+
+    def test_new_york_dates(self):
+        """A PR opened at 00:56 UTC on the 23rd was opened on the 22nd in New York."""
+        self.assertEqual(record.day(record.when("2026-12-23T00:56:43Z")), date(2026, 12, 22))
+
+
+if __name__ == "__main__":
+    unittest.main()

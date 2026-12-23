@@ -1,0 +1,331 @@
+"""Fill the generated figures on index.html and llms.txt from GitHub's record of my upstream pull requests.
+
+python3 tools/record.py render                     # rewrite the pages from data/record.json and data/contributions.json
+GITHUB_TOKEN=... python3 tools/record.py update    # fetch the record from GitHub first, then render
+
+Inputs:
+  data/record.json         every PR opened in other people's public projects: merged, open, closed unmerged, with
+                           its timestamps. Written by `update`. No titles or stars, so a quiet hour changes nothing.
+  data/contributions.json  hand-kept: each merged PR's theme and kind, the judge failure modes, and short project names.
+
+In index.html each figure sits between <!--g:name--> and <!--/g:name-->; render replaces only what is inside.
+In llms.txt the figure lines are found by their opening words, so the file stays free of markers.
+
+Refuses to write, and exits 3, when a merged PR has no theme or kind: the page waits for a person to classify it.
+`--issue-body FILE` writes that list as Markdown, for the workflow to post as an issue. Any other doubt exits 1.
+Standard library only.
+"""
+import argparse
+import html
+import json
+import os
+import re
+import statistics
+import sys
+import urllib.request
+from datetime import datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parent.parent
+RECORD, DATA = ROOT / "data" / "record.json", ROOT / "data" / "contributions.json"
+INDEX, LLMS = ROOT / "index.html", ROOT / "llms.txt"
+TZ = ZoneInfo("America/New_York")  # dates on the page are New York dates
+AUTHOR = "davidcelekli"
+SEARCH = f"author:{AUTHOR} type:pr is:public -user:davidcelekli -user:rudycelekli -repo:espocrm/cla"
+STATES = {"merged": "is:merged", "open": "is:open", "closed": "is:closed is:unmerged"}
+HOLD = 3
+QUERY = """query($q: String!, $after: String) { search(query: $q, type: ISSUE, first: 100, after: $after) {
+  issueCount pageInfo { hasNextPage endCursor }
+  nodes { ... on PullRequest { number title createdAt mergedAt closedAt repository { nameWithOwner isPrivate } } } } }"""
+
+
+class Hold(Exception):
+    """Merged PRs that nobody has classified yet."""
+
+    def __init__(self, missing):
+        super().__init__(f"{len(missing)} merged PR(s) need a theme and kind in data/contributions.json")
+        self.missing = missing
+
+
+# ---------- fetching ----------
+
+def graphql(variables):
+    body = json.dumps({"query": QUERY, "variables": variables}).encode()
+    request = urllib.request.Request("https://api.github.com/graphql", body, {
+        "Authorization": f"Bearer {os.environ['GITHUB_TOKEN']}", "User-Agent": "workpapers-record"})
+    with urllib.request.urlopen(request, timeout=60) as reply:
+        data = json.load(reply)
+    if data.get("errors"):
+        sys.exit(f"GitHub returned errors: {data['errors']}")
+    return data["data"]["search"]
+
+
+def fetch(search=None):
+    """{'merged'|'open'|'closed': [PR node]}, every page read, or exit."""
+    search = search or graphql
+    found = {}
+    for state, qualifier in STATES.items():
+        nodes, after = {}, None
+        while True:
+            page = search({"q": f"{SEARCH} {qualifier}", "after": after})
+            nodes.update({(n["repository"]["nameWithOwner"], n["number"]): n for n in page["nodes"] if n})
+            if not page["pageInfo"]["hasNextPage"]:
+                break
+            after = page["pageInfo"]["endCursor"]
+        if len(nodes) != page["issueCount"]:
+            sys.exit(f"{state}: read {len(nodes)} of {page['issueCount']}; nothing written")
+        found[state] = [n for n in nodes.values() if not n["repository"]["isPrivate"]]
+    return found
+
+
+def to_record(found):
+    record, titles = {}, {}
+    for state in STATES:
+        rows = []
+        for n in found[state]:
+            key = f"{n['repository']['nameWithOwner']}#{n['number']}"
+            titles[key] = n["title"]
+            row = {"pr": key, "created": n["createdAt"]}
+            if state == "merged":
+                row["merged"] = n["mergedAt"]
+            if state == "closed":
+                row["closed"] = n["closedAt"]
+            rows.append(row)
+        record[state] = sorted(rows, key=lambda r: r["pr"].lower())
+    return record, titles
+
+
+def check_against(old, new):
+    """A merge can't be undone, so fewer merges than last time means search is lagging, not that the record shrank."""
+    lost = {r["pr"] for r in old["merged"]} - {r["pr"] for r in new["merged"]}
+    if lost:
+        sys.exit(f"merged PRs missing from search, nothing written: {', '.join(sorted(lost))}")
+
+
+def dump_record(record):
+    """One PR per line, so a new merge is a one-line diff."""
+    parts = []
+    for state in STATES:
+        rows = ",\n".join(f"  {json.dumps(r, ensure_ascii=False)}" for r in record[state])
+        parts.append(f' "{state}": [\n{rows}\n ]')
+    return "{\n" + ",\n".join(parts) + "\n}\n"
+
+
+# ---------- figures ----------
+
+def when(stamp):
+    return datetime.fromisoformat(stamp.replace("Z", "+00:00"))
+
+
+def day(d):
+    return d.astimezone(TZ).date()
+
+
+def date_range(first, last, dash, month_style):
+    """'10–22 Dec 2026'; across months '28 Dec – 3 Jan 2027' style, years shown where they differ."""
+    month = (lambda d: f"{d:%b}") if month_style == "short" else (lambda d: f"{d:%B}")
+    if (first.year, first.month) == (last.year, last.month):
+        joiner = dash if len(dash) == 1 else f" {dash} "
+        return f"{first.day}{joiner}{last.day} {month(last)} {last.year}"
+    start = f"{first.day} {month(first)}" + (f" {first.year}" if first.year != last.year else "")
+    return f"{start} {dash} {last.day} {month(last)} {last.year}"
+
+
+def projects(keys):
+    return {k.split("#")[0] for k in keys}
+
+
+def figures(record, data):
+    """Every generated value, computed from the record and the hand-kept data. Raises Hold for unclassified merges."""
+    merged = [r["pr"] for r in record["merged"]]
+    missing = [k for k in merged if not {"theme", "kind"} <= set(data["prs"].get(k, {}))]
+    if missing:
+        raise Hold(missing)
+    themes = {t["id"]: t for t in data["themes"]}
+    for k in merged:
+        if data["prs"][k]["theme"] not in themes or data["prs"][k]["kind"] not in data["kinds"]:
+            sys.exit(f"{k}: unknown theme or kind in data/contributions.json")
+    merged_set = set(merged)
+    for t in data["themes"]:
+        for k in t["examples"]:
+            if k not in merged_set or data["prs"][k]["theme"] != t["id"]:
+                sys.exit(f"example {k} for '{t['name']}' is not a merged PR of that theme")
+    for m in data["judge_modes"]:
+        for k in m["merged"]:
+            if k not in merged_set:
+                sys.exit(f"judge mode '{m['name']}' lists {k} as merged, but it is not")
+
+    everything = record["merged"] + record["open"] + record["closed"]
+    created = [day(when(r["created"])) for r in everything]
+    events = [when(r[f]) for r in everything for f in ("created", "merged", "closed") if f in r]
+    asof = day(max(events))
+    first, last = min(created), max(created)
+    hours = [(when(r["merged"]) - when(r["created"])).total_seconds() / 3600 for r in record["merged"]]
+    decided = len(merged) + len(record["closed"])
+    per_project = {}
+    for k in merged:
+        per_project[k.split("#")[0]] = per_project.get(k.split("#")[0], 0) + 1
+    rows = [(t, [k for k in merged if data["prs"][k]["theme"] == t["id"]]) for t in data["themes"]]
+    judge_projects = projects(k for m in data["judge_modes"] for k in m["merged"])
+    return {
+        "asof": f"{asof.day} {asof:%b} {asof.year}",
+        "asof_long": f"{asof.day} {asof:%B} {asof.year}",
+        "opened": len(everything),
+        "opened_range": date_range(first, last, "–", "short"),
+        "opened_range_ascii": date_range(first, last, "-", "short"),
+        "opened_range_long": date_range(first, last, "to", "long"),
+        "merged": len(merged),
+        "merged_projects": len(projects(merged)),
+        "closed": len(record["closed"]),
+        "closed_projects": len(projects(r["pr"] for r in record["closed"])),
+        "open": len(record["open"]),
+        "open_projects": len(projects(r["pr"] for r in record["open"])),
+        "decided": decided,
+        "decided_pct": f"{round(100 * len(merged) / decided)}%",
+        "median_hours": f"{statistics.median(hours):.1f}",
+        "within_day": sum(h < 24 for h in hours),
+        "slowest_days": f"{max(hours) / 24:.1f}",
+        "single_merge_projects": sum(n == 1 for n in per_project.values()),
+        "kinds": {kind: sum(data["prs"][k]["kind"] == kind for k in merged) for kind in data["kinds"]},
+        "theme_rows": rows,
+        "ai_prs": sum(len(keys) for _, keys in rows[:3]),
+        "money_prs": sum(len(keys) for _, keys in rows[3:6]),
+        "modes": len(data["judge_modes"]),
+        "judge_projects": len(judge_projects),
+    }
+
+
+# ---------- index.html ----------
+
+def link(key, labels):
+    repo, number = key.split("#")
+    if repo not in labels:
+        sys.exit(f"no short name for {repo} in data/contributions.json labels")
+    return f'<a class="pr" href="https://github.com/{repo}/pull/{number}">{html.escape(labels[repo])} #{number}</a>'
+
+
+def block(lines, indent):
+    """Inner text of a block marker: each line on its own row, closing marker back at the parent's indent."""
+    return "".join(f"\n{indent}  {line}" for line in lines) + f"\n{indent}"
+
+
+def html_values(f, data):
+    labels = data["labels"]
+    kinds = f["kinds"]
+    a1 = [f'<tr><th scope="row">{html.escape(t["name"])}</th><td class="n">{len(keys)}</td>'
+          f'<td class="n">{len(projects(keys))}</td><td>{"".join(link(k, labels) for k in t["examples"])}</td></tr>'
+          for t, keys in f["theme_rows"]]
+    a1.append(f'<tr class="total"><th scope="row">Total</th><td class="n">{f["merged"]}</td><td class="n">{f["merged_projects"]}</td>'
+              f'<td>{kinds["fix"]} fixes, {kinds["feature"]} features or new checks, {kinds["test"]} test-only</td></tr>')
+    a2 = [f'<tr><th scope="row">Pull requests opened</th><td class="n">{f["opened"]}</td><td>From {f["opened_range_long"]}</td></tr>',
+          f'<tr><th scope="row">Merged</th><td class="n">{f["merged"]}</td><td>Across {f["merged_projects"]} projects</td></tr>',
+          f'<tr><th scope="row">Closed without merging</th><td class="n">{f["closed"]}</td><td>Across {f["closed_projects"]} projects</td></tr>',
+          f'<tr><th scope="row">Still open</th><td class="n">{f["open"]}</td><td>Across {f["open_projects"]} projects '
+          '<svg class="tm tm-pending" aria-label="still open" role="img"><use href="#t-pending"/></svg></td></tr>',
+          f'<tr><th scope="row">Merged, of those decided</th><td class="n">{f["decided_pct"]}</td><td>{f["merged"]} of {f["decided"]}. '
+          'Not a rate over everything opened.</td></tr>',
+          f'<tr><th scope="row">Median time to merge</th><td class="n">{f["median_hours"]} h</td><td>{f["within_day"]} of {f["merged"]} '
+          f'within a day; slowest {f["slowest_days"]} days</td></tr>']
+    b1 = [f'<tr data-stage="{m["stage"]}"><th scope="row">{m["name"]}</th><td>{m["what"]}</td>'
+          f'<td>{"".join(link(k, labels) for k in m["merged"])}</td><td>{"".join(link(k, labels) for k in m["open"])}</td></tr>'
+          for m in data["judge_modes"]]
+    filters = [f'<button type="button" data-stage="all" aria-pressed="true">All<span class="c">{f["modes"]}</span></button>']
+    filters += [f'<button type="button" data-stage="{s["id"]}" aria-pressed="false">{s["name"]}<span class="c">'
+                f'{sum(m["stage"] == s["id"] for m in data["judge_modes"])}</span></button>' for s in data["stages"]]
+    plain = {k: str(v) for k, v in f.items() if isinstance(v, (int, str))}
+    return {**plain, "a1_rows": block(a1, " " * 10), "a2_rows": block(a2, " " * 10), "b1_rows": block(b1, " " * 10),
+            "b1_filters": block(filters, " " * 6)}
+
+
+MARKER = re.compile(r"<!--g:(\w+)-->(.*?)<!--/g:\1-->", re.S)
+
+
+def fill_html(text, values):
+    seen = set()
+
+    def put(match):
+        name = match.group(1)
+        if name not in values:
+            sys.exit(f"index.html has a marker for '{name}', which nothing computes")
+        seen.add(name)
+        return f"<!--g:{name}-->{values[name]}<!--/g:{name}-->"
+
+    out = MARKER.sub(put, text)
+    out = replace_one(out, r'(?<=the )\d+ ways AI judges produced wrong scores across \d+ projects',
+                      f"{values['modes']} ways AI judges produced wrong scores across {values['judge_projects']} projects", "index.html")
+    for required in ("a1_rows", "a2_rows", "b1_rows", "b1_filters", "merged", "asof"):
+        if required not in seen:
+            sys.exit(f"index.html has no <!--g:{required}--> marker")
+    return out
+
+
+# ---------- llms.txt ----------
+
+def replace_one(text, pattern, new, where):
+    found = len(re.findall(pattern, text))
+    if found != 1:
+        sys.exit(f"{where}: expected one match for {pattern!r}, found {found}")
+    return re.sub(pattern, lambda m: new(m) if callable(new) else new, text)
+
+
+def fill_llms(text, f, data):
+    modes = "; ".join(m["short"] for m in data["judge_modes"])
+    text = replace_one(text, r"(?m)^(> .*Figures as of ).*?\.$", lambda m: f"{m.group(1)}{f['asof_long']}.", "llms.txt")
+    text = replace_one(text, r"(?m)^- \d+ pull requests opened .*$",
+                       f"- {f['opened']} pull requests opened {f['opened_range_ascii']}; {f['merged']} merged across "
+                       f"{f['merged_projects']} projects; {f['closed']} closed unmerged; {f['open']} open. {f['decided_pct']} of "
+                       f"decided PRs merged; median time to merge {f['median_hours']} hours.", "llms.txt")
+    text = replace_one(text, r"(?m)^- Themes: .*$",
+                       "- Themes: " + ", ".join(f"{t['short']} {len(k)}" for t, k in f["theme_rows"]) + ".", "llms.txt")
+    # the heading of part B, and the line under it that names every mode
+    text = replace_one(text, r"(?m)^## B\. AI-judge failure modes \(merged fixes in \d+ projects\)\n.*$",
+                       f"## B. AI-judge failure modes (merged fixes in {f['judge_projects']} projects)\n"
+                       f"{modes[0].upper()}{modes[1:]}.", "llms.txt")
+    return text
+
+
+# ---------- main ----------
+
+def render(record, data):
+    """(index.html text, llms.txt text). Raises Hold."""
+    f = figures(record, data)
+    return fill_html(INDEX.read_text(), html_values(f, data)), fill_llms(LLMS.read_text(), f, data)
+
+
+def issue_body(missing, titles, data):
+    themes = ", ".join(f"`{t['id']}` {t['name']}" for t in data["themes"])
+    rows = "\n".join(f"- [{k}](https://github.com/{k.replace('#', '/pull/')}) {titles.get(k, '')}".rstrip() for k in missing)
+    return (f"These merged pull requests have no theme yet, so the record on the page is held at its last figures.\n\n{rows}\n\n"
+            f"Add each to `prs` in `data/contributions.json` with a `theme` and a `kind` ({', '.join(data['kinds'])}). "
+            f"If it fixes an AI-judge failure, also add it to that mode's `merged` list. The next run publishes.\n\n"
+            f"Themes: {themes}\n")
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("command", choices=["render", "update"])
+    parser.add_argument("--issue-body", type=Path)
+    args = parser.parse_args(argv)
+    data = json.loads(DATA.read_text())
+    old = json.loads(RECORD.read_text())
+    record, titles = old, {}
+    if args.command == "update":
+        record, titles = to_record(fetch())
+        check_against(old, record)
+    try:
+        index, llms = render(record, data)
+    except Hold as hold:
+        print(hold, *hold.missing, sep="\n", file=sys.stderr)
+        if args.issue_body:
+            args.issue_body.write_text(issue_body(hold.missing, titles, data))
+        return HOLD
+    INDEX.write_text(index)
+    LLMS.write_text(llms)
+    RECORD.write_text(dump_record(record))
+    print(f"{len(record['merged'])} merged, {len(record['open'])} open, {len(record['closed'])} closed")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

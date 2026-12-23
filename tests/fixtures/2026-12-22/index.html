@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>David M. Celekli · Workpapers: upstream fixes, RevOps wiki, skills and evals</title>
+<meta name="description" content="How David M. Celekli picks and verifies upstream fixes, the 14 ways AI judges produced wrong scores across 16 projects, and the design and testing behind his RevOps wiki, agent skills and evals.">
+<link rel="canonical" href="https://davidcelekli.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="David M. Celekli · Workpapers">
+<meta property="og:description" content="The method behind the upstream fixes, the RevOps wiki, the agent skills and the evals, with every figure linked to its source.">
+<meta property="og:url" content="https://davidcelekli.github.io/">
+<meta name="theme-color" content="#f6f3ea">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/fonts/figtree-latin-normal-400-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/bricolage-grotesque-latin-normal-400-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Plain-text summary for agents">
+<link rel="me" href="https://davidcelekli.com/">
+<link rel="me" href="https://github.com/davidcelekli">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"ProfilePage","@id":"https://davidcelekli.github.io/#page","url":"https://davidcelekli.github.io/","name":"David M. Celekli · Workpapers","inLanguage":"en","dateModified":"2026-12-22","mainEntity":{"@type":"Person","@id":"https://davidcelekli.com/#person","name":"David M. Celekli","alternateName":["David Celekli","David Mizrahi Celekli"],"jobTitle":"Revenue operations leader","url":"https://davidcelekli.com/","sameAs":["https://github.com/davidcelekli","https://www.linkedin.com/in/davidmcelekli","https://davidcelekli.com/","https://davidcelekli.github.io/"]},"about":[{"@type":"SoftwareSourceCode","name":"davidc-revops","codeRepository":"https://github.com/davidcelekli/davidc-revops","license":"https://opensource.org/licenses/MIT"},{"@type":"WebSite","name":"RevOps wiki","url":"https://davidcelekli.com/wiki/"},{"@type":"Dataset","name":"revops-metrics-bench-data","url":"https://github.com/davidcelekli/revops-metrics-bench-data"}],"mentions":[{"@type":"SoftwareApplication","name":"Gradia","url":"https://www.gradiahq.com","creator":{"@type":"Person","name":"Rudy Celekli"}}]}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="t-traced" viewBox="0 0 20 20"><path d="M3.2 10.6l3.9 3.7L16.8 4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 17.2h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></symbol>
+    <symbol id="t-fail" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.6" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 5.6v5.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="10" cy="14.2" r="1.25" fill="currentColor"/></symbol>
+    <symbol id="t-pending" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="2.6 2.4"/></symbol>
+  </defs>
+</svg>
+
+<header class="bar">
+  <div class="bar-in">
+    <a class="who" href="#top">David M. Celekli</a>
+    <nav aria-label="Workpapers">
+      <a href="#upstream"><span class="wp">A</span>Upstream</a>
+      <a href="#judges"><span class="wp">B</span>Judges</a>
+      <a href="#wiki"><span class="wp">C</span>Wiki</a>
+      <a href="#skills"><span class="wp">D</span>Skills</a>
+      <a href="#evals"><span class="wp">E</span>Evals</a>
+      <a href="#roadmap"><span class="wp">F</span>Roadmap</a>
+    </nav>
+    <div class="out">
+      <a class="site" href="https://davidcelekli.com">davidcelekli.com</a>
+      <a href="https://github.com/davidcelekli">GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<!-- ================= OPENING ================= -->
+<section class="opening wrap" id="top" aria-labelledby="title">
+  <div class="opening-grid">
+    <div>
+      <h1 id="title">David M. Celekli<span class="role">Revenue operations, worked in the open. These are the workpapers behind the numbers.</span></h1>
+      <p class="lede">I've spent more than 14 years building the systems underneath revenue. Since December 2026 I've been doing it in public: fixing wrong numbers in other people's finance, CRM and AI-evaluation software, and publishing a RevOps wiki, agent skills and the evals that test them. This page is the method. It explains how each piece was built and why, and the key figures carry a tickmark that links to where you can check them. Everything else is in the repositories linked beside it.</p>
+      <ul class="legend" aria-label="Tickmark legend">
+        <li><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg>Traced to a public source</li>
+        <li><svg class="tm tm-fail" aria-hidden="true"><use href="#t-fail"/></svg>A failure found and fixed</li>
+        <li><svg class="tm tm-pending" aria-hidden="true"><use href="#t-pending"/></svg>Still open or not yet checked</li>
+      </ul>
+      <dl class="where" aria-label="Where each thing lives">
+        <div><dt>Career and results</dt><dd><a href="https://davidcelekli.com">davidcelekli.com</a>, with the résumé you can question</dd></div>
+        <div><dt>Every merged fix</dt><dd>One line each, by project, on my <a href="https://github.com/davidcelekli">GitHub profile</a></dd></div>
+        <div><dt>Skills and evals</dt><dd>The code, tests and every round in <a href="https://github.com/davidcelekli/davidc-revops">davidc-revops</a></dd></div>
+        <div><dt>The wiki</dt><dd>All 83 metrics and 588 source notes at <a href="https://davidcelekli.com/wiki/">davidcelekli.com/wiki</a></dd></div>
+        <div><dt>Eval method</dt><dd><a href="https://www.gradiahq.com">Gradia</a>, the evaluation framework by Rudy Celekli that I collaborate on, behind the judge statistics in workpapers B and E</dd></div>
+        <div><dt>This page</dt><dd>How each piece was chosen, built and tested, and what comes next</dd></div>
+      </dl>
+    </div>
+
+    <aside class="index" aria-labelledby="index-title">
+      <header><strong id="index-title">Index of workpapers</strong><span>Figures as of <!--g:asof-->22 Dec 2026<!--/g:asof--></span></header>
+      <ol>
+        <li><a class="row" href="#upstream"><span class="r">A</span><span class="t">Picking and proving upstream fixes<span class="s">The gate, the procedure, the record</span></span><span class="f"><!--g:decided_pct-->91%<!--/g:decided_pct--> merged</span></a></li>
+        <li><a class="row" href="#judges"><span class="r">B</span><span class="t">When the AI judge is wrong<span class="s">A failure catalogue built from merged fixes</span></span><span class="f"><!--g:modes-->14<!--/g:modes--> modes</span></a></li>
+        <li><a class="row" href="#wiki"><span class="r">C</span><span class="t">The RevOps wiki<span class="s">A graph agents can walk, with sourced claims</span></span><span class="f">588 notes</span></a></li>
+        <li><a class="row" href="#skills"><span class="r">D</span><span class="t">The agent skills<span class="s">What they refuse to guess, and how they're tested</span></span><span class="f">5,056 tests</span></a></li>
+        <li><a class="row" href="#evals"><span class="r">E</span><span class="t">The evals<span class="s">Four layers, every round, including the misses</span></span><span class="f">4 rounds</span></a></li>
+        <li><a class="row" href="#roadmap"><span class="r">F</span><span class="t">Roadmap<span class="s">Harbor tasks on RevBench-style environments</span></span><span class="f">Not built</span></a></li>
+      </ol>
+      <footer>Merge figures: GitHub search, <!--g:asof-->22 Dec 2026<!--/g:asof-->, excluding my own and collaborators' repositories.</footer>
+    </aside>
+  </div>
+</section>
+
+<!-- ================= A. UPSTREAM ================= -->
+<section class="wp wrap" id="upstream" aria-labelledby="a-title">
+  <div class="paper">
+    <div class="margin"><span class="ref">W/P A</span><span class="meta">Upstream</span><span class="meta">Source: GitHub search, PR bodies</span></div>
+    <div class="sheet-body">
+      <h2 id="a-title">Picking and proving upstream fixes</h2>
+      <p class="signoff"><span><!--g:opened-->340<!--/g:opened--> PRs opened, <!--g:opened_range-->10–22 Dec 2026<!--/g:opened_range--></span><span><!--g:merged-->123<!--/g:merged--> merged across <!--g:merged_projects-->49<!--/g:merged_projects--> projects</span></p>
+      <div class="prose">
+        <p class="lede">Most wrong numbers in business software aren't crashes. A report adds euros to yen, a forecast counts deals that already closed, an AI judge times out and the agent gets a zero. Nobody notices, because the output looks like a number. I go looking for those.</p>
+        <p>The full list of merged fixes, one plain sentence each, is on my <a href="https://github.com/davidcelekli">GitHub profile</a>. This workpaper covers what that list can't: how a target gets picked, what every pull request has to show before it's opened, and what the record looks like in aggregate.</p>
+      </div>
+
+      <h3>The gate: before any code</h3>
+      <div class="prose">
+        <p>A repository has to pass four checks before I write anything. It must be active, it must have merged pull requests from outsiders recently, it must have a confirmed and unclaimed bug or gap, and I must have read its contributing guide, its licence-agreement terms and its policy on AI-assisted work. Repositories that only merge staff work, or where someone has already claimed the issue, get passed over. Popular repositories often have a bug claimed within hours, so reading the code for an unreported gap works better than chasing open issues.</p>
+      </div>
+
+      <h3>The procedure: what every pull request shows</h3>
+      <ol class="procedure">
+        <li><div><strong>Reproduce it first</strong><p>Find the input that gives the wrong number, on the project's own main branch, before touching the code.</p></div></li>
+        <li><div><strong>A test that fails before the fix</strong><p>At least 55 of the <!--g:merged-->123<!--/g:merged--> merged descriptions show the new test failing on the old code <a class="tml" href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Amerged%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests" aria-label="Source: merged pull requests on GitHub"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a>. The count is a keyword lower bound, so the real number is higher.</p></div></li>
+        <li><div><strong>Check against numbers worked by hand</strong><p>At least 43 compare the result with values worked out independently, such as option sensitivities against central differences of the price across 3,200 cases in <a href="https://github.com/FinancePy-Org/FinancePy/pull/582">FinancePy #582</a>, or ACH control totals summed by hand in <a href="https://github.com/moov-io/ach/pull/2057">moov ACH #2057</a>.</p></div></li>
+        <li><div><strong>One focused change per project, then follow-ups</strong><p><!--g:single_merge_projects-->19<!--/g:single_merge_projects--> of the <!--g:merged_projects-->49<!--/g:merged_projects--> projects with a merge have exactly one. Where a project got several, the later ones built on what the maintainers had already accepted or asked for.</p></div></li>
+        <li><div><strong>Written fresh, in the project's own style</strong><p>No code carried between repositories. Sign-offs where a project requires them, and the maintainer's language where they write in it.</p></div></li>
+        <li><div><strong>Say what wasn't run</strong><p>Descriptions list the tests run, what couldn't run locally and why, and anything that already fails the same way on main.</p></div></li>
+        <li><div><strong>Disclose the tools</strong><p>At least 106 of <!--g:merged-->123<!--/g:merged--> merged descriptions state AI assistance in the form each project asks for. Where a project forbids that line, its rule wins.</p></div></li>
+      </ol>
+
+      <div class="schedule-wrap">
+        <table>
+          <caption>Schedule A-1 · Merged pull requests by what was wrong<small>Each PR counted once under its main theme · <!--g:merged-->123<!--/g:merged--> in total · <!--g:asof-->22 Dec 2026<!--/g:asof--></small></caption>
+          <thead><tr><th scope="col">Theme</th><th scope="col" class="n">PRs</th><th scope="col" class="n">Projects</th><th scope="col">Examples</th></tr></thead>
+          <tbody><!--g:a1_rows-->
+            <tr><th scope="row">AI-judge output and score aggregation</th><td class="n">24</td><td class="n">12</td><td><a class="pr" href="https://github.com/agentscope-ai/OpenJudge/pull/296">OpenJudge #296</a><a class="pr" href="https://github.com/comet-ml/opik/pull/10427">Opik #10427</a></td></tr>
+            <tr><th scope="row">Eval harnesses, golden sets, repeat runs</th><td class="n">15</td><td class="n">8</td><td><a class="pr" href="https://github.com/hidai25/eval-view/pull/289">EvalView #289</a><a class="pr" href="https://github.com/OfinTech/ofinTech-Desk/pull/179">ofinTech #179</a></td></tr>
+            <tr><th scope="row">AI assistants in finance and CRM apps</th><td class="n">6</td><td class="n">5</td><td><a class="pr" href="https://github.com/we-promise/sure/pull/6499">Sure #6499</a><a class="pr" href="https://github.com/wealthfolio/wealthfolio/pull/2973">Wealthfolio #2973</a></td></tr>
+            <tr><th scope="row">Money arithmetic</th><td class="n">19</td><td class="n">13</td><td><a class="pr" href="https://github.com/actualbudget/actual/pull/9945">Actual #9945</a><a class="pr" href="https://github.com/invoiceninja/invoiceninja/pull/13609">Invoice Ninja #13609</a></td></tr>
+            <tr><th scope="row">Dates, time zones, period edges</th><td class="n">10</td><td class="n">8</td><td><a class="pr" href="https://github.com/Countly/countly-server/pull/8349">Countly #8349</a><a class="pr" href="https://github.com/espocrm/espocrm/pull/3930">EspoCRM #3930</a></td></tr>
+            <tr><th scope="row">Revenue lifecycle: deals, forecasts, quotes, overdue</th><td class="n">21</td><td class="n">12</td><td><a class="pr" href="https://github.com/ever-co/gauzy/pull/12450">Gauzy #12450</a><a class="pr" href="https://github.com/pdovhomilja/nextcrm-app/pull/620">NextCRM #620</a></td></tr>
+            <tr><th scope="row">Quant models and statistics</th><td class="n">9</td><td class="n">4</td><td><a class="pr" href="https://github.com/FinancePy-Org/FinancePy/pull/567">FinancePy #567</a><a class="pr" href="https://github.com/maks-sh/scikit-uplift/pull/303">scikit-uplift #303</a></td></tr>
+            <tr><th scope="row">Payment files and data contracts</th><td class="n">7</td><td class="n">3</td><td><a class="pr" href="https://github.com/moov-io/ach/pull/2056">moov ACH #2056</a><a class="pr" href="https://github.com/datacontract/datacontract-cli/pull/1923">datacontract #1923</a></td></tr>
+            <tr><th scope="row">Report tests in finance and analytics apps</th><td class="n">4</td><td class="n">4</td><td><a class="pr" href="https://github.com/umami-software/umami/pull/4886">Umami #4886</a><a class="pr" href="https://github.com/akaunting/akaunting/pull/3466">Akaunting #3466</a></td></tr>
+            <tr><th scope="row">Product fixes and features</th><td class="n">8</td><td class="n">5</td><td><a class="pr" href="https://github.com/freescout-help-desk/freescout/pull/5951">FreeScout #5951</a><a class="pr" href="https://github.com/cube-js/cube/pull/13449">Cube #13449</a></td></tr>
+            <tr class="total"><th scope="row">Total</th><td class="n">123</td><td class="n">49</td><td>80 fixes, 28 features or new checks, 15 test-only</td></tr>
+          <!--/g:a1_rows--></tbody>
+        </table>
+      </div>
+      <p class="prose">The first three rows are the AI and evaluation work, <!--g:ai_prs-->45<!--/g:ai_prs--> pull requests. The middle three are money, time and revenue meaning, <!--g:money_prs-->50<!--/g:money_prs-->. Those two groups are the same skill pointed at different software: knowing what the number is supposed to mean and testing whether it does.</p>
+
+      <div class="schedule-wrap">
+        <table>
+          <caption>Schedule A-2 · The record<small>GitHub search, <!--g:asof-->22 Dec 2026<!--/g:asof-->, excluding my own and collaborators' repositories · <a href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Amerged%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests">merged</a> · <a href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Aopen%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests">open</a> · <a href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Aclosed%20is%3Aunmerged%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests">closed</a></small></caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col" class="n">Value</th><th scope="col">Note</th></tr></thead>
+          <tbody><!--g:a2_rows-->
+            <tr><th scope="row">Pull requests opened</th><td class="n">340</td><td>From 10 to 22 December 2026</td></tr>
+            <tr><th scope="row">Merged</th><td class="n">123</td><td>Across 49 projects</td></tr>
+            <tr><th scope="row">Closed without merging</th><td class="n">12</td><td>Across 11 projects</td></tr>
+            <tr><th scope="row">Still open</th><td class="n">205</td><td>Across 123 projects <svg class="tm tm-pending" aria-label="still open" role="img"><use href="#t-pending"/></svg></td></tr>
+            <tr><th scope="row">Merged, of those decided</th><td class="n">91%</td><td>123 of 135. Not a rate over everything opened.</td></tr>
+            <tr><th scope="row">Median time to merge</th><td class="n">17.0 h</td><td>70 of 123 within a day; slowest 11.5 days</td></tr>
+          <!--/g:a2_rows--></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= B. JUDGES ================= -->
+<section class="wp wrap" id="judges" aria-labelledby="b-title">
+  <div class="paper">
+    <div class="margin"><span class="ref">W/P B</span><span class="meta">AI judges</span><span class="meta">Source: merged PRs in <!--g:judge_projects-->16<!--/g:judge_projects--> projects</span></div>
+    <div class="sheet-body">
+      <h2 id="b-title">When the AI judge is wrong, the score still looks fine</h2>
+      <p class="signoff"><span><!--g:modes-->14<!--/g:modes--> failure modes</span><span>Fixes merged in <!--g:judge_projects-->16<!--/g:judge_projects--> evaluation and AI projects</span></p>
+      <div class="prose">
+        <p class="lede">Evaluation tools ask a model to grade another model's work, then turn the grades into a score people ship on. Across <!--g:ai_prs-->45<!--/g:ai_prs--> merged fixes, the same mistakes kept coming back. The judge didn't answer, or answered something unreadable, and the tool recorded a number anyway.</p>
+        <p>This schedule groups them by where in the pipeline they happen. Each row links to the merged fixes, and, where the same mode turned up again, to the pull request still under review. Open ones aren't counted anywhere.</p>
+      </div>
+
+      <div class="filters" data-filter-for="taxonomy" data-status="tax-status" role="group" aria-label="Filter by pipeline stage" hidden><!--g:b1_filters-->
+        <button type="button" data-stage="all" aria-pressed="true">All<span class="c">14</span></button>
+        <button type="button" data-stage="call" aria-pressed="false">Calling the judge<span class="c">2</span></button>
+        <button type="button" data-stage="read" aria-pressed="false">Reading the reply<span class="c">4</span></button>
+        <button type="button" data-stage="sum" aria-pressed="false">Adding it up<span class="c">5</span></button>
+        <button type="button" data-stage="check" aria-pressed="false">Checking the checker<span class="c">3</span></button>
+      <!--/g:b1_filters--></div>
+      <p class="status-line" id="tax-status" aria-live="polite"></p>
+
+      <div class="schedule-wrap">
+        <table id="taxonomy" class="stack">
+          <caption>Schedule B-1 · How a wrong judge became a believable score<small>Merged fixes count; open PRs are listed for reference only</small></caption>
+          <thead><tr><th scope="col">Failure mode</th><th scope="col">What happened</th><th scope="col">Merged fixes</th><th scope="col">Same mode, open</th></tr></thead>
+          <tbody><!--g:b1_rows-->
+            <tr data-stage="call"><th scope="row">A judge error became a score</th><td>A timeout was scored 0, the same as the worst verdict, so a network fault looked like a bad agent. A skipped question was averaged in as 0.</td><td><a class="pr" href="https://github.com/agentscope-ai/OpenJudge/pull/296">OpenJudge #296</a><a class="pr" href="https://github.com/Asymptote-Labs/agent-beacon/pull/1871">Agent Beacon #1871</a><a class="pr" href="https://github.com/NVIDIA/AutoFA/pull/73">AutoFA #73</a></td><td><a class="pr" href="https://github.com/Giskard-AI/giskard-oss/pull/3052">Giskard #3052</a></td></tr>
+            <tr data-stage="call"><th scope="row">A failed reply counted as a pass</th><td>The judge failed, and the record still passed in the summary, or the metric reported success.</td><td><a class="pr" href="https://github.com/MigoXLab/dingo/pull/564">Dingo #564</a><a class="pr" href="https://github.com/rhesis-ai/rhesis/pull/3550">Rhesis #3550</a></td><td><a class="pr" href="https://github.com/hidai25/eval-view/pull/293">EvalView #293</a></td></tr>
+            <tr data-stage="read"><th scope="row">An unreadable reply got a middle score</th><td>A reply that couldn't be parsed was scored 3 out of 5, and could decide an A/B comparison, or was counted as a "No".</td><td><a class="pr" href="https://github.com/dgunning/edgartools/pull/2146">EdgarTools #2146</a><a class="pr" href="https://github.com/oumi-ai/oumi/pull/2816">Oumi #2816</a></td><td></td></tr>
+            <tr data-stage="read"><th scope="row">An off-scale score was accepted</th><td>Asked for 0 to 10, the judge said 85 and it was stored as 0.84. "NaN" and 85/10 were graded as passes.</td><td><a class="pr" href="https://github.com/comet-ml/opik/pull/10427">Opik #10427</a><a class="pr" href="https://github.com/MigoXLab/dingo/pull/563">Dingo #563</a></td><td><a class="pr" href="https://github.com/truera/trulens/pull/3191">TruLens #3191</a></td></tr>
+            <tr data-stage="read"><th scope="row">The reply was misread</th><td>"Lost, not won" was recorded as won. A one-line risk was split into one risk per letter. A <code>null</code> list crashed three evaluators.</td><td><a class="pr" href="https://github.com/melgarafael/DeskcommCRM/pull/6643">DeskcommCRM #6643</a><a class="pr" href="https://github.com/DRYTRIX/TimeTracker/pull/1088">TimeTracker #1088</a><a class="pr" href="https://github.com/dynamiq-ai/dynamiq/pull/1241">Dynamiq #1241</a></td><td><a class="pr" href="https://github.com/Agenta-AI/agenta/pull/9011">Agenta #9011</a></td></tr>
+            <tr data-stage="read"><th scope="row">The judge's own arithmetic was trusted</th><td>A difficulty score copied the judge's total even when its sum was wrong. It's now worked out from the three ratings.</td><td><a class="pr" href="https://github.com/MigoXLab/dingo/pull/565">Dingo #565</a></td><td></td></tr>
+            <tr data-stage="sum"><th scope="row">Rounding landed on the threshold</th><td>A perfect 10/10 failed about 1 time in 100 on float error. A report said "0.40, FAIL, below the 0.40 threshold" for 0.3958.</td><td><a class="pr" href="https://github.com/comet-ml/opik/pull/10537">Opik #10537</a><a class="pr" href="https://github.com/NVIDIA/SkillEvaluator/pull/1159">SkillEvaluator #1159</a><a class="pr" href="https://github.com/comet-ml/opik/pull/10558">Opik #10558</a></td><td></td></tr>
+            <tr data-stage="sum"><th scope="row">Failures dropped from the denominator</th><td>Crashed runs were left out, so 2 passes in 10 runs showed as 100%. Failed comparisons still counted as always right or always wrong.</td><td><a class="pr" href="https://github.com/hidai25/eval-view/pull/289">EvalView #289</a><a class="pr" href="https://github.com/agentscope-ai/OpenJudge/pull/295">OpenJudge #295</a></td><td><a class="pr" href="https://github.com/ruvnet/ruflo/pull/5424">Ruflo #5424</a></td></tr>
+            <tr data-stage="sum"><th scope="row">The baseline used the wrong weights</th><td>With and without a skill were scored on different checks, and the baseline came out as 1.4 on a 0-to-1 scale.</td><td><a class="pr" href="https://github.com/NVIDIA/SkillEvaluator/pull/1157">SkillEvaluator #1157</a></td><td></td></tr>
+            <tr data-stage="sum"><th scope="row">Judge disagreement was hidden</th><td>A split panel looked unanimous. A setting for several judges was accepted, but only one ever ran.</td><td><a class="pr" href="https://github.com/ifixai-ai/iFixAi/pull/472">iFixAi #472</a><a class="pr" href="https://github.com/wshobson/agents/pull/891">wshobson/agents #891</a></td><td><a class="pr" href="https://github.com/ifixai-ai/iFixAi/pull/478">iFixAi #478</a></td></tr>
+            <tr data-stage="sum"><th scope="row">A small sample shown as certain</th><td>One accepted case out of one showed as a green 100%. A score change wasn't tested against chance. One run hid a flaky agent.</td><td><a class="pr" href="https://github.com/rhesis-ai/rhesis/pull/3529">Rhesis #3529</a><a class="pr" href="https://github.com/comet-ml/opik/pull/10527">Opik #10527</a><a class="pr" href="https://github.com/OfinTech/ofinTech-Desk/pull/179">ofinTech #179</a><a class="pr" href="https://github.com/dgunning/edgartools/pull/2168">EdgarTools #2168</a></td><td></td></tr>
+            <tr data-stage="check"><th scope="row">A setting was ignored without warning</th><td>Window size 0 scored an empty conversation. A mode spelled "PRECISION" scored every answer 0. A text-similarity score read only the first sentence.</td><td><a class="pr" href="https://github.com/comet-ml/opik/pull/10314">Opik #10314</a><a class="pr" href="https://github.com/dynamiq-ai/dynamiq/pull/1240">Dynamiq #1240</a><a class="pr" href="https://github.com/dynamiq-ai/dynamiq/pull/1232">Dynamiq #1232</a></td><td></td></tr>
+            <tr data-stage="check"><th scope="row">The judge was never checked against people</th><td>No measure of agreement with human labels, wrong passes or wrong fails. Golden sets now replace grading by a second model.</td><td><a class="pr" href="https://github.com/MigoXLab/dingo/pull/566">Dingo #566</a><a class="pr" href="https://github.com/melgarafael/DeskcommCRM/pull/6640">DeskcommCRM #6640</a><a class="pr" href="https://github.com/melgarafael/DeskcommCRM/pull/6672">DeskcommCRM #6672</a></td><td></td></tr>
+            <tr data-stage="check"><th scope="row">A guard test stopped checking</th><td>A test meant to keep one workspace out of another's data had lost its check, and still passed.</td><td><a class="pr" href="https://github.com/OfinTech/ofinTech-Desk/pull/174">ofinTech #174</a></td><td><a class="pr" href="https://github.com/Asymptote-Labs/agent-beacon/pull/1876">Agent Beacon #1876</a></td></tr>
+          <!--/g:b1_rows--></tbody>
+        </table>
+      </div>
+
+      <div class="note">
+        <h4>The rule I took from this</h4>
+        <p>Every row is a number that looked valid while the thing it measured never happened, or happened differently. The fix is the same each time. A failure becomes an explicit error that averages and votes skip and that gets counted on its own, or the uncertainty gets shown next to the score. My own evals in <a href="#evals">workpaper E</a> follow that rule, and the roadmap in <a href="#roadmap">F</a> builds it into the harness.</p>
+      </div>
+      <p class="prose">Where this work follows a method, the method is <a href="https://www.gradiahq.com">Gradia</a>'s, the evaluation framework by Rudy Celekli, which I collaborate on. Pull requests that use it say so in one disclosed line. No Gradia code goes upstream.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= C. WIKI ================= -->
+<section class="wp wrap" id="wiki" aria-labelledby="c-title">
+  <div class="paper">
+    <div class="margin"><span class="ref">W/P C</span><span class="meta">Wiki</span><span class="meta">Source: SCHEMA.md, log.md, metrics.json</span></div>
+    <div class="sheet-body">
+      <h2 id="c-title">The wiki: written for agents first, so people get it too</h2>
+      <p class="signoff"><span>83 metrics · 69 failure modes · 588 source notes</span><span>872 nodes, 6,588 typed links</span></p>
+      <div class="prose">
+        <p class="lede">An agent doing RevOps work needs the same thing a new hire does: what each metric means, how the engine breaks, who owns the fix and how you'd prove it worked. Most of that lives in people's heads or in vendor blogs. So I wrote it down once, in plain Markdown, as a graph an agent can walk. The <a href="https://davidcelekli.com/wiki/">website</a> is the view for people.</p>
+      </div>
+
+      <h3>Design decisions, and why</h3>
+      <dl class="decisions">
+        <div><dt>Every link is written on one page only</dt><dd>The reverse link is computed. <strong>Why:</strong> two hand-kept copies of a link drift apart, and an agent following the stale one goes the wrong way.</dd></div>
+        <div><dt>Pages load in layers</dt><dd>A 2,000-word overview, then stage hubs, then a 350-word summary per page, then detail. <strong>Why:</strong> an agent should stop reading as soon as the question is answered. A lint rule enforces the summary limit.</dd></div>
+        <div><dt>Each fact has one home</dt><dd>Benchmarks live only on metric pages. <strong>Why:</strong> a number quoted in five places will be wrong in at least one of them after the next update.</dd></div>
+        <div><dt>Diagnosis can be walked</dt><dd>An interview answer leads to a failure mode, the metric that signals it, the metric that proves the fix, and the owner. 18 link types, from a closed list. <strong>Why:</strong> a missing step then shows up as a lint gap anyone can see.</dd></div>
+        <div><dt>Operator experience is kept apart</dt><dd>It's cited as its own label, generalised past name removal, and raw notes never enter the repository. <strong>Why:</strong> readers should be able to tell experience apart from evidence they can check.</dd></div>
+      </dl>
+
+      <h3>Where the claims come from</h3>
+      <div class="prose">
+        <p>Every claim has a footnote to a source note: one page per outside source, with its address, publication date, read date, licence, an evidence label and a section on its limits and bias. Research order is standards, filings, research and dated surveys first. A claim that rests only on a vendor or on my own experience has to say so in the text.</p>
+      </div>
+      <div class="schedule-wrap">
+        <table>
+          <caption>Schedule C-1 · The 588 source notes by evidence label<small>Counted from the note headers in <a href="https://github.com/davidcelekli/davidc-revops/tree/main/skills/revops-complete-audit/references/wiki/sources">wiki/sources</a></small></caption>
+          <thead><tr><th scope="col">Label</th><th scope="col" class="n">Notes</th><th scope="col">What it means for the claim</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Practitioner</th><td class="n">186</td><td>Named operators writing from their own work</td></tr>
+            <tr><th scope="row">Vendor</th><td class="n">145</td><td>Has an interest in the answer, which the claim has to state</td></tr>
+            <tr><th scope="row">Company</th><td class="n">82</td><td>A company's own published figures</td></tr>
+            <tr><th scope="row">Research</th><td class="n">59</td><td>Peer-reviewed or academic work</td></tr>
+            <tr><th scope="row">Filing</th><td class="n">49</td><td>Public company filings</td></tr>
+            <tr><th scope="row">Standard</th><td class="n">38</td><td>Accounting and industry standards, statutes</td></tr>
+            <tr><th scope="row">Survey</th><td class="n">29</td><td>Dated surveys with a stated sample</td></tr>
+            <tr class="total"><th scope="row">Total</th><td class="n">588</td><td></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note found">
+        <h4><svg class="tm tm-fail" aria-hidden="true"><use href="#t-fail"/></svg> What checking found</h4>
+        <p>An independent fact-check of 159 claims found 9 errors, 5.7%, all corrected <a class="tml" href="https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/log.md" aria-label="Source: wiki log"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a>. The same pass cut unsourced footnotes from 33% to about 7%. An AI-written benchmark page was rejected outright.</p>
+      </div>
+
+      <h3>Definitions a machine can hold you to</h3>
+      <div class="prose">
+        <p>Each of the 83 metric pages carries a stable ID such as <code>revops.renewal-expansion.net_revenue_retention</code>, the other names it goes by (each name belongs to one metric only), a 240-character hint with the rule agents most often get wrong, and a specification in a closed vocabulary: unit, aggregation, window, cohort, grain, direction, what's excluded. The build writes them to <a href="https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics.json">metrics.json</a>, and the skills' tests read that file, so changing either the wiki or the code alone fails a test.</p>
+      </div>
+      <div class="note found">
+        <h4><svg class="tm tm-fail" aria-hidden="true"><use href="#t-fail"/></svg> Why that mattered</h4>
+        <p>Once the definitions were machine-readable, an audit of all 83 against the code found that 19 skills computed something different from the wiki and one metric wasn't computed at all. All 20 were fixed, each with a test that failed on the old code. The renewals headline moved from one quarter's net revenue retention, 96.2%, to the trailing twelve months the wiki defines, 86.1% <a class="tml" href="https://github.com/davidcelekli/davidc-revops/pull/26" aria-label="Source: davidc-revops pull request 26"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a>.</p>
+      </div>
+      <div class="prose">
+        <p><svg class="tm tm-pending" aria-label="Not yet checked" role="img"><use href="#t-pending"/></svg> <strong>Review status, stated plainly.</strong> The pages were written with AI agents from the source notes, to the structure and rules above. Lint, the fact-check and the evals in workpaper E check them. Under the wiki's own rule, no page is yet marked as verified by a person. That's the next step.</p>
+        <p>Ideas credited, no text or code copied: Open Knowledge Format, Interpretable Context Methodology, Karpathy's LLM wiki pattern, OpenKB, Cube and Unity Catalog. The full rules are in <a href="https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/SCHEMA.md">SCHEMA.md</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= D. SKILLS ================= -->
+<section class="wp wrap" id="skills" aria-labelledby="d-title">
+  <div class="paper">
+    <div class="margin"><span class="ref">W/P D</span><span class="meta">Skills</span><span class="meta">Source: davidc-revops README, SKILL.md files</span></div>
+    <div class="sheet-body">
+      <h2 id="d-title">The skills: say what's known, and refuse to guess the rest</h2>
+      <p class="signoff"><span>18 specialist skills and a complete audit</span><span>MIT licence</span></p>
+      <div class="prose">
+        <p class="lede">The first thing that goes wrong when an agent does RevOps work is confidence. It'll compute a win rate from twelve deals, read <code>1.234,50</code> as one thousand, or fill a missing column with a sensible-looking assumption. The skills are built around not doing that.</p>
+        <p>The list of skills and the install commands are on my <a href="https://github.com/davidcelekli">GitHub profile</a>. Here's what each one is made of and the rules they share.</p>
+      </div>
+
+      <h3>What a skill is</h3>
+      <div class="prose">
+        <p>A folder with instructions an agent reads (<code>SKILL.md</code>), deterministic scripts that do the arithmetic (Python standard library, or TypeScript on Node with no installs), header-only CSV templates and a references folder with the method and its sources. The agent decides what to run. The scripts do the counting, because a model shouldn't be the thing adding up the pipeline. Each <code>SKILL.md</code> ends with a "Grounded in" list of the wiki pages it relies on.</p>
+      </div>
+
+      <h3>Rules every skill follows</h3>
+      <dl class="decisions">
+        <div><dt>Read the exports you already have</dt><dd>A missing file or column makes a check "not assessed". It never becomes a finding, and it's never guessed.</dd></div>
+        <div><dt>Every rate shows its sample</dt><dd>A count and a 95% Wilson interval, labelled "small sample" under 30.</dd></div>
+        <div><dt>Ambiguous amounts aren't read</dt><dd><code>1.234,50</code> or <code>€1.200</code> are counted as unread and listed for a person to check. Several of my upstream fixes were this exact bug.</dd></div>
+        <div><dt>Every threshold says where it's from</dt><dd>Labelled research, practitioner, company, vendor or pack default, and all of them configurable.</dd></div>
+        <div><dt>Read-only, with one exception</dt><dd>Call notes to CRM writes only approved changes, after saving a rollback file. It reads back each write, and treats a timed-out write as unknown and never retries it.</dd></div>
+        <div><dt>Your names, same numbers</dt><dd>A prep run learns your own field, stage and segment names. Tests prove renaming changes the words and never the numbers.</dd></div>
+        <div><dt>Hidden instructions get flagged</dt><dd>Text in an export that addresses an AI is reported, even when split up with zero-width characters.</dd></div>
+      </dl>
+
+      <h3>How the complete audit writes a plan</h3>
+      <div class="prose">
+        <p>The audit draws its questions, failure modes, fixes, metrics and owners from the wiki. It runs the specialist skills on whatever exports exist as evidence and interviews only for what the data can't settle. Its plan-writing rules came out of the eval rounds in workpaper E:</p>
+        <ul>
+          <li>Sort every interview note into "problem" or "working" before reading anything else.</li>
+          <li>One problem per note, and the first fix picked by severity, never by how quick or cheap it is.</li>
+          <li>Exactly one owner with the authority to act. "Leadership", "the team" and "TBD" aren't owners.</li>
+          <li>Figures come only from the client's notes and data, never quoted in from outside as fact.</li>
+        </ul>
+      </div>
+
+      <div class="schedule-wrap">
+        <table>
+          <caption>Schedule D-1 · Tests on the skills<small><a href="https://github.com/davidcelekli/davidc-revops#tests">davidc-revops README</a>, as of 17 Dec 2026 · CI on oldest and newest supported Python and Node</small></caption>
+          <thead><tr><th scope="col">Test</th><th scope="col" class="n">Result</th><th scope="col">What it proves</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Skill test suites</th><td class="n">5,056 pass</td><td>Across 19 suites</td></tr>
+            <tr><th scope="row">Six simulated companies</th><td class="n">232 / 232</td><td>Planted findings found</td></tr>
+            <tr><th scope="row">Cross-skill consistency</th><td class="n">0 errors</td><td>The same metric agrees across skills on 7 datasets</td></tr>
+            <tr><th scope="row">Invariance and hostile input</th><td class="n">14 pass</td><td>Shuffled rows, renamed columns, shifted dates, scaled currency, hostile text</td></tr>
+            <tr><th scope="row">Random-input rules</th><td class="n">Pass</td><td>Gross retention never above net; new accounts never move net retention; a failure prints its seed</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="note found">
+        <h4><svg class="tm tm-fail" aria-hidden="true"><use href="#t-fail"/></svg> Failures the tests caught</h4>
+        <ul>
+          <li>A Korean contract written with <code>₩</code> came back "not assessed", because the currency sign tables didn't have it. Fixed in four skills <a class="tml" href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/HELDOUT.md" aria-label="Source: HELDOUT.md"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a>.</li>
+          <li>An ideal-customer backtest with too little data said "passed". It now says "inconclusive" <a class="tml" href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/RESULTS.md" aria-label="Source: RESULTS.md"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a>.</li>
+          <li>One fix introduced a new error, a count that said 9 of 10 while its list showed 10 of 10. It failed 7 reports in the next judge pass and was fixed.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= E. EVALS ================= -->
+<section class="wp wrap" id="evals" aria-labelledby="e-title">
+  <div class="paper">
+    <div class="margin"><span class="ref">W/P E</span><span class="meta">Evals</span><span class="meta">Source: bench/ and evals/ in davidc-revops</span></div>
+    <div class="sheet-body">
+      <h2 id="e-title">The evals, including the rounds that missed</h2>
+      <p class="signoff"><span>Four layers</span><span>Every round published</span></p>
+      <div class="prose">
+        <p class="lede">A test you keep fixing until it passes proves very little on its own. So each layer asks a different question, the scores I tuned against are kept apart from the ones I didn't, and the misses stay in the write-ups.</p>
+        <p>The latest result and its headline table are on my <a href="https://github.com/davidcelekli">GitHub profile</a>. This workpaper is the design and the history.</p>
+      </div>
+
+      <div class="schedule-wrap">
+        <table>
+          <caption>Schedule E-1 · Four layers, four questions</caption>
+          <thead><tr><th scope="col">Layer</th><th scope="col">Question it answers</th><th scope="col">Latest result</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">100-company bench</th><td>Do the skills find planted problems in messy exports, and ignore the decoys?</td><td>199,755 of 199,758 checks; 0 of 41,191 decoys flagged; blind score on 25 companies kept aside 98.3–99.6% <a class="tml" href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/RESULTS.md" aria-label="Source: bench RESULTS.md"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a></td></tr>
+            <tr><th scope="row">Wiki correctness</th><td>Are the methods themselves right, judged against the wiki's sourced definitions?</td><td>90 of 91 frozen cases; 23 of 23 deliberately broken skills caught; one known failure left failing <a class="tml" href="https://github.com/davidcelekli/davidc-revops/blob/main/evals/wiki/RESULTS.md" aria-label="Source: wiki evals results"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a></td></tr>
+            <tr><th scope="row">Skills A/B</th><td>Does a model write a better 90-day plan with the skills and wiki than without?</td><td>Four rounds; the schedule below <a class="tml" href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/skills-ab/README.md" aria-label="Source: skills A/B README"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a></td></tr>
+            <tr><th scope="row">Metrics benchmark</th><td>Can a model calculate seven RevOps metrics from a stated rule?</td><td>147 items, 548 stored wrong answers; no model run yet <svg class="tm tm-pending" aria-label="pending" role="img"><use href="#t-pending"/></svg></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>How the A/B test is built</h3>
+      <dl class="decisions">
+        <div><dt>Scenarios frozen before any plan</dt><dd>Each simulated company gets a stage, a profile and three to nine interview notes, some describing planted problems and some healthy. Their hashes are frozen before a single plan is written.</dd></div>
+        <div><dt>Two arms, one difference</dt><dd>Same brief, model, effort and web search. The baseline runs in an empty folder with no settings, memory or skills. The skills arm adds one sentence pointing it at the skills, because a pilot without that sentence never opened them.</dd></div>
+        <div><dt>Six yes/no checks</dt><dd>Diagnosis, priority, ownership, verification, uncertainty and business fit, plus a preference. Keys list the planted problems, and owners and proof metrics from the wiki count as one acceptable answer among several.</dd></div>
+        <div><dt>Blind, then swapped</dt><dd>A and B are assigned by hash, with paths and skill names scrubbed. From round 2 every pair is graded twice with the order swapped, and the judge's agreement with itself is measured with <a href="https://www.gradiahq.com">Gradia</a>'s calibration statistics.</dd></div>
+      </dl>
+
+      <div class="schedule-wrap">
+        <table>
+          <caption>Schedule E-2 · Every round of the skills A/B test<small>Claude Sonnet 5.5 writes and judges · rubric checks passed, with skills / without · compare within a row only · <a href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/skills-ab/README.md">round write-ups</a></small></caption>
+          <thead><tr><th scope="col">Round</th><th scope="col" class="n">Companies</th><th scope="col" class="n">Checks with / without</th><th scope="col" class="n">All six passed</th><th scope="col" class="n">Judge agrees with itself</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">First run, 17 Dec</th><td class="n">100</td><td class="n">493 / 351 of 600</td><td class="n">37 / 4</td><td class="n">not measured</td></tr>
+            <tr><th scope="row">After fixes, kept-aside half (not fully unseen)</th><td class="n">50</td><td class="n">275 / 153 of 300</td><td class="n">30 / 0</td><td class="n">not measured</td></tr>
+            <tr><th scope="row">Round 2, new pairings</th><td class="n">100</td><td class="n">566 / 282 of 600</td><td class="n">79 / 0</td><td class="n">92.6%, κ 0.82</td></tr>
+            <tr><th scope="row">Round 3, 19 Dec</th><td class="n">100</td><td class="n">579 / 272 of 600</td><td class="n">85 / 0</td><td class="n">92.0%, κ 0.80</td></tr>
+            <tr><th scope="row">Round 4, unseen set, new rules</th><td class="n">98</td><td class="n">575 / 258–274 of 588</td><td class="n">86 / 0</td><td class="n">90.9%, κ 0.78</td></tr>
+            <tr><th scope="row">Held-out, GPT-6.2 Sol, 15 Dec</th><td class="n">50</td><td class="n">291 / 229 of 300</td><td class="n">42 / 3</td><td class="n">different rubric wording</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose">The rows aren't a trend line. The scenario sets, keys and regradings differ between them, and the same unchanged baseline plans scored 351, 312 and then 275 as they were regraded alongside each new round (the first run, round 1 after fixes, and round 2). That drift is why each row compares two arms graded together, and nothing across rows.</p>
+
+      <div class="note found">
+        <h4><svg class="tm tm-fail" aria-hidden="true"><use href="#t-fail"/></svg> Round 1: the skills made the plans overconfident</h4>
+        <p>On the uncertainty check the model did better without the skills, 93 against 81. Plans written with them quoted outside benchmarks as if they were the client's facts. I read the judge's reasons, found five gaps and wrote one rule for each. I wrote the rules from half the companies by stage and tested them on the other half, which went from 252 to 275 of 300. In round 2 all 19 remaining uncertainty failures quoted an outside figure, so a rule now says figures come only from the notes. Uncertainty rose to 93 against 88. The write-up flags that rule as shaped to the judge, because a practitioner might well accept a sourced benchmark.</p>
+      </div>
+
+      <div class="note found">
+        <h4><svg class="tm tm-fail" aria-hidden="true"><use href="#t-fail"/></svg> Round 4: a bar set in advance, and missed</h4>
+        <p>Before any round 4 plan was written, a <a href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/skills-ab/round4/SHIP_RULE.md">ship rule</a> said new plan-writing rules had to beat the old ones by more than the baseline's own spread across four gradings. That spread came out at 16 checks, and the gain at 13.5. The write-up says the bar was missed. The rules were merged anyway, at my call and with the miss stated, because 25 plans gained and 7 lost, about 2 in 1,000 by chance, and the spread mostly reflects how a pairwise judge reacts to context.</p>
+      </div>
+
+      <h3>What's still open</h3>
+      <ul class="prose">
+        <li><svg class="tm tm-pending" aria-hidden="true"><use href="#t-pending"/></svg> Ratings by RevOps practitioners are pending for every round. Until then the same model family writes and judges.</li>
+        <li><svg class="tm tm-pending" aria-hidden="true"><use href="#t-pending"/></svg> Two checks, uncertainty and business fit, never reached the 0.60 agreement target. They're the hardest to judge and the least reliable figures in the table.</li>
+        <li><svg class="tm tm-pending" aria-hidden="true"><use href="#t-pending"/></svg> The <a href="https://github.com/davidcelekli/revops-metrics-bench-data">metrics benchmark</a> has a second calculator sharing no code and 21 hand-worked items that agree, but no person has checked the items yet, and no model has been run. It's proposed to OpenCompass in <a href="https://github.com/open-compass/opencompass/pull/2837">#2837</a>.</li>
+      </ul>
+      <p class="prose">Dataset checks and judge statistics use <a href="https://www.gradiahq.com">Gradia</a>, by Rudy Celekli, which I collaborate on. It's called by path from the bench and no Gradia code is in the repository.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= F. ROADMAP ================= -->
+<section class="wp wrap" id="roadmap" aria-labelledby="f-title">
+  <div class="paper">
+    <div class="margin"><span class="ref">W/P F</span><span class="meta">Roadmap</span><span class="meta">Future state</span></div>
+    <div class="sheet-body">
+      <h2 id="f-title">Next: Harbor tasks in RevBench-style environments</h2>
+      <div class="future">
+        <span class="stamp">Not built · future state</span>
+        <div class="prose">
+          <p class="lede">Today's A/B test grades a written plan. The next step grades work: an agent dropped into a company's CRM, billing and contract exports with a real task, a deadline and messages arriving mid-task, checked by code wherever code can check it.</p>
+          <p>Two public projects show how. <a href="https://github.com/snorkel-ai/RevBench">RevBench</a> builds sales and RevOps tasks as sealed environments: a folder of exports, memos and threads, often a live open-source CRM, and messages injected while the agent works. <a href="https://github.com/harbor-framework/harbor">Harbor</a> runs tasks like these at scale. Each task is an instruction, an environment, a reference solution and a test script that writes a reward. Harbor can also install a repository's skills folder into the agent, and records which version of each skill it used.</p>
+        </div>
+        <ol class="phases">
+          <li><span class="ph">Phase 1</span><h4>Environments</h4><p>Simulated companies written from scratch on RevBench's pattern, seeded from the simulated companies already in the bench and from the 83 metric definitions. They cover every stage the skills span, from ideal-customer scoring to renewals, where RevBench mostly covers deal execution.</p></li>
+          <li><span class="ph">Phase 2</span><h4>Harbor tasks</h4><p>Each task's test script computes the expected figures (coverage, net retention, aged receivables, forecast) from the seeded data and writes a labelled reward. A model judge grades only the prose, and its failures are recorded as invalid, never as zero.</p></li>
+          <li><span class="ph">Phase 3</span><h4>With and without</h4><p>The same dataset run three ways: no skills, with the skills, and with the skills plus the wiki bundled as files, since the sandboxes have no network. Same agent, model and attempts per task in every arm.</p></li>
+        </ol>
+        <h3>Guardrails taken from workpaper B</h3>
+        <ul class="prose">
+          <li>Failed trials are left out of the score and counted separately.</li>
+          <li>Off-scale or unreadable judge scores are errors.</li>
+          <li>Several judges, with their spread reported.</li>
+          <li>A noise bar set before the run, and paired tests.</li>
+          <li>The reference solution must score 1.0 and a deliberately broken run must score 0, before any agent is graded.</li>
+        </ul>
+        <h3>Open questions</h3>
+        <ul class="prose">
+          <li>RevBench has no licence, and its README asks that solutions and rubrics not be published. This plan copies its structure only: no tasks, rubrics, names or files.</li>
+          <li>Harbor's documents differ on whether a missing reward counts as zero or is left out of the mean. That needs settling before any result is published.</li>
+          <li>Whether the CRM in each environment can be built cleanly from the upstream open-source project without touching RevBench's files.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="end wrap">
+  <div class="cols">
+    <div>
+      <h2>Repositories</h2>
+      <ul>
+        <li><a href="https://github.com/davidcelekli/davidc-revops">davidc-revops</a>: skills, wiki source, bench, evals</li>
+        <li><a href="https://github.com/davidcelekli/revops-metrics-bench-data">revops-metrics-bench-data</a>: the 147-item benchmark</li>
+        <li><a href="https://github.com/davidcelekli/zero-thesis">zero-thesis</a>: writing outside work</li>
+      </ul>
+    </div>
+    <div>
+      <h2>Elsewhere</h2>
+      <ul>
+        <li><a href="https://davidcelekli.com">davidcelekli.com</a>: career, results, résumé</li>
+        <li><a href="https://davidcelekli.com/wiki/">The RevOps wiki</a></li>
+        <li><a href="https://github.com/davidcelekli">GitHub profile</a>: every merged fix</li>
+        <li><a href="https://www.gradiahq.com">Gradia</a>: the evaluation framework by Rudy Celekli</li>
+        <li><a href="https://www.linkedin.com/in/davidmcelekli">LinkedIn</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2>About these figures</h2>
+      <p>Upstream figures come from GitHub's public search on <!--g:asof_long-->22 December 2026<!--/g:asof_long-->. Skill, wiki and eval figures come from the repository files linked beside them. <a href="llms.txt">A plain-text summary for agents</a> is also available.</p>
+    </div>
+  </div>
+  <p class="fine">Evaluation method credit: <a href="https://www.gradiahq.com">Gradia</a>, by Rudy Celekli. Fonts: Bricolage Grotesque and Figtree, SIL Open Font License.</p>
+</footer>
+
+<script src="assets/site.js" defer></script>
+</body>
+</html>
