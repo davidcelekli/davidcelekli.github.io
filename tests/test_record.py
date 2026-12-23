@@ -83,6 +83,8 @@ class TodaysPages(Sandbox):
         self.assertEqual([(len(k), len(record.projects(k))) for _, k in f["theme_rows"]],
                          [(24, 12), (15, 8), (6, 5), (19, 13), (10, 8), (21, 12), (9, 4), (7, 3), (4, 4), (8, 5)])
         self.assertEqual((f["ai_prs"], f["money_prs"], f["modes"], f["judge_projects"]), (45, 50, 14, 16))
+        # keyword counts over the descriptions; the hand-typed page said at least 55, 43 and 106 by rules not kept
+        self.assertEqual((f["fails_first"], f["hand_checked"], f["ai_disclosed"]), (81, 40, 110))
 
     def test_markers_hide_nothing_visible(self):
         """With the markers taken out, the page reads as it did when the figures were typed by hand."""
@@ -171,6 +173,28 @@ class LiveTree(unittest.TestCase):
         index, llms = record.render(json.loads(record.RECORD.read_text()), json.loads(record.DATA.read_text()))
         self.assertEqual(index, record.INDEX.read_text())
         self.assertEqual(llms, record.LLMS.read_text())
+
+
+class DescriptionChecks(unittest.TestCase):
+    def test_a_test_failing_on_the_old_code(self):
+        yes = ["- On master 8 of these 10 new cases fail.", "Before the fix: 13 of the new tests failed.",
+               "Com o código antigo: `9 failed | 41 passed (50)`", "12 of them fail without the fix."]
+        no = ["19 tests fail on this Mac because scipy is not installed; the same tests fail on `main`.",
+              "On `main` it prints 50%, which counts Maybe as a fail.", "All tests pass."]
+        for body in yes:
+            self.assertIn("fails_first", record.checks(body), body)
+        for body in no:
+            self.assertNotIn("fails_first", record.checks(body), body)
+
+    def test_values_worked_out_by_hand(self):
+        self.assertIn("hand_checked", record.checks("Every expected figure is worked out by hand."))
+        self.assertIn("hand_checked", record.checks("Os valores esperados foram calculados à mão."))
+        self.assertNotIn("hand_checked", record.checks("The React UI was not checked by hand."))
+        self.assertNotIn("hand_checked", record.checks("Objects built by hand count as readable."))
+
+    def test_ai_disclosure(self):
+        self.assertIn("ai_disclosed", record.checks("AI-assisted: prepared with Claude Code."))
+        self.assertEqual(record.checks(None), [])
 
 
 class Dates(unittest.TestCase):

@@ -45,6 +45,37 @@ class Hold(Exception):
         self.missing = missing
 
 
+# ---------- what each merged PR's description shows ----------
+# Keyword rules behind three figures in workpaper A. Each figure is a lower bound: a description can show the thing
+# in words these rules don't catch. Stored per PR in data/record.json, so a change of rule shows in the diff.
+FAIL = re.compile(r"\b(fail\w*|falh\w*|vermelh\w*|red)\b", re.I)
+OLD = re.compile(r"\b(main|master|develop|dev)\b|original (source|code)|old (code|parser|component|mapping|rule)|previous (code|version|csv)|"
+                 r"before (the|this) (fix|change)|without (the|this) (fix|change|follow-up)|unfixed|unpatched|sem o conserto|c[oó]digo antigo|antes d[ao] (conserto|corre[cç][aã]o)", re.I)
+HAND = re.compile(r"\b(worked out|computed|calculated|checked|summed|derived|counted|added up|written out)( \w+){0,3} by hand|"
+                  r"hand[- ](computed|calculated|checked|worked|summed|derived)|central differences?|closed[- ]form|"
+                  r"computed (independently|separately)|(calculad|conferid|somad)[oa]s? (à|a) m[aã]o", re.I)
+NOT_FIRST = re.compile(r"same (way|tests?|failures?)?\s*(on|in|as)|also fail|already fail|not installed|on my (machine|mac)|this mac|pre-?existing|"
+                       r"as an? (fail|pass)|unrelated|environment|ambiente|mesmas? (na|da)|n[aã]o ficou verde|flaky", re.I)
+AI = re.compile(r"AI[- ]assist|assisted by AI|AI assistance|Claude|feito com (ajuda|aux[ií]lio) d[ae] IA|com ajuda de IA|assistido por IA|aux[ií]lio de IA", re.I)
+
+
+def lines(body):
+    return re.split(r"(?<=[.!?])\s+|\n", body or "")
+
+
+def checks(body):
+    """Which of the page's three keyword checks a PR description passes. Each is a lower bound: a description can
+    show the thing in words these rules don't catch."""
+    out = []
+    if any(FAIL.search(l) and OLD.search(l) and not NOT_FIRST.search(l) for l in lines(body)):
+        out.append("fails_first")
+    if any(not re.search(r"\b(not|never|n[aã]o)\b[^.\n]{0,25}$", (body or "")[:m.start()]) for m in HAND.finditer(body or "")):
+        out.append("hand_checked")
+    if AI.search(body or ""):
+        out.append("ai_disclosed")
+    return out
+
+
 # ---------- fetching ----------
 
 def rest(path):
@@ -95,6 +126,7 @@ def to_record(found):
             row = {"pr": key, "created": n["created_at"]}
             if state == "merged":
                 row["merged"] = n["pull_request"]["merged_at"]
+                row["checks"] = checks(n.get("body"))
             if state == "closed":
                 row["closed"] = n["closed_at"]
             rows.append(row)
@@ -192,6 +224,9 @@ def figures(record, data):
         "median_hours": f"{statistics.median(hours):.1f}",
         "within_day": sum(h < 24 for h in hours),
         "slowest_days": f"{max(hours) / 24:.1f}",
+        "fails_first": sum("fails_first" in r.get("checks", []) for r in record["merged"]),
+        "hand_checked": sum("hand_checked" in r.get("checks", []) for r in record["merged"]),
+        "ai_disclosed": sum("ai_disclosed" in r.get("checks", []) for r in record["merged"]),
         "single_merge_projects": sum(n == 1 for n in per_project.values()),
         "kinds": {kind: sum(data["prs"][k]["kind"] == kind for k in merged) for kind in data["kinds"]},
         "theme_rows": rows,
