@@ -773,6 +773,54 @@
   "JerBouma/FinanceToolkit#1048": {
    "theme": "Q",
    "kind": "feature"
+  },
+  "bruin-data/ingestr#1551": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "bruin-data/ingestr#1553": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "pigontech/inkvoice#95": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "pdovhomilja/nextcrm-app#658": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "pdovhomilja/nextcrm-app#659": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "pdovhomilja/nextcrm-app#661": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "howeyc/ledger#86": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "wshobson/agents#937": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "srpadmanabhuni/agentest#1264": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "comet-ml/opik#10698": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "google-deepmind/gbench#144": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "OfinTech/ofinTech-Desk#188": {
+   "theme": "P",
+   "kind": "feature"
   }
  },
  "stages": [
@@ -890,7 +938,8 @@
    "merged": [
     "hidai25/eval-view#289",
     "agentscope-ai/OpenJudge#295",
-    "AgenticDataBench/AgenticDataBench#5"
+    "AgenticDataBench/AgenticDataBench#5",
+    "comet-ml/opik#10698"
    ],
    "open": [
     "ruvnet/ruflo#5424"
@@ -929,7 +978,8 @@
     "comet-ml/opik#10527",
     "OfinTech/ofinTech-Desk#179",
     "dgunning/edgartools#2168",
-    "wshobson/agents#927"
+    "wshobson/agents#927",
+    "google-deepmind/gbench#144"
    ],
    "open": []
   },
@@ -1007,6 +1057,7 @@
   "we-promise/sure": "Sure",
   "wealthfolio/wealthfolio": "Wealthfolio",
   "wshobson/agents": "wshobson/agents",
-  "AgenticDataBench/AgenticDataBench": "AgenticDataBench"
+  "AgenticDataBench/AgenticDataBench": "AgenticDataBench",
+  "google-deepmind/gbench": "gbench"
  }
 }
