@@ -226,6 +226,14 @@
    "theme": "D",
    "kind": "test"
   },
+  "DRYTRIX/TimeTracker#1113": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "DRYTRIX/TimeTracker#1114": {
+   "theme": "R",
+   "kind": "feature"
+  },
   "dynamiq-ai/dynamiq#1232": {
    "theme": "J",
    "kind": "fix"
