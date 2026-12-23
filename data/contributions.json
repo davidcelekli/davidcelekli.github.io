@@ -849,6 +849,14 @@
   "DRYTRIX/TimeTracker#1122": {
    "theme": "R",
    "kind": "fix"
+  },
+  "kittendevv/Invio#214": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "pdovhomilja/nextcrm-app#665": {
+   "theme": "R",
+   "kind": "fix"
   }
  },
  "stages": [
