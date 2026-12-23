@@ -306,6 +306,10 @@
    "theme": "E",
    "kind": "fix"
   },
+  "google-deepmind/gbench#132": {
+   "theme": "E",
+   "kind": "fix"
+  },
   "hidai25/eval-view#289": {
    "theme": "E",
    "kind": "fix"
