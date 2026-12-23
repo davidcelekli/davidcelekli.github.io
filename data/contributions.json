@@ -130,6 +130,10 @@
    "theme": "T",
    "kind": "test"
   },
+  "Canner/WrenAI#2925": {
+   "theme": "D",
+   "kind": "fix"
+  },
   "comet-ml/opik#10314": {
    "theme": "J",
    "kind": "fix"
@@ -292,6 +296,10 @@
   },
   "ghostfolio/ghostfolio#8582": {
    "theme": "A",
+   "kind": "fix"
+  },
+  "google-deepmind/gbench#131": {
+   "theme": "E",
    "kind": "fix"
   },
   "hidai25/eval-view#289": {
