@@ -1005,6 +1005,26 @@
   "pdovhomilja/nextcrm-app#673": {
    "theme": "R",
    "kind": "feature"
+  },
+  "eitchtee/WYGIWYH#720": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "eitchtee/WYGIWYH#721": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "howeyc/ledger#87": {
+   "theme": "P",
+   "kind": "fix"
+  },
+  "howeyc/ledger#88": {
+   "theme": "P",
+   "kind": "fix"
+  },
+  "wshobson/agents#945": {
+   "theme": "R",
+   "kind": "fix"
   }
  },
  "stages": [
