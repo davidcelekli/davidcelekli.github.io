@@ -1045,6 +1045,18 @@
   "srpadmanabhuni/agentest#1313": {
    "theme": "E",
    "kind": "fix"
+  },
+  "rhesis-ai/rhesis#3613": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "OfinTech/ofinTech-Desk#196": {
+   "theme": "P",
+   "kind": "fix"
+  },
+  "pdovhomilja/nextcrm-app#678": {
+   "theme": "D",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -1074,7 +1086,8 @@
    "merged": [
     "agentscope-ai/OpenJudge#296",
     "Asymptote-Labs/agent-beacon#1871",
-    "NVIDIA/AutoFA#73"
+    "NVIDIA/AutoFA#73",
+    "rhesis-ai/rhesis#3613"
    ],
    "open": [
     "Giskard-AI/giskard-oss#3052"
