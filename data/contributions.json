@@ -921,6 +921,18 @@
   "Mintplex-Labs/anything-llm#7910": {
    "theme": "D",
    "kind": "fix"
+  },
+  "fatfreecrm/fat_free_crm#1830": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "DRYTRIX/TimeTracker#1124": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "AgenticDataBench/AgenticDataBench#12": {
+   "theme": "E",
+   "kind": "fix"
   }
  },
  "stages": [
