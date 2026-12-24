@@ -98,6 +98,7 @@
   {"pr": "google-deepmind/gbench#130", "created": "2026-12-23T01:31:33Z", "merged": "2026-12-23T03:05:40Z", "checks": ["fails_first", "ai_disclosed"]},
   {"pr": "google-deepmind/gbench#131", "created": "2026-12-23T01:31:38Z", "merged": "2026-12-23T01:59:49Z", "checks": ["fails_first", "ai_disclosed"]},
   {"pr": "google-deepmind/gbench#132", "created": "2026-12-23T02:01:25Z", "merged": "2026-12-23T03:36:40Z", "checks": ["fails_first", "ai_disclosed"]},
+  {"pr": "google-deepmind/gbench#136", "created": "2026-12-23T05:54:59Z", "merged": "2026-12-24T15:36:17Z", "checks": ["fails_first", "ai_disclosed"]},
   {"pr": "google-deepmind/gbench#137", "created": "2026-12-23T06:02:20Z", "merged": "2026-12-24T02:03:14Z", "checks": ["fails_first", "hand_checked", "ai_disclosed"]},
   {"pr": "google-deepmind/gbench#144", "created": "2026-12-23T09:38:06Z", "merged": "2026-12-23T18:09:29Z", "checks": ["hand_checked", "ai_disclosed"]},
   {"pr": "hidai25/eval-view#289", "created": "2026-12-16T08:16:36Z", "merged": "2026-12-17T20:12:15Z", "checks": ["fails_first", "hand_checked", "ai_disclosed"]},
@@ -175,6 +176,7 @@
   {"pr": "OfinTech/ofinTech-Desk#188", "created": "2026-12-23T17:12:10Z", "merged": "2026-12-23T18:25:43Z", "checks": ["fails_first", "hand_checked", "ai_disclosed"]},
   {"pr": "OfinTech/ofinTech-Desk#189", "created": "2026-12-23T21:25:24Z", "merged": "2026-12-23T22:26:36Z", "checks": ["fails_first", "hand_checked", "ai_disclosed"]},
   {"pr": "OfinTech/ofinTech-Desk#190", "created": "2026-12-24T02:15:03Z", "merged": "2026-12-24T11:28:10Z", "checks": ["fails_first", "hand_checked", "ai_disclosed"]},
+  {"pr": "OfinTech/ofinTech-Desk#195", "created": "2026-12-24T15:15:08Z", "merged": "2026-12-24T15:47:32Z", "checks": ["fails_first", "hand_checked", "ai_disclosed"]},
   {"pr": "Openpanel-dev/openpanel#707", "created": "2026-12-11T11:04:56Z", "merged": "2026-12-22T21:59:26Z", "checks": ["fails_first", "ai_disclosed"]},
   {"pr": "opensourcepos/opensourcepos#4928", "created": "2026-12-18T11:13:00Z", "merged": "2026-12-19T08:45:51Z", "checks": ["fails_first", "ai_disclosed"]},
   {"pr": "oumi-ai/oumi#2816", "created": "2026-12-18T05:58:22Z", "merged": "2026-12-22T17:19:49Z", "checks": ["fails_first", "ai_disclosed"]},
@@ -352,7 +354,6 @@
   {"pr": "Giskard-AI/giskard-oss#3052", "created": "2026-12-11T14:56:19Z"},
   {"pr": "Giskard-AI/giskard-oss#3053", "created": "2026-12-11T14:56:22Z"},
   {"pr": "google-deepmind/concordia#523", "created": "2026-12-23T09:20:47Z"},
-  {"pr": "google-deepmind/gbench#136", "created": "2026-12-23T05:54:59Z"},
   {"pr": "gouline/dbt-metabase#415", "created": "2026-12-24T10:06:24Z"},
   {"pr": "growthbook/growthbook#8073", "created": "2026-12-11T04:48:40Z"},
   {"pr": "growthbook/growthbook#8074", "created": "2026-12-11T04:48:42Z"},
@@ -472,6 +473,7 @@
   {"pr": "wealthfolio/wealthfolio#2974", "created": "2026-12-12T23:45:56Z"},
   {"pr": "wealthfolio/wealthfolio#2975", "created": "2026-12-12T23:45:58Z"},
   {"pr": "woocommerce/woocommerce#72623", "created": "2026-12-23T22:42:16Z"},
+  {"pr": "yagobski/agentleak#168", "created": "2026-12-24T14:53:05Z"},
   {"pr": "zencart/zencart#8230", "created": "2026-12-24T06:29:37Z"}
  ],
  "closed": [

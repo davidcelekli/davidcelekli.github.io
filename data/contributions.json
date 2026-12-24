@@ -1025,6 +1025,14 @@
   "wshobson/agents#945": {
    "theme": "R",
    "kind": "fix"
+  },
+  "google-deepmind/gbench#136": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "OfinTech/ofinTech-Desk#195": {
+   "theme": "P",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -1106,7 +1114,8 @@
    "merged": [
     "melgarafael/DeskcommCRM#6643",
     "DRYTRIX/TimeTracker#1088",
-    "dynamiq-ai/dynamiq#1241"
+    "dynamiq-ai/dynamiq#1241",
+    "google-deepmind/gbench#136"
    ],
    "open": [
     "Agenta-AI/agenta#9011"
