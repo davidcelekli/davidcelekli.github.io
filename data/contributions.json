@@ -933,6 +933,30 @@
   "AgenticDataBench/AgenticDataBench#12": {
    "theme": "E",
    "kind": "fix"
+  },
+  "MigoXLab/dingo#568": {
+   "theme": "J",
+   "kind": "feature"
+  },
+  "SeraphimSerapis/tool-eval-bench#415": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "sagarmainkar/hermes-genui#149": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "freescout-help-desk/freescout#6006": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "AgenticDataBench/AgenticDataBench#13": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "DRYTRIX/TimeTracker#1125": {
+   "theme": "R",
+   "kind": "fix"
   }
  },
  "stages": [
