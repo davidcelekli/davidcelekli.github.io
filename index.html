@@ -209,7 +209,7 @@
       </div>
 
       <div class="note">
-        <h4>The rule I took from this</h4>
+        <h3 class="h4">The rule I took from this</h3>
         <p>Every row is a number that looked valid while the thing it measured never happened, or happened differently. The fix is the same each time. A failure becomes an explicit error that averages and votes skip and that gets counted on its own, or the uncertainty gets shown next to the score. My own evals in <a href="#evals">workpaper E</a> follow that rule, and the roadmap in <a href="#roadmap">F</a> builds it into the harness.</p>
       </div>
       <p class="prose">Where this work follows a method, the method is <a href="https://www.gradiahq.com">Gradia</a>'s, the evaluation framework by Rudy Celekli, which I collaborate on. Pull requests that use it say so in one disclosed line. No Gradia code goes upstream.</p>
@@ -426,9 +426,9 @@
           <p>Two public projects show how. <a href="https://github.com/snorkel-ai/RevBench">RevBench</a> builds sales and RevOps tasks as sealed environments: a folder of exports, memos and threads, often a live open-source CRM, and messages injected while the agent works. <a href="https://github.com/harbor-framework/harbor">Harbor</a> runs tasks like these at scale. Each task is an instruction, an environment, a reference solution and a test script that writes a reward. Harbor can also install a repository's skills folder into the agent, and records which version of each skill it used.</p>
         </div>
         <ol class="phases">
-          <li><span class="ph">Phase 1</span><h4>Environments</h4><p>Simulated companies written from scratch on RevBench's pattern, seeded from the simulated companies already in the bench and from the 113 metric definitions. They cover every stage the skills span, from ideal-customer scoring to renewals, where RevBench mostly covers deal execution.</p></li>
-          <li><span class="ph">Phase 2</span><h4>Harbor tasks</h4><p>Each task's test script computes the expected figures (coverage, net retention, aged receivables, forecast) from the seeded data and writes a labelled reward. A model judge grades only the prose, and its failures are recorded as invalid, never as zero.</p></li>
-          <li><span class="ph">Phase 3</span><h4>With and without</h4><p>The same dataset run three ways: no skills, with the skills, and with the skills plus the wiki bundled as files, since the sandboxes have no network. Same agent, model and attempts per task in every arm.</p></li>
+          <li><span class="ph">Phase 1</span><h3 class="h4">Environments</h3><p>Simulated companies written from scratch on RevBench's pattern, seeded from the simulated companies already in the bench and from the 113 metric definitions. They cover every stage the skills span, from ideal-customer scoring to renewals, where RevBench mostly covers deal execution.</p></li>
+          <li><span class="ph">Phase 2</span><h3 class="h4">Harbor tasks</h3><p>Each task's test script computes the expected figures (coverage, net retention, aged receivables, forecast) from the seeded data and writes a labelled reward. A model judge grades only the prose, and its failures are recorded as invalid, never as zero.</p></li>
+          <li><span class="ph">Phase 3</span><h3 class="h4">With and without</h3><p>The same dataset run three ways: no skills, with the skills, and with the skills plus the wiki bundled as files, since the sandboxes have no network. Same agent, model and attempts per task in every arm.</p></li>
         </ol>
         <h3>Guardrails taken from workpaper B</h3>
         <ul class="prose">
