@@ -1065,6 +1065,10 @@
   "dgunning/edgartools#2223": {
    "theme": "D",
    "kind": "fix"
+  },
+  "howeyc/ledger#89": {
+   "theme": "M",
+   "kind": "fix"
   }
  },
  "stages": [
