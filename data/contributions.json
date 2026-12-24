@@ -1069,6 +1069,14 @@
   "howeyc/ledger#89": {
    "theme": "M",
    "kind": "fix"
+  },
+  "OfinTech/ofinTech-Desk#198": {
+   "theme": "P",
+   "kind": "fix"
+  },
+  "google-deepmind/gbench#186": {
+   "theme": "E",
+   "kind": "feature"
   }
  },
  "stages": [
