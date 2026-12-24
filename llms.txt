@@ -11,7 +11,7 @@ LinkedIn: https://www.linkedin.com/in/davidmcelekli
 Eval method: Gradia (https://www.gradiahq.com), the evaluation framework by Rudy Celekli that David collaborates on. Used for dataset checks and judge-agreement statistics; no Gradia code is in the public repositories or upstream pull requests.
 
 ## A. Upstream fixes
-- 515 pull requests opened 10-24 Dec 2026; 246 merged across 65 projects; 16 closed unmerged; 253 open. 94% of decided PRs merged; median time to merge 9.0 hours.
+- 516 pull requests opened 10-24 Dec 2026; 246 merged across 65 projects; 16 closed unmerged; 254 open. 94% of decided PRs merged; median time to merge 9.0 hours.
 - Gate before any code: active repo, recent outsider merges, a confirmed unclaimed bug, contributing guide, licence-agreement terms and AI policy read.
 - Every PR: reproduce first, a test that fails before the fix, values checked by hand where possible, one focused change per project, written fresh, untested parts stated, AI assistance disclosed per project rules.
 - Themes: AI-judge output 34, eval harnesses 44, AI assistants in finance/CRM apps 8, money arithmetic 32, dates and time zones 16, revenue lifecycle 56, quant and statistics 15, payment files and data contracts 17, report tests 5, product 19.
