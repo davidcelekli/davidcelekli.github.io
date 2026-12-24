@@ -1033,6 +1033,18 @@
   "OfinTech/ofinTech-Desk#195": {
    "theme": "P",
    "kind": "fix"
+  },
+  "bruin-data/ingestr#1552": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "tradermonty/claude-trading-skills#1279": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "srpadmanabhuni/agentest#1313": {
+   "theme": "E",
+   "kind": "fix"
   }
  },
  "stages": [
