@@ -857,6 +857,30 @@
   "pdovhomilja/nextcrm-app#665": {
    "theme": "R",
    "kind": "fix"
+  },
+  "piratuks/invoice-builder#398": {
+   "theme": "X",
+   "kind": "feature"
+  },
+  "dgunning/edgartools#2209": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "dgunning/edgartools#2210": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "dgunning/edgartools#2212": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "OfinTech/ofinTech-Desk#189": {
+   "theme": "P",
+   "kind": "feature"
+  },
+  "Ade-Adeleke/judge-checker#55": {
+   "theme": "E",
+   "kind": "feature"
   }
  },
  "stages": [
