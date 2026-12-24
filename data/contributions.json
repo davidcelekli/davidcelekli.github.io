@@ -969,6 +969,10 @@
   "comet-ml/opik#10690": {
    "theme": "J",
    "kind": "fix"
+  },
+  "Ade-Adeleke/judge-checker#66": {
+   "theme": "E",
+   "kind": "feature"
   }
  },
  "stages": [
