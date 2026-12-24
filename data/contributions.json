@@ -973,6 +973,18 @@
   "Ade-Adeleke/judge-checker#66": {
    "theme": "E",
    "kind": "feature"
+  },
+  "pdovhomilja/nextcrm-app#670": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "pdovhomilja/nextcrm-app#671": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "OfinTech/ofinTech-Desk#190": {
+   "theme": "P",
+   "kind": "fix"
   }
  },
  "stages": [
