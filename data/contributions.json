@@ -993,6 +993,18 @@
   "SeraphimSerapis/tool-eval-bench#420": {
    "theme": "E",
    "kind": "fix"
+  },
+  "bagisto/bagisto#11726": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "bagisto/bagisto#11727": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "pdovhomilja/nextcrm-app#673": {
+   "theme": "R",
+   "kind": "feature"
   }
  },
  "stages": [
