@@ -14,7 +14,7 @@
 <meta property="og:image" content="https://davidcelekli.com/assets/og/david-celekli.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="David Celekli, AI business and revenue operations. Open-source RevOps wiki and 20 agent skills for revenue teams.">
+<meta property="og:image:alt" content="David Celekli, AI business and revenue operations. Open-source RevOps wiki and 22 agent skills for revenue teams.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#f6f3ea">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
@@ -75,7 +75,7 @@
         <div><dt>Career and results</dt><dd><a href="https://davidcelekli.com/">davidcelekli.com</a>, with the résumé you can question</dd></div>
         <div><dt>Every merged fix</dt><dd>One line each, by project, on my <a href="https://github.com/davidcelekli">GitHub profile</a></dd></div>
         <div><dt>Skills and evals</dt><dd>The code, tests and every round in <a href="https://github.com/davidcelekli/davidc-revops">davidc-revops</a></dd></div>
-        <div><dt>The wiki</dt><dd>All 90 metrics and 601 source notes at <a href="https://davidcelekli.com/wiki/">davidcelekli.com/wiki</a></dd></div>
+        <div><dt>The wiki</dt><dd>All 113 metrics and 702 source notes at <a href="https://davidcelekli.com/wiki/">davidcelekli.com/wiki</a></dd></div>
         <div><dt>Eval method</dt><dd><a href="https://www.gradiahq.com">Gradia</a>, the evaluation framework by Rudy Celekli that I collaborate on, behind the judge statistics in workpapers B and E</dd></div>
         <div><dt>This page</dt><dd>How each piece was chosen, built and tested, and what comes next</dd></div>
       </dl>
@@ -86,8 +86,8 @@
       <ol>
         <li><a class="row" href="#upstream"><span class="r">A</span><span class="t">Picking and proving upstream fixes<span class="s">The gate, the procedure, the record</span></span><span class="f"><!--g:decided_pct-->93%<!--/g:decided_pct--> merged</span></a></li>
         <li><a class="row" href="#judges"><span class="r">B</span><span class="t">When the AI judge is wrong<span class="s">A failure catalogue built from merged fixes</span></span><span class="f"><!--g:modes-->14<!--/g:modes--> modes</span></a></li>
-        <li><a class="row" href="#wiki"><span class="r">C</span><span class="t">The RevOps wiki<span class="s">A graph agents can walk, with sourced claims</span></span><span class="f">601 notes</span></a></li>
-        <li><a class="row" href="#skills"><span class="r">D</span><span class="t">The agent skills<span class="s">What they refuse to guess, and how they're tested</span></span><span class="f">5,299 tests</span></a></li>
+        <li><a class="row" href="#wiki"><span class="r">C</span><span class="t">The RevOps wiki<span class="s">A graph agents can walk, with sourced claims</span></span><span class="f">702 notes</span></a></li>
+        <li><a class="row" href="#skills"><span class="r">D</span><span class="t">The agent skills<span class="s">What they refuse to guess, and how they're tested</span></span><span class="f">5,795 tests</span></a></li>
         <li><a class="row" href="#evals"><span class="r">E</span><span class="t">The evals<span class="s">Four layers, every round, including the misses</span></span><span class="f">4 rounds</span></a></li>
         <li><a class="row" href="#roadmap"><span class="r">F</span><span class="t">Roadmap<span class="s">Harbor tasks on RevBench-style environments</span></span><span class="f">Not built</span></a></li>
       </ol>
@@ -222,7 +222,7 @@
     <div class="margin"><span class="ref">W/P C</span><span class="meta">Wiki</span><span class="meta">Source: SCHEMA.md, log.md, metrics.json</span></div>
     <div class="sheet-body">
       <h2 id="c-title">The wiki: written for agents first, so people get it too</h2>
-      <p class="signoff"><span>90 metrics · 69 failure modes · 601 source notes</span><span>894 nodes, 6,641 typed links</span></p>
+      <p class="signoff"><span>113 metrics · 69 failure modes · 702 source notes</span><span>1,039 nodes, 7,111 typed links</span></p>
       <div class="prose">
         <p class="lede">An agent doing RevOps work needs the same thing a new hire does: what each metric means, how the engine breaks, who owns the fix and how you'd prove it worked. Most of that lives in people's heads or in vendor blogs. So I wrote it down once, in plain Markdown, as a graph an agent can walk. The <a href="https://davidcelekli.com/wiki/">website</a> is the view for people.</p>
       </div>
@@ -242,17 +242,17 @@
       </div>
       <div class="schedule-wrap">
         <table>
-          <caption>Schedule C-1 · The 601 source notes by evidence label<small>Counted from the note headers in <a href="https://github.com/davidcelekli/davidc-revops/tree/main/skills/revops-complete-audit/references/wiki/sources">wiki/sources</a></small></caption>
+          <caption>Schedule C-1 · The 702 source notes by evidence label<small>Counted from the note headers in <a href="https://github.com/davidcelekli/davidc-revops/tree/main/skills/revops-complete-audit/references/wiki/sources">wiki/sources</a></small></caption>
           <thead><tr><th scope="col">Label</th><th scope="col" class="n">Notes</th><th scope="col">What it means for the claim</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Practitioner</th><td class="n">187</td><td>Named operators writing from their own work</td></tr>
-            <tr><th scope="row">Vendor</th><td class="n">147</td><td>Has an interest in the answer, which the claim has to state</td></tr>
-            <tr><th scope="row">Company</th><td class="n">89</td><td>A company's own published figures</td></tr>
-            <tr><th scope="row">Research</th><td class="n">60</td><td>Peer-reviewed or academic work</td></tr>
-            <tr><th scope="row">Filing</th><td class="n">51</td><td>Public company filings</td></tr>
-            <tr><th scope="row">Standard</th><td class="n">38</td><td>Accounting and industry standards, statutes</td></tr>
-            <tr><th scope="row">Survey</th><td class="n">29</td><td>Dated surveys with a stated sample</td></tr>
-            <tr class="total"><th scope="row">Total</th><td class="n">601</td><td></td></tr>
+            <tr><th scope="row">Practitioner</th><td class="n">200</td><td>Named operators writing from their own work</td></tr>
+            <tr><th scope="row">Vendor</th><td class="n">171</td><td>Has an interest in the answer, which the claim has to state</td></tr>
+            <tr><th scope="row">Company</th><td class="n">101</td><td>A company's own published figures</td></tr>
+            <tr><th scope="row">Research</th><td class="n">72</td><td>Peer-reviewed or academic work</td></tr>
+            <tr><th scope="row">Filing</th><td class="n">68</td><td>Public company filings</td></tr>
+            <tr><th scope="row">Standard</th><td class="n">59</td><td>Accounting and industry standards, statutes</td></tr>
+            <tr><th scope="row">Survey</th><td class="n">31</td><td>Dated surveys with a stated sample</td></tr>
+            <tr class="total"><th scope="row">Total</th><td class="n">702</td><td></td></tr>
           </tbody>
         </table>
       </div>
@@ -263,7 +263,7 @@
 
       <h3>Definitions a machine can hold you to</h3>
       <div class="prose">
-        <p>Each of the 90 metric pages carries a stable ID such as <code>revops.renewal-expansion.net_revenue_retention</code>, the other names it goes by (each name belongs to one metric only), a 240-character hint with the rule agents most often get wrong, and a specification in a closed vocabulary: unit, aggregation, window, cohort, grain, direction, what's excluded. The build writes them to <a href="https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics.json">metrics.json</a>, and the skills' tests read that file, so changing either the wiki or the code alone fails a test.</p>
+        <p>Each of the 113 metric pages carries a stable ID such as <code>revops.renewal-expansion.net_revenue_retention</code>, the other names it goes by (each name belongs to one metric only), a 240-character hint with the rule agents most often get wrong, and a specification in a closed vocabulary: unit, aggregation, window, cohort, grain, direction, what's excluded. The build writes them to <a href="https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics.json">metrics.json</a>, and the skills' tests read that file, so changing either the wiki or the code alone fails a test.</p>
       </div>
       <div class="note found">
         <h4><svg class="tm tm-fail" aria-hidden="true"><use href="#t-fail"/></svg> Why that mattered</h4>
@@ -283,7 +283,7 @@
     <div class="margin"><span class="ref">W/P D</span><span class="meta">Skills</span><span class="meta">Source: davidc-revops README, SKILL.md files</span></div>
     <div class="sheet-body">
       <h2 id="d-title">The skills: say what's known, and refuse to guess the rest</h2>
-      <p class="signoff"><span>20 specialist skills and a complete audit</span><span>MIT licence</span></p>
+      <p class="signoff"><span>22 specialist skills and a complete audit</span><span>MIT licence</span></p>
       <div class="prose">
         <p class="lede">The first thing that goes wrong when an agent does RevOps work is confidence. It'll compute a win rate from twelve deals, read <code>1.234,50</code> as one thousand, or fill a missing column with a sensible-looking assumption. The skills are built around not doing that.</p>
         <p>The list of skills and the install commands are on my <a href="https://github.com/davidcelekli">GitHub profile</a>. Here's what each one is made of and the rules they share.</p>
@@ -318,10 +318,10 @@
 
       <div class="schedule-wrap">
         <table>
-          <caption>Schedule D-1 · Tests on the skills<small><a href="https://github.com/davidcelekli/davidc-revops/actions/runs/51518384157">CI run on main</a>, 24 Dec 2026, on oldest and newest supported Python and Node</small></caption>
+          <caption>Schedule D-1 · Tests on the skills<small><a href="https://github.com/davidcelekli/davidc-revops/actions/runs/51530306746">CI run on main</a>, 24 Dec 2026, on oldest and newest supported Python and Node</small></caption>
           <thead><tr><th scope="col">Test</th><th scope="col" class="n">Result</th><th scope="col">What it proves</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Skill test suites</th><td class="n">5,299 pass</td><td>5,292 across 21 skills, plus 7 shared tests</td></tr>
+            <tr><th scope="row">Skill test suites</th><td class="n">5,795 pass</td><td>5,788 across 23 skills, plus 7 shared tests</td></tr>
             <tr><th scope="row">Six simulated companies</th><td class="n">232 / 232</td><td>Planted findings found</td></tr>
             <tr><th scope="row">Cross-skill consistency</th><td class="n">0 errors</td><td>The same metric agrees across skills on 7 datasets</td></tr>
             <tr><th scope="row">Invariance and hostile input</th><td class="n">14 pass</td><td>Shuffled rows, renamed columns, shifted dates, scaled currency, hostile text</td></tr>
@@ -425,7 +425,7 @@
           <p>Two public projects show how. <a href="https://github.com/snorkel-ai/RevBench">RevBench</a> builds sales and RevOps tasks as sealed environments: a folder of exports, memos and threads, often a live open-source CRM, and messages injected while the agent works. <a href="https://github.com/harbor-framework/harbor">Harbor</a> runs tasks like these at scale. Each task is an instruction, an environment, a reference solution and a test script that writes a reward. Harbor can also install a repository's skills folder into the agent, and records which version of each skill it used.</p>
         </div>
         <ol class="phases">
-          <li><span class="ph">Phase 1</span><h4>Environments</h4><p>Simulated companies written from scratch on RevBench's pattern, seeded from the simulated companies already in the bench and from the 90 metric definitions. They cover every stage the skills span, from ideal-customer scoring to renewals, where RevBench mostly covers deal execution.</p></li>
+          <li><span class="ph">Phase 1</span><h4>Environments</h4><p>Simulated companies written from scratch on RevBench's pattern, seeded from the simulated companies already in the bench and from the 113 metric definitions. They cover every stage the skills span, from ideal-customer scoring to renewals, where RevBench mostly covers deal execution.</p></li>
           <li><span class="ph">Phase 2</span><h4>Harbor tasks</h4><p>Each task's test script computes the expected figures (coverage, net retention, aged receivables, forecast) from the seeded data and writes a labelled reward. A model judge grades only the prose, and its failures are recorded as invalid, never as zero.</p></li>
           <li><span class="ph">Phase 3</span><h4>With and without</h4><p>The same dataset run three ways: no skills, with the skills, and with the skills plus the wiki bundled as files, since the sandboxes have no network. Same agent, model and attempts per task in every arm.</p></li>
         </ol>
