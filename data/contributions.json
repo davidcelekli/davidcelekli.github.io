@@ -901,6 +901,26 @@
   "wshobson/agents#941": {
    "theme": "J",
    "kind": "feature"
+  },
+  "we-promise/sure#6516": {
+   "theme": "A",
+   "kind": "feature"
+  },
+  "freescout-help-desk/freescout#6003": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "srpadmanabhuni/agentest#1287": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "Mintplex-Labs/anything-llm#7908": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "Mintplex-Labs/anything-llm#7910": {
+   "theme": "D",
+   "kind": "fix"
   }
  },
  "stages": [

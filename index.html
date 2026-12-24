@@ -82,7 +82,7 @@
     </div>
 
     <aside class="index" aria-labelledby="index-title">
-      <header><strong id="index-title">Index of workpapers</strong><span>Figures as of <!--g:asof-->23 Dec 2026<!--/g:asof--></span></header>
+      <header><strong id="index-title">Index of workpapers</strong><span>Figures as of <!--g:asof-->24 Dec 2026<!--/g:asof--></span></header>
       <ol>
         <li><a class="row" href="#upstream"><span class="r">A</span><span class="t">Picking and proving upstream fixes<span class="s">The gate, the procedure, the record</span></span><span class="f"><!--g:decided_pct-->93%<!--/g:decided_pct--> merged</span></a></li>
         <li><a class="row" href="#judges"><span class="r">B</span><span class="t">When the AI judge is wrong<span class="s">A failure catalogue built from merged fixes</span></span><span class="f"><!--g:modes-->14<!--/g:modes--> modes</span></a></li>
@@ -91,7 +91,7 @@
         <li><a class="row" href="#evals"><span class="r">E</span><span class="t">The evals<span class="s">Four layers, every round, including the misses</span></span><span class="f">4 rounds</span></a></li>
         <li><a class="row" href="#roadmap"><span class="r">F</span><span class="t">Roadmap<span class="s">Harbor tasks on RevBench-style environments</span></span><span class="f">Not built</span></a></li>
       </ol>
-      <footer>Merge figures: GitHub search, <!--g:asof-->23 Dec 2026<!--/g:asof-->, excluding my own and collaborators' repositories.</footer>
+      <footer>Merge figures: GitHub search, <!--g:asof-->24 Dec 2026<!--/g:asof-->, excluding my own and collaborators' repositories.</footer>
     </aside>
   </div>
 </section>
@@ -102,7 +102,7 @@
     <div class="margin"><span class="ref">W/P A</span><span class="meta">Upstream</span><span class="meta">Source: GitHub search, PR bodies</span></div>
     <div class="sheet-body">
       <h2 id="a-title">Picking and proving upstream fixes</h2>
-      <p class="signoff"><span><!--g:opened-->459<!--/g:opened--> PRs opened, <!--g:opened_range-->10–23 Dec 2026<!--/g:opened_range--></span><span><!--g:merged-->201<!--/g:merged--> merged across <!--g:merged_projects-->59<!--/g:merged_projects--> projects</span></p>
+      <p class="signoff"><span><!--g:opened-->463<!--/g:opened--> PRs opened, <!--g:opened_range-->10–24 Dec 2026<!--/g:opened_range--></span><span><!--g:merged-->206<!--/g:merged--> merged across <!--g:merged_projects-->60<!--/g:merged_projects--> projects</span></p>
       <div class="prose">
         <p class="lede">Most wrong numbers in business software aren't crashes. A report adds euros to yen, a forecast counts deals that already closed, an AI judge times out and the agent gets a zero. Nobody notices, because the output looks like a number. I go looking for those.</p>
         <p>The full list of merged fixes, one plain sentence each, is on my <a href="https://github.com/davidcelekli">GitHub profile</a>. This workpaper covers what that list can't: how a target gets picked, what every pull request has to show before it's opened, and what the record looks like in aggregate.</p>
@@ -116,46 +116,46 @@
       <h3>The procedure: what every pull request shows</h3>
       <ol class="procedure">
         <li><div><strong>Reproduce it first</strong><p>Find the input that gives the wrong number, on the project's own main branch, before touching the code.</p></div></li>
-        <li><div><strong>A test that fails before the fix</strong><p>At least <!--g:fails_first-->134<!--/g:fails_first--> of the <!--g:merged-->201<!--/g:merged--> merged descriptions show the new test failing on the old code <a class="tml" href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Amerged%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests" aria-label="Source: merged pull requests on GitHub"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a>. The count is a keyword lower bound, so the real number is higher.</p></div></li>
-        <li><div><strong>Check against numbers worked by hand</strong><p>At least <!--g:hand_checked-->74<!--/g:hand_checked--> compare the result with values worked out independently, such as option sensitivities against central differences of the price across 3,200 cases in <a href="https://github.com/FinancePy-Org/FinancePy/pull/582">FinancePy #582</a>, or ACH control totals summed by hand in <a href="https://github.com/moov-io/ach/pull/2057">moov ACH #2057</a>.</p></div></li>
-        <li><div><strong>One focused change per project, then follow-ups</strong><p><!--g:single_merge_projects-->20<!--/g:single_merge_projects--> of the <!--g:merged_projects-->59<!--/g:merged_projects--> projects with a merge have exactly one. Where a project got several, the later ones built on what the maintainers had already accepted or asked for.</p></div></li>
+        <li><div><strong>A test that fails before the fix</strong><p>At least <!--g:fails_first-->138<!--/g:fails_first--> of the <!--g:merged-->206<!--/g:merged--> merged descriptions show the new test failing on the old code <a class="tml" href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Amerged%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests" aria-label="Source: merged pull requests on GitHub"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a>. The count is a keyword lower bound, so the real number is higher.</p></div></li>
+        <li><div><strong>Check against numbers worked by hand</strong><p>At least <!--g:hand_checked-->75<!--/g:hand_checked--> compare the result with values worked out independently, such as option sensitivities against central differences of the price across 3,200 cases in <a href="https://github.com/FinancePy-Org/FinancePy/pull/582">FinancePy #582</a>, or ACH control totals summed by hand in <a href="https://github.com/moov-io/ach/pull/2057">moov ACH #2057</a>.</p></div></li>
+        <li><div><strong>One focused change per project, then follow-ups</strong><p><!--g:single_merge_projects-->19<!--/g:single_merge_projects--> of the <!--g:merged_projects-->60<!--/g:merged_projects--> projects with a merge have exactly one. Where a project got several, the later ones built on what the maintainers had already accepted or asked for.</p></div></li>
         <li><div><strong>Written fresh, in the project's own style</strong><p>No code carried between repositories. Sign-offs where a project requires them, and the maintainer's language where they write in it.</p></div></li>
         <li><div><strong>Say what wasn't run</strong><p>Descriptions list the tests run, what couldn't run locally and why, and anything that already fails the same way on main.</p></div></li>
-        <li><div><strong>Disclose the tools</strong><p>At least <!--g:ai_disclosed-->187<!--/g:ai_disclosed--> of <!--g:merged-->201<!--/g:merged--> merged descriptions state AI assistance in the form each project asks for. Where a project forbids that line, its rule wins.</p></div></li>
+        <li><div><strong>Disclose the tools</strong><p>At least <!--g:ai_disclosed-->192<!--/g:ai_disclosed--> of <!--g:merged-->206<!--/g:merged--> merged descriptions state AI assistance in the form each project asks for. Where a project forbids that line, its rule wins.</p></div></li>
       </ol>
 
       <div class="schedule-wrap">
         <table>
-          <caption>Schedule A-1 · Merged pull requests by what was wrong<small>Each PR counted once under its main theme · <!--g:merged-->201<!--/g:merged--> in total · <!--g:asof-->23 Dec 2026<!--/g:asof--></small></caption>
+          <caption>Schedule A-1 · Merged pull requests by what was wrong<small>Each PR counted once under its main theme · <!--g:merged-->206<!--/g:merged--> in total · <!--g:asof-->24 Dec 2026<!--/g:asof--></small></caption>
           <thead><tr><th scope="col">Theme</th><th scope="col" class="n">PRs</th><th scope="col" class="n">Projects</th><th scope="col">Examples</th></tr></thead>
           <tbody><!--g:a1_rows-->
             <tr><th scope="row">AI-judge output and score aggregation</th><td class="n">30</td><td class="n">14</td><td><a class="pr" href="https://github.com/agentscope-ai/OpenJudge/pull/296">OpenJudge #296</a><a class="pr" href="https://github.com/comet-ml/opik/pull/10427">Opik #10427</a></td></tr>
-            <tr><th scope="row">Eval harnesses, golden sets, repeat runs</th><td class="n">31</td><td class="n">14</td><td><a class="pr" href="https://github.com/hidai25/eval-view/pull/289">EvalView #289</a><a class="pr" href="https://github.com/OfinTech/ofinTech-Desk/pull/179">ofinTech #179</a></td></tr>
-            <tr><th scope="row">AI assistants in finance and CRM apps</th><td class="n">7</td><td class="n">5</td><td><a class="pr" href="https://github.com/we-promise/sure/pull/6499">Sure #6499</a><a class="pr" href="https://github.com/wealthfolio/wealthfolio/pull/2973">Wealthfolio #2973</a></td></tr>
+            <tr><th scope="row">Eval harnesses, golden sets, repeat runs</th><td class="n">32</td><td class="n">14</td><td><a class="pr" href="https://github.com/hidai25/eval-view/pull/289">EvalView #289</a><a class="pr" href="https://github.com/OfinTech/ofinTech-Desk/pull/179">ofinTech #179</a></td></tr>
+            <tr><th scope="row">AI assistants in finance and CRM apps</th><td class="n">8</td><td class="n">5</td><td><a class="pr" href="https://github.com/we-promise/sure/pull/6499">Sure #6499</a><a class="pr" href="https://github.com/wealthfolio/wealthfolio/pull/2973">Wealthfolio #2973</a></td></tr>
             <tr><th scope="row">Money arithmetic</th><td class="n">26</td><td class="n">16</td><td><a class="pr" href="https://github.com/actualbudget/actual/pull/9945">Actual #9945</a><a class="pr" href="https://github.com/invoiceninja/invoiceninja/pull/13609">Invoice Ninja #13609</a></td></tr>
-            <tr><th scope="row">Dates, time zones, period edges</th><td class="n">13</td><td class="n">11</td><td><a class="pr" href="https://github.com/Countly/countly-server/pull/8349">Countly #8349</a><a class="pr" href="https://github.com/espocrm/espocrm/pull/3930">EspoCRM #3930</a></td></tr>
+            <tr><th scope="row">Dates, time zones, period edges</th><td class="n">14</td><td class="n">12</td><td><a class="pr" href="https://github.com/Countly/countly-server/pull/8349">Countly #8349</a><a class="pr" href="https://github.com/espocrm/espocrm/pull/3930">EspoCRM #3930</a></td></tr>
             <tr><th scope="row">Revenue lifecycle: deals, forecasts, quotes, overdue</th><td class="n">48</td><td class="n">15</td><td><a class="pr" href="https://github.com/ever-co/gauzy/pull/12450">Gauzy #12450</a><a class="pr" href="https://github.com/pdovhomilja/nextcrm-app/pull/620">NextCRM #620</a></td></tr>
             <tr><th scope="row">Quant models and statistics</th><td class="n">14</td><td class="n">5</td><td><a class="pr" href="https://github.com/FinancePy-Org/FinancePy/pull/567">FinancePy #567</a><a class="pr" href="https://github.com/maks-sh/scikit-uplift/pull/303">scikit-uplift #303</a></td></tr>
             <tr><th scope="row">Payment files and data contracts</th><td class="n">11</td><td class="n">4</td><td><a class="pr" href="https://github.com/moov-io/ach/pull/2056">moov ACH #2056</a><a class="pr" href="https://github.com/datacontract/datacontract-cli/pull/1923">datacontract #1923</a></td></tr>
             <tr><th scope="row">Report tests in finance and analytics apps</th><td class="n">5</td><td class="n">5</td><td><a class="pr" href="https://github.com/umami-software/umami/pull/4886">Umami #4886</a><a class="pr" href="https://github.com/akaunting/akaunting/pull/3466">Akaunting #3466</a></td></tr>
-            <tr><th scope="row">Product fixes and features</th><td class="n">16</td><td class="n">9</td><td><a class="pr" href="https://github.com/freescout-help-desk/freescout/pull/5951">FreeScout #5951</a><a class="pr" href="https://github.com/cube-js/cube/pull/13449">Cube #13449</a></td></tr>
-            <tr class="total"><th scope="row">Total</th><td class="n">201</td><td class="n">59</td><td>131 fixes, 53 features or new checks, 17 test-only</td></tr>
+            <tr><th scope="row">Product fixes and features</th><td class="n">18</td><td class="n">10</td><td><a class="pr" href="https://github.com/freescout-help-desk/freescout/pull/5951">FreeScout #5951</a><a class="pr" href="https://github.com/cube-js/cube/pull/13449">Cube #13449</a></td></tr>
+            <tr class="total"><th scope="row">Total</th><td class="n">206</td><td class="n">60</td><td>135 fixes, 54 features or new checks, 17 test-only</td></tr>
           <!--/g:a1_rows--></tbody>
         </table>
       </div>
-      <p class="prose">The first three rows are the AI and evaluation work, <!--g:ai_prs-->68<!--/g:ai_prs--> pull requests. The middle three are money, time and revenue meaning, <!--g:money_prs-->87<!--/g:money_prs-->. Those two groups are the same skill pointed at different software: knowing what the number is supposed to mean and testing whether it does.</p>
+      <p class="prose">The first three rows are the AI and evaluation work, <!--g:ai_prs-->70<!--/g:ai_prs--> pull requests. The middle three are money, time and revenue meaning, <!--g:money_prs-->88<!--/g:money_prs-->. Those two groups are the same skill pointed at different software: knowing what the number is supposed to mean and testing whether it does.</p>
 
       <div class="schedule-wrap">
         <table>
-          <caption>Schedule A-2 · The record<small>GitHub search, <!--g:asof-->23 Dec 2026<!--/g:asof-->, excluding my own and collaborators' repositories · <a href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Amerged%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests">merged</a> · <a href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Aopen%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests">open</a> · <a href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Aclosed%20is%3Aunmerged%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests">closed</a></small></caption>
+          <caption>Schedule A-2 · The record<small>GitHub search, <!--g:asof-->24 Dec 2026<!--/g:asof-->, excluding my own and collaborators' repositories · <a href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Amerged%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests">merged</a> · <a href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Aopen%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests">open</a> · <a href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Aclosed%20is%3Aunmerged%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests">closed</a></small></caption>
           <thead><tr><th scope="col">Measure</th><th scope="col" class="n">Value</th><th scope="col">Note</th></tr></thead>
           <tbody><!--g:a2_rows-->
-            <tr><th scope="row">Pull requests opened</th><td class="n">459</td><td>From 10 to 23 December 2026</td></tr>
-            <tr><th scope="row">Merged</th><td class="n">201</td><td>Across 59 projects</td></tr>
+            <tr><th scope="row">Pull requests opened</th><td class="n">463</td><td>From 10 to 24 December 2026</td></tr>
+            <tr><th scope="row">Merged</th><td class="n">206</td><td>Across 60 projects</td></tr>
             <tr><th scope="row">Closed without merging</th><td class="n">16</td><td>Across 14 projects</td></tr>
-            <tr><th scope="row">Still open</th><td class="n">242</td><td>Across 150 projects <svg class="tm tm-pending" aria-label="still open" role="img"><use href="#t-pending"/></svg></td></tr>
-            <tr><th scope="row">Merged, of those decided</th><td class="n">93%</td><td>201 of 217. Not a rate over everything opened.</td></tr>
-            <tr><th scope="row">Median time to merge</th><td class="n">9.9 h</td><td>140 of 201 within a day; slowest 12.9 days</td></tr>
+            <tr><th scope="row">Still open</th><td class="n">241</td><td>Across 149 projects <svg class="tm tm-pending" aria-label="still open" role="img"><use href="#t-pending"/></svg></td></tr>
+            <tr><th scope="row">Merged, of those decided</th><td class="n">93%</td><td>206 of 222. Not a rate over everything opened.</td></tr>
+            <tr><th scope="row">Median time to merge</th><td class="n">9.9 h</td><td>144 of 206 within a day; slowest 12.9 days</td></tr>
           <!--/g:a2_rows--></tbody>
         </table>
       </div>
@@ -171,7 +171,7 @@
       <h2 id="b-title">When the AI judge is wrong, the score still looks fine</h2>
       <p class="signoff"><span><!--g:modes-->14<!--/g:modes--> failure modes</span><span>Fixes merged in <!--g:judge_projects-->18<!--/g:judge_projects--> evaluation and AI projects</span></p>
       <div class="prose">
-        <p class="lede">Evaluation tools ask a model to grade another model's work, then turn the grades into a score people ship on. Across <!--g:ai_prs-->68<!--/g:ai_prs--> merged fixes, the same mistakes kept coming back. The judge didn't answer, or answered something unreadable, and the tool recorded a number anyway.</p>
+        <p class="lede">Evaluation tools ask a model to grade another model's work, then turn the grades into a score people ship on. Across <!--g:ai_prs-->70<!--/g:ai_prs--> merged fixes, the same mistakes kept coming back. The judge didn't answer, or answered something unreadable, and the tool recorded a number anyway.</p>
         <p>This schedule groups them by where in the pipeline they happen. Each row links to the merged fixes, and, where the same mode turned up again, to the pull request still under review. Open ones aren't counted anywhere.</p>
       </div>
 
@@ -472,7 +472,7 @@
     </div>
     <div>
       <h2>About these figures</h2>
-      <p>Upstream figures come from GitHub's public search on <!--g:asof_long-->23 December 2026<!--/g:asof_long-->. Skill, wiki and eval figures come from the repository files linked beside them. <a href="llms.txt">A plain-text summary for agents</a> is also available.</p>
+      <p>Upstream figures come from GitHub's public search on <!--g:asof_long-->24 December 2026<!--/g:asof_long-->. Skill, wiki and eval figures come from the repository files linked beside them. <a href="llms.txt">A plain-text summary for agents</a> is also available.</p>
     </div>
   </div>
   <p class="fine">Evaluation method credit: <a href="https://www.gradiahq.com">Gradia</a>, by Rudy Celekli. Fonts: Bricolage Grotesque and Figtree, SIL Open Font License.</p>
