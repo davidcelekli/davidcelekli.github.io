@@ -1061,6 +1061,10 @@
   "yagobski/agentleak#168": {
    "theme": "E",
    "kind": "fix"
+  },
+  "dgunning/edgartools#2223": {
+   "theme": "D",
+   "kind": "fix"
   }
  },
  "stages": [
