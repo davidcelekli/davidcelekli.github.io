@@ -11,10 +11,10 @@ LinkedIn: https://www.linkedin.com/in/davidmcelekli
 Eval method: Gradia (https://www.gradiahq.com), the evaluation framework by Rudy Celekli that David collaborates on. Used for dataset checks and judge-agreement statistics; no Gradia code is in the public repositories or upstream pull requests.
 
 ## A. Upstream fixes
-- 451 pull requests opened 10-23 Dec 2026; 196 merged across 59 projects; 16 closed unmerged; 239 open. 92% of decided PRs merged; median time to merge 9.9 hours.
+- 459 pull requests opened 10-23 Dec 2026; 201 merged across 59 projects; 16 closed unmerged; 242 open. 93% of decided PRs merged; median time to merge 9.9 hours.
 - Gate before any code: active repo, recent outsider merges, a confirmed unclaimed bug, contributing guide, licence-agreement terms and AI policy read.
 - Every PR: reproduce first, a test that fails before the fix, values checked by hand where possible, one focused change per project, written fresh, untested parts stated, AI assistance disclosed per project rules.
-- Themes: AI-judge output 29, eval harnesses 29, AI assistants in finance/CRM apps 7, money arithmetic 26, dates and time zones 13, revenue lifecycle 47, quant and statistics 14, payment files and data contracts 11, report tests 4, product 16.
+- Themes: AI-judge output 30, eval harnesses 31, AI assistants in finance/CRM apps 7, money arithmetic 26, dates and time zones 13, revenue lifecycle 48, quant and statistics 14, payment files and data contracts 11, report tests 5, product 16.
 
 ## B. AI-judge failure modes (merged fixes in 18 projects)
 Judge error became a score; failed reply counted as a pass; unreadable reply got a middle score; off-scale score accepted; reply misread; judge's arithmetic trusted; rounding landed on a threshold; failures dropped from the denominator; baseline used the wrong weights; judge disagreement hidden; small sample shown as certain; setting ignored without warning; judge never checked against people; guard test stopped checking.

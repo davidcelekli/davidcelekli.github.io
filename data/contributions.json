@@ -881,6 +881,26 @@
   "Ade-Adeleke/judge-checker#55": {
    "theme": "E",
    "kind": "feature"
+  },
+  "Canner/WrenAI#2927": {
+   "theme": "T",
+   "kind": "test"
+  },
+  "google-deepmind/gbench#137": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "AgenticDataBench/AgenticDataBench#11": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "melgarafael/DeskcommCRM#6951": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "wshobson/agents#941": {
+   "theme": "J",
+   "kind": "feature"
   }
  },
  "stages": [
@@ -1062,7 +1082,8 @@
    "merged": [
     "MigoXLab/dingo#566",
     "melgarafael/DeskcommCRM#6640",
-    "melgarafael/DeskcommCRM#6672"
+    "melgarafael/DeskcommCRM#6672",
+    "wshobson/agents#941"
    ],
    "open": []
   },
