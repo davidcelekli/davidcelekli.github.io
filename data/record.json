@@ -238,6 +238,7 @@
   {"pr": "wshobson/agents#937", "created": "2026-12-23T15:46:20Z", "merged": "2026-12-23T18:07:48Z", "checks": ["ai_disclosed"]},
   {"pr": "wshobson/agents#941", "created": "2026-12-23T20:08:17Z", "merged": "2026-12-24T02:49:27Z", "checks": ["fails_first", "hand_checked", "ai_disclosed"]},
   {"pr": "wshobson/agents#945", "created": "2026-12-24T05:04:31Z", "merged": "2026-12-24T14:37:48Z", "checks": ["fails_first", "ai_disclosed"]},
+  {"pr": "yagobski/agentleak#168", "created": "2026-12-24T14:53:05Z", "merged": "2026-12-24T19:13:01Z", "checks": ["fails_first", "ai_disclosed"]},
   {"pr": "ZUGFeRD/mustangproject#1386", "created": "2026-12-16T06:00:42Z", "merged": "2026-12-16T13:21:28Z", "checks": ["fails_first", "ai_disclosed"]},
   {"pr": "ZUGFeRD/mustangproject#1387", "created": "2026-12-18T01:45:49Z", "merged": "2026-12-21T16:28:46Z", "checks": ["fails_first", "ai_disclosed"]}
  ],
@@ -285,6 +286,7 @@
   {"pr": "braintrustdata/autoevals#311", "created": "2026-12-11T13:57:57Z"},
   {"pr": "brexhq/CrabTrap#51", "created": "2026-12-15T21:23:17Z"},
   {"pr": "brexhq/CrabTrap#52", "created": "2026-12-15T21:23:20Z"},
+  {"pr": "bruin-data/ingestr#1603", "created": "2026-12-24T19:20:33Z"},
   {"pr": "btcpayserver/btcpayserver#7968", "created": "2026-12-18T11:12:34Z"},
   {"pr": "Canner/WrenAI#2968", "created": "2026-12-23T01:55:37Z"},
   {"pr": "confident-ai/deepeval#4053", "created": "2026-12-11T09:44:04Z"},
@@ -416,6 +418,7 @@
   {"pr": "NVIDIA/personaplex#119", "created": "2026-12-20T00:10:18Z"},
   {"pr": "NVIDIA/SkillEvaluator#1179", "created": "2026-12-23T03:41:07Z"},
   {"pr": "NVIDIA/SkillSpector#1533", "created": "2026-12-24T05:28:53Z"},
+  {"pr": "NVlabs/nanolize#88", "created": "2026-12-24T19:22:50Z"},
   {"pr": "nyllon-software/SignuDoc#359", "created": "2026-12-17T02:17:10Z"},
   {"pr": "OCA/commission#716", "created": "2026-12-18T22:06:30Z"},
   {"pr": "odoo/odoo#309869", "created": "2026-12-11T02:59:17Z"},
@@ -460,6 +463,7 @@
   {"pr": "skfolio/skfolio#593", "created": "2026-12-15T21:51:47Z"},
   {"pr": "SQLMesh/sqlmesh#6371", "created": "2026-12-16T06:33:58Z"},
   {"pr": "sqlpage/SQLPage#1725", "created": "2026-12-16T03:17:46Z"},
+  {"pr": "srpadmanabhuni/agentest#1332", "created": "2026-12-24T19:22:02Z"},
   {"pr": "strands-agents/evals#751", "created": "2026-12-19T03:57:29Z"},
   {"pr": "SuiteCRM/SuiteCRM#11008", "created": "2026-12-11T01:10:06Z"},
   {"pr": "Tencent/AI-Infra-Guard#926", "created": "2026-12-18T07:51:06Z"},
@@ -480,7 +484,6 @@
   {"pr": "wealthfolio/wealthfolio#2975", "created": "2026-12-12T23:45:58Z"},
   {"pr": "woocommerce/woocommerce#72623", "created": "2026-12-23T22:42:16Z"},
   {"pr": "wshobson/agents#964", "created": "2026-12-24T17:29:28Z"},
-  {"pr": "yagobski/agentleak#168", "created": "2026-12-24T14:53:05Z"},
   {"pr": "zencart/zencart#8230", "created": "2026-12-24T06:29:37Z"}
  ],
  "closed": [
