@@ -1097,6 +1097,14 @@
   "elmohq/elmo#1425": {
    "theme": "X",
    "kind": "fix"
+  },
+  "rhesis-ai/rhesis#3635": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "melgarafael/DeskcommCRM#7114": {
+   "theme": "R",
+   "kind": "fix"
   }
  },
  "stages": [
