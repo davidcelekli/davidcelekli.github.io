@@ -1153,6 +1153,10 @@
   "SeraphimSerapis/tool-eval-bench#425": {
    "theme": "E",
    "kind": "fix"
+  },
+  "kLOsk/adloop#159": {
+   "theme": "R",
+   "kind": "fix"
   }
  },
  "stages": [
