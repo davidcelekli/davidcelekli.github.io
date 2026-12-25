@@ -1205,6 +1205,14 @@
   "Speicherstadt/haben#4070": {
    "theme": "R",
    "kind": "fix"
+  },
+  "yagobski/agentleak#171": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "eitchtee/WYGIWYH#724": {
+   "theme": "M",
+   "kind": "fix"
   }
  },
  "stages": [
