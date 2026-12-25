@@ -401,6 +401,7 @@
   {"pr": "InvoiceShelf/InvoiceShelf#1027", "created": "2026-12-12T03:40:23Z"},
   {"pr": "InvoiceShelf/InvoiceShelf#1034", "created": "2026-12-16T09:46:09Z"},
   {"pr": "InvoiceShelf/InvoiceShelf#1035", "created": "2026-12-16T11:18:09Z"},
+  {"pr": "jazzenchen/agent-hud-open#343", "created": "2026-12-25T06:36:10Z"},
   {"pr": "Kamra-PMS/kamra-pms#1041", "created": "2026-12-24T22:33:55Z"},
   {"pr": "keephq/keep#7068", "created": "2026-12-24T05:38:08Z"},
   {"pr": "kevinrivm/vocero-crm#251", "created": "2026-12-23T04:27:47Z"},
@@ -523,7 +524,8 @@
   {"pr": "woocommerce/woocommerce#72623", "created": "2026-12-23T22:42:16Z"},
   {"pr": "wshobson/agents#964", "created": "2026-12-24T17:29:28Z"},
   {"pr": "yagobski/agentleak#171", "created": "2026-12-25T02:54:12Z"},
-  {"pr": "zencart/zencart#8230", "created": "2026-12-24T06:29:37Z"}
+  {"pr": "zencart/zencart#8230", "created": "2026-12-24T06:29:37Z"},
+  {"pr": "zzet/gortex#3003", "created": "2026-12-25T06:40:52Z"}
  ],
  "closed": [
   {"pr": "akaunting/akaunting#3467", "created": "2026-12-11T06:32:28Z", "closed": "2026-12-16T13:26:18Z"},
