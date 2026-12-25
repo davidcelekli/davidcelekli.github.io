@@ -1229,6 +1229,10 @@
   "OfinTech/ofinTech-Desk#201": {
    "theme": "A",
    "kind": "feature"
+  },
+  "DRYTRIX/TimeTracker#1130": {
+   "theme": "R",
+   "kind": "feature"
   }
  },
  "stages": [
