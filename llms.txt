@@ -26,7 +26,7 @@ Judge error became a score; failed reply counted as a pass; unreadable reply got
 115 metrics, 75 failure modes, 721 source notes with evidence labels; 1,071 nodes and 7,258 typed links; machine-readable metric definitions in metrics.json that the skills' tests read. An audit found 19 skills computing differently from the wiki and 1 metric not computed; all 20 fixed. Pages are written with AI agents from source notes; none is yet marked verified by a person.
 
 ## D. Skills
-23 specialist skills and a complete audit, MIT. Missing inputs are "not assessed", never guessed; rates carry n and a 95% Wilson interval; ambiguous amounts are not read; read-only except approved CRM writes with rollback. 6,000 skill tests pass (25 Dec 2026).
+23 specialist skills and a complete audit, MIT. Missing inputs are "not assessed", never guessed; rates carry n and a 95% Wilson interval; ambiguous amounts are not read; read-only except approved CRM writes with rollback. 6,002 skill tests pass (25 Dec 2026).
 
 ## E. Evals
 100-company bench, wiki correctness evals, a skills A/B test (four rounds, blind pairwise judge with order swap; round 4: 575 vs 258-274 of 588 checks; a pre-registered bar of 16 checks was missed at 13.5 and stated; held-out rerun with Claude Opus 5.6 on 25 Dec: 298.5 vs 288 of 300, profile fit level at 181 vs 179.5 of 200, and three anonymised public RevOps skill packs gained +5, +3.5 and -2, none above judge noise), and a 147-item metrics benchmark with no model run yet. Practitioner ratings pending. Judge statistics use Gradia (https://www.gradiahq.com), by Rudy Celekli.
