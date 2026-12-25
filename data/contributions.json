@@ -1113,6 +1113,14 @@
   "NVlabs/nanolize#88": {
    "theme": "E",
    "kind": "fix"
+  },
+  "tradermonty/claude-trading-skills#1283": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "rhesis-ai/rhesis#3642": {
+   "theme": "J",
+   "kind": "fix"
   }
  },
  "stages": [
