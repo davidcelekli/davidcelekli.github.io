@@ -392,7 +392,7 @@
           <caption>Schedule D-1 · Tests on the skills<small><a href="https://github.com/davidcelekli/davidc-revops/actions/runs/51736362683">CI run on main</a>, 25 Dec 2026, on oldest and newest supported Python and Node</small></caption>
           <thead><tr><th scope="col">Test</th><th scope="col" class="n">Result</th><th scope="col">What it proves</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Skill test suites</th><td class="n">6,002 pass</td><td>5,955 across 24 skills, plus 47 shared tests; 5 more skip without sample data</td></tr>
+            <tr><th scope="row">Skill test suites</th><td class="n">6,002 pass</td><td>5,955 across 24 skills, plus 47 shared tests; 5 Excel-input tests skip where openpyxl isn't installed, as on CI</td></tr>
             <tr><th scope="row">Six simulated companies</th><td class="n">232 / 232</td><td>Planted findings found</td></tr>
             <tr><th scope="row">Cross-skill consistency</th><td class="n">0 errors</td><td>The same metric agrees across skills on 7 datasets</td></tr>
             <tr><th scope="row">Invariance and hostile input</th><td class="n">14 pass</td><td>Shuffled rows, renamed columns, shifted dates, scaled currency, hostile text</td></tr>
