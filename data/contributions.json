@@ -1169,6 +1169,10 @@
   "pdovhomilja/nextcrm-app#685": {
    "theme": "M",
    "kind": "fix"
+  },
+  "we-promise/sure#6803": {
+   "theme": "D",
+   "kind": "fix"
   }
  },
  "stages": [
