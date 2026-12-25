@@ -378,6 +378,8 @@
   {"pr": "hidai25/eval-view#293", "created": "2026-12-18T07:24:50Z"},
   {"pr": "HiEventsDev/Hi.Events#1558", "created": "2026-12-11T10:42:53Z"},
   {"pr": "horilla/horilla-hr#1465", "created": "2026-12-17T03:28:37Z"},
+  {"pr": "huggingface/Repo2RLEnv#379", "created": "2026-12-25T00:08:51Z"},
+  {"pr": "ifixai-ai/iFixAi#499", "created": "2026-12-24T23:43:41Z"},
   {"pr": "invoice-x/invoice2data#839", "created": "2026-12-24T03:07:14Z"},
   {"pr": "invoiceninja/invoiceninja#13607", "created": "2026-12-15T21:51:43Z"},
   {"pr": "invoiceninja/invoiceninja#13613", "created": "2026-12-18T06:22:13Z"},
@@ -435,6 +437,7 @@
   {"pr": "OfinTech/ofinTech-Desk#201", "created": "2026-12-24T23:03:01Z"},
   {"pr": "open-compass/opencompass#2837", "created": "2026-12-16T00:17:08Z"},
   {"pr": "open-mercato/open-mercato#12724", "created": "2026-12-16T06:18:27Z"},
+  {"pr": "open-multi-agent/open-multi-agent#850", "created": "2026-12-25T00:10:57Z"},
   {"pr": "openbq-org/OpenBB#7903", "created": "2026-12-11T20:59:03Z"},
   {"pr": "openenv/OpenEnv#1882", "created": "2026-12-16T05:52:34Z"},
   {"pr": "openmeterio/openmeter#5774", "created": "2026-12-11T09:47:06Z"},
@@ -501,6 +504,7 @@
   {"pr": "wealthfolio/wealthfolio#2975", "created": "2026-12-12T23:45:58Z"},
   {"pr": "woocommerce/woocommerce#72623", "created": "2026-12-23T22:42:16Z"},
   {"pr": "wshobson/agents#964", "created": "2026-12-24T17:29:28Z"},
+  {"pr": "yagobski/agentleak#170", "created": "2026-12-25T00:27:16Z"},
   {"pr": "zencart/zencart#8230", "created": "2026-12-24T06:29:37Z"}
  ],
  "closed": [
