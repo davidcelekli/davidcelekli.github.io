@@ -1081,6 +1081,22 @@
   "pdovhomilja/nextcrm-app#680": {
    "theme": "M",
    "kind": "fix"
+  },
+  "skfolio/skfolio#593": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "maks-sh/scikit-uplift#313": {
+   "theme": "Q",
+   "kind": "feature"
+  },
+  "yagobski/agentleak#170": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "elmohq/elmo#1425": {
+   "theme": "X",
+   "kind": "fix"
   }
  },
  "stages": [
