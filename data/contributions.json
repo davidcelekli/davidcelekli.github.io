@@ -1257,6 +1257,10 @@
   "Panelica/pnlcs#746": {
    "theme": "R",
    "kind": "feature"
+  },
+  "rhesis-ai/rhesis#3647": {
+   "theme": "J",
+   "kind": "fix"
   }
  },
  "stages": [
