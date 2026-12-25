@@ -1137,6 +1137,14 @@
   "google-deepmind/gbench#189": {
    "theme": "E",
    "kind": "fix"
+  },
+  "genspark-ai/genoffice#3344": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "genspark-ai/genoffice#3355": {
+   "theme": "X",
+   "kind": "fix"
   }
  },
  "stages": [
