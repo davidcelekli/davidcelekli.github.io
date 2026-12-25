@@ -1197,6 +1197,14 @@
   "DRYTRIX/TimeTracker#1127": {
    "theme": "R",
    "kind": "fix"
+  },
+  "pdovhomilja/nextcrm-app#689": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "Speicherstadt/haben#4070": {
+   "theme": "R",
+   "kind": "fix"
   }
  },
  "stages": [
