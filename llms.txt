@@ -20,10 +20,10 @@ Eval method: Gradia (https://www.gradiahq.com), the evaluation framework by Rudy
 Judge error became a score; failed reply counted as a pass; unreadable reply got a middle score; off-scale score accepted; reply misread; judge's arithmetic trusted; rounding landed on a threshold; failures dropped from the denominator; baseline used the wrong weights; judge disagreement hidden; small sample shown as certain; setting ignored without warning; judge never checked against people; guard test stopped checking.
 
 ## C. Wiki
-113 metrics, 73 failure modes, 718 source notes with evidence labels; 1,064 nodes and 7,236 typed links; machine-readable metric definitions in metrics.json that the skills' tests read. An audit found 19 skills computing differently from the wiki and 1 metric not computed; all 20 fixed. Pages are written with AI agents from source notes; none is yet marked verified by a person.
+115 metrics, 75 failure modes, 721 source notes with evidence labels; 1,071 nodes and 7,258 typed links; machine-readable metric definitions in metrics.json that the skills' tests read. An audit found 19 skills computing differently from the wiki and 1 metric not computed; all 20 fixed. Pages are written with AI agents from source notes; none is yet marked verified by a person.
 
 ## D. Skills
-22 specialist skills and a complete audit, MIT. Missing inputs are "not assessed", never guessed; rates carry n and a 95% Wilson interval; ambiguous amounts are not read; read-only except approved CRM writes with rollback. 5,885 skill tests pass (24 Dec 2026).
+23 specialist skills and a complete audit, MIT. Missing inputs are "not assessed", never guessed; rates carry n and a 95% Wilson interval; ambiguous amounts are not read; read-only except approved CRM writes with rollback. 5,957 skill tests pass (24 Dec 2026).
 
 ## E. Evals
 100-company bench, wiki correctness evals, a skills A/B test (four rounds, blind pairwise judge with order swap; round 4: 575 vs 258-274 of 588 checks; a pre-registered bar of 16 checks was missed at 13.5 and stated), and a 147-item metrics benchmark with no model run yet. Practitioner ratings pending. Judge statistics use Gradia (https://www.gradiahq.com), by Rudy Celekli.
