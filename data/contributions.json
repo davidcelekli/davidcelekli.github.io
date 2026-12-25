@@ -1157,6 +1157,10 @@
   "kLOsk/adloop#159": {
    "theme": "R",
    "kind": "fix"
+  },
+  "pdovhomilja/nextcrm-app#683": {
+   "theme": "M",
+   "kind": "fix"
   }
  },
  "stages": [
