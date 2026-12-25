@@ -1121,6 +1121,22 @@
   "rhesis-ai/rhesis#3642": {
    "theme": "J",
    "kind": "fix"
+  },
+  "blnkfinance/blnk#523": {
+   "theme": "P",
+   "kind": "fix"
+  },
+  "blnkfinance/blnk#524": {
+   "theme": "T",
+   "kind": "test"
+  },
+  "MigoXLab/dingo#570": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "google-deepmind/gbench#189": {
+   "theme": "E",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -1151,7 +1167,8 @@
     "agentscope-ai/OpenJudge#296",
     "Asymptote-Labs/agent-beacon#1871",
     "NVIDIA/AutoFA#73",
-    "rhesis-ai/rhesis#3613"
+    "rhesis-ai/rhesis#3613",
+    "MigoXLab/dingo#570"
    ],
    "open": [
     "Giskard-AI/giskard-oss#3052"
