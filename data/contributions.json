@@ -1149,6 +1149,10 @@
   "freescout-help-desk/freescout#6008": {
    "theme": "X",
    "kind": "fix"
+  },
+  "SeraphimSerapis/tool-eval-bench#425": {
+   "theme": "E",
+   "kind": "fix"
   }
  },
  "stages": [
