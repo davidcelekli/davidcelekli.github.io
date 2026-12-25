@@ -92,7 +92,7 @@
         <li><a class="row" href="#wiki"><span class="r">C</span><span class="t">The RevOps wiki<span class="s">A graph agents can walk, with sourced claims</span></span><span class="f">718 notes</span></a></li>
         <li><a class="row" href="#skills"><span class="r">D</span><span class="t">The agent skills<span class="s">What they refuse to guess, and how they're tested</span></span><span class="f">5,992 tests</span></a></li>
         <li><a class="row" href="#evals"><span class="r">E</span><span class="t">The evals<span class="s">Four layers, every round, including the misses</span></span><span class="f">4 rounds</span></a></li>
-        <li><a class="row" href="#roadmap"><span class="r">F</span><span class="t">Roadmap<span class="s">Harbor tasks on RevBench-style environments</span></span><span class="f">Local pilot</span></a></li>
+        <li><a class="row" href="#roadmap"><span class="r">F</span><span class="t">Roadmap<span class="s">Harbor tasks on RevBench-style environments</span></span><span class="f">First runs too easy</span></a></li>
       </ol>
       <footer>Merge figures: GitHub search, <!--g:asof-->25 Dec 2026<!--/g:asof-->, excluding my own and collaborators' repositories.</footer>
     </aside>
@@ -124,7 +124,7 @@
       <h3>Why a wiki under the skills</h3>
       <div class="prose">
         <p>A skill written from scratch carries its author's assumptions. A skill grounded in a sourced wiki carries the field's definitions, and when the wiki changes, every skill that cites it can be rechecked.</p>
-        <p>That shows up in accuracy. On 64 held-out cases, each with an answer key taken from the wiki, the skills got 35 right (55%). After one blind round of fixes, made from the wiki and a gap report without seeing the cases, they got 58, and 63 after a second round <a class="tml" href="https://github.com/davidcelekli/davidc-revops/blob/main/evals/wiki/README.md" aria-label="Source: wiki correctness evals"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a>.</p>
+        <p>That shows up in accuracy. On 64 held-out cases, each with an answer key taken from the wiki, the skills got 35 right (55%). After one blind round of fixes, made from the wiki and a gap report without seeing the cases, they got 58. A second round reached 63, but its brief described the failing cases, so only the 58 counts as an independent result <a class="tml" href="https://github.com/davidcelekli/davidc-revops/blob/main/evals/wiki/README.md" aria-label="Source: wiki correctness evals"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a>.</p>
         <p>It shows up in behaviour too. In the latest held-out A/B test, all of the skills' gain was in naming one accountable owner and putting first what blocks the decision <a class="tml" href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/skills-ab/heldout-opus/README.md" aria-label="Source: held-out rerun"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a>. Owners and proof metrics are exactly what the wiki supplies.</p>
       </div>
 
@@ -481,7 +481,7 @@
       </div>
       <div class="schedule-wrap">
         <table>
-          <caption>Schedule E-3 · Methods, what each guards against, and where it's used<small>Each links back to a write-up in davidc-revops</small></caption>
+          <caption>Schedule E-3 · Methods, what each guards against, and where it's used<small>Write-ups are in bench/ and evals/ in davidc-revops</small></caption>
           <thead><tr><th scope="col">Method</th><th scope="col">What it guards against</th><th scope="col">Where it's used here</th></tr></thead>
           <tbody>
             <tr><th scope="row">A plan committed before any output</th><td>Choosing the measure after seeing the result</td><td><a href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/skills-ab/heldout-opus/README.md">PLAN.md</a> and PLAN-packs.md in the held-out rerun; SHIP_RULE.md in round 4</td></tr>
@@ -522,10 +522,12 @@
     <div class="sheet-body">
       <h2 id="f-title">Next: Harbor tasks in RevBench-style environments</h2>
       <div class="future">
-        <span class="stamp">Local pilot · not yet run</span>
+        <span class="stamp">Local pilot · first runs too easy</span>
         <div class="prose">
           <p class="lede">Today's A/B test grades a written plan. The next step grades work: an agent dropped into a company's CRM, billing and contract exports with a real task, a deadline and messages arriving mid-task, checked by code wherever code can check it.</p>
-          <p><strong>Where it stands.</strong> Six tasks are written in Harbor's format: forecast check, pipeline hygiene, renewal notices, billing check, board-claim check, and capacity and territory. Each is scored by code only. Each reference solution scores 1, and a set of wrong answers shows that every single check can fail. None has been built in a container or tried by a model yet, and the tasks aren't published.</p>
+          <p><strong>Where it stands.</strong> Twelve tasks are written in Harbor's format. Six are long-horizon, one per revenue stage: three chained phases each, and a dated inbox where later notes override earlier ones. Every task is scored by code only. Each reference solution scores 1, and 3,787 deliberately wrong answers each fail exactly the check they should.</p>
+          <p><strong>What the first runs showed.</strong> The tasks are too easy to measure skills. Run locally without containers, and with no skills at all, Claude Sonnet 5.6 and Haiku 5.5 scored 1.0 on all six long-horizon tasks, and Opus 5.6 on the one it tried. The written policy settles every rule, so careful reading and arithmetic are enough. The skills arm scored the same, so they cost nothing in accuracy, but these tasks can't show a gain.</p>
+          <p><strong>Next.</strong> A harder set: goals instead of formulas, problems nobody points to, thousands of rows, a missing input that must be reported as not assessed, and answer keys tied to published definitions, accepting each where sources differ. The tasks aren't published.</p>
           <p>Two public projects show how. <a href="https://github.com/snorkel-ai/RevBench">RevBench</a> builds sales and RevOps tasks as sealed environments: a folder of exports, memos and threads, often a live open-source CRM, and messages injected while the agent works. <a href="https://github.com/harbor-framework/harbor">Harbor</a> runs tasks like these at scale. Each task is an instruction, an environment, a reference solution and a test script that writes a reward. Harbor can also install a repository's skills folder into the agent, and records which version of each skill it used.</p>
         </div>
         <ol class="phases">
