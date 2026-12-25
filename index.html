@@ -45,6 +45,7 @@
   <div class="bar-in">
     <a class="who" href="#top">David M. Celekli</a>
     <nav aria-label="Workpapers">
+      <a href="#method"><span class="wp">0</span>Method</a>
       <a href="#upstream"><span class="wp">A</span>Upstream</a>
       <a href="#judges"><span class="wp">B</span>Judges</a>
       <a href="#wiki"><span class="wp">C</span>Wiki</a>
@@ -85,15 +86,64 @@
     <aside class="index" aria-labelledby="index-title">
       <header><strong id="index-title">Index of workpapers</strong><span>Figures as of <!--g:asof-->25 Dec 2026<!--/g:asof--></span></header>
       <ol>
+        <li><a class="row" href="#method"><span class="r">0</span><span class="t">How I think<span class="s">Four layers, each checked differently</span></span><span class="f">35 → 58 of 64</span></a></li>
         <li><a class="row" href="#upstream"><span class="r">A</span><span class="t">Picking and proving upstream fixes<span class="s">The gate, the procedure, the record</span></span><span class="f"><!--g:decided_pct-->94%<!--/g:decided_pct--> merged</span></a></li>
         <li><a class="row" href="#judges"><span class="r">B</span><span class="t">When the AI judge is wrong<span class="s">A failure catalogue built from merged fixes</span></span><span class="f"><!--g:modes-->14<!--/g:modes--> modes</span></a></li>
         <li><a class="row" href="#wiki"><span class="r">C</span><span class="t">The RevOps wiki<span class="s">A graph agents can walk, with sourced claims</span></span><span class="f">718 notes</span></a></li>
         <li><a class="row" href="#skills"><span class="r">D</span><span class="t">The agent skills<span class="s">What they refuse to guess, and how they're tested</span></span><span class="f">5,992 tests</span></a></li>
         <li><a class="row" href="#evals"><span class="r">E</span><span class="t">The evals<span class="s">Four layers, every round, including the misses</span></span><span class="f">4 rounds</span></a></li>
-        <li><a class="row" href="#roadmap"><span class="r">F</span><span class="t">Roadmap<span class="s">Harbor tasks on RevBench-style environments</span></span><span class="f">Not built</span></a></li>
+        <li><a class="row" href="#roadmap"><span class="r">F</span><span class="t">Roadmap<span class="s">Harbor tasks on RevBench-style environments</span></span><span class="f">Local pilot</span></a></li>
       </ol>
       <footer>Merge figures: GitHub search, <!--g:asof-->25 Dec 2026<!--/g:asof-->, excluding my own and collaborators' repositories.</footer>
     </aside>
+  </div>
+</section>
+
+<!-- ================= 0. METHOD ================= -->
+<section class="wp wrap" id="method" aria-labelledby="m-title">
+  <div class="paper">
+    <div class="margin"><span class="ref">W/P 0</span><span class="meta">Method</span><span class="meta">Source: evals/, bench/ in davidc-revops</span></div>
+    <div class="sheet-body">
+      <h2 id="m-title">How I think: four layers, each checked differently</h2>
+      <div class="prose">
+        <p class="lede">An agent doing revenue work fails in predictable ways. It doesn't know what a metric means, so it invents a definition. It's confident on twelve deals. It adds euros to yen. And it can't tell when it's wrong. Each layer of this system answers one of those failures, and each is checked by a different kind of test.</p>
+      </div>
+      <div class="schedule-wrap">
+        <table>
+          <caption>Schedule 0-1 · The four layers<small>Workpapers C, D and E cover each in detail</small></caption>
+          <thead><tr><th scope="col">Layer</th><th scope="col">What it holds</th><th scope="col">What it stops</th><th scope="col">How it's checked</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><a href="#wiki">The wiki</a></th><td>Definitions, failure modes, owners and proof metrics, each claim with a source</td><td>Invented definitions and generic advice</td><td>Fact-checks, lint rules, held-out cases keyed to it</td></tr>
+            <tr><th scope="row"><a href="#skills">The skills</a></th><td>Procedures: what to read, which checks to run, how to write the finding</td><td>Skipped steps and guesses</td><td>Unit tests, mutation testing, A/B tests with blind judges</td></tr>
+            <tr><th scope="row">The scripts</th><td>Every count, rate and interval</td><td>Arithmetic by a language model</td><td>Byte-identical reruns, messy-export fuzzing, scaling tests</td></tr>
+            <tr><th scope="row"><a href="#evals">The evals</a></th><td>Questions asked before the answers exist</td><td>Fooling yourself</td><td>Plans committed first, held-out sets, measured judge noise</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Why a wiki under the skills</h3>
+      <div class="prose">
+        <p>A skill written from scratch carries its author's assumptions. A skill grounded in a sourced wiki carries the field's definitions, and when the wiki changes, every skill that cites it can be rechecked.</p>
+        <p>That shows up in accuracy. On 64 held-out cases, each with an answer key taken from the wiki, the skills got 35 right (55%). After one blind round of fixes, made from the wiki and a gap report without seeing the cases, they got 58, and 63 after a second round <a class="tml" href="https://github.com/davidcelekli/davidc-revops/blob/main/evals/wiki/README.md" aria-label="Source: wiki correctness evals"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a>.</p>
+        <p>It shows up in behaviour too. In the latest held-out A/B test, all of the skills' gain was in naming one accountable owner and putting first what blocks the decision <a class="tml" href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/skills-ab/heldout-opus/README.md" aria-label="Source: held-out rerun"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a>. Owners and proof metrics are exactly what the wiki supplies.</p>
+      </div>
+
+      <h3>Why the same rules work upstream</h3>
+      <div class="prose">
+        <p>A rule precise enough for a script to enforce is also precise enough to test someone else's software against. The wiki's failure modes became a list of bug classes, and the skills' checks became the tests I run on open-source CRM, billing, finance and eval tools. Where one breaks, I reproduce it on the project's main branch and fix it with a test. <a href="#upstream">Workpaper A</a> has one merged example per rule.</p>
+      </div>
+
+      <h3>What I treat as evidence</h3>
+      <div class="prose">
+        <ul>
+          <li>A result I tuned against is never the result I report.</li>
+          <li>A gain smaller than the judge's own noise is not a gain.</li>
+          <li>A run that fails is a finding, not a zero.</li>
+          <li>A miss stays in the write-up.</li>
+        </ul>
+        <p>The held-out rerun with a stronger model is an example. The skills' gain shrank from 62 checks to 10.5, and fit to each company's profile came out level. Both are stated where the result is. <a href="#evals">Workpaper E</a> lists the methods behind this, most of them borrowed from how frontier labs evaluate models.</p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -425,6 +475,35 @@
         <p>Before any round 4 plan was written, a <a href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/skills-ab/round4/SHIP_RULE.md">ship rule</a> said new plan-writing rules had to beat the old ones by more than the baseline's own spread across four gradings. That spread came out at 16 checks, and the gain at 13.5. The write-up says the bar was missed. The rules were merged anyway, at my call and with the miss stated, because 25 plans gained and 7 lost, about 2 in 1,000 by chance, and the spread mostly reflects how a pairwise judge reacts to context.</p>
       </div>
 
+      <h3>Methods borrowed from how models are evaluated</h3>
+      <div class="prose">
+        <p>None of these is new. Frontier labs use them to evaluate models. Here they're applied to a skill pack, because an agent's accuracy is only as good as the checks it has to pass.</p>
+      </div>
+      <div class="schedule-wrap">
+        <table>
+          <caption>Schedule E-3 · Methods, what each guards against, and where it's used<small>Each links back to a write-up in davidc-revops</small></caption>
+          <thead><tr><th scope="col">Method</th><th scope="col">What it guards against</th><th scope="col">Where it's used here</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">A plan committed before any output</th><td>Choosing the measure after seeing the result</td><td><a href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/skills-ab/heldout-opus/README.md">PLAN.md</a> and PLAN-packs.md in the held-out rerun; SHIP_RULE.md in round 4</td></tr>
+            <tr><th scope="row">Frozen inputs, by hash</th><td>Scenarios or keys edited to fit</td><td>Every A/B round; the wiki evals</td></tr>
+            <tr><th scope="row">Held-out sets and a contamination check</th><td>Scoring well on cases you tuned against</td><td>The held-out 50, checked against every wiki case page added since</td></tr>
+            <tr><th scope="row">Blind pairwise judging, order swapped</th><td>Position bias, and judge bias towards a known arm</td><td>Every A/B round since round 2</td></tr>
+            <tr><th scope="row">Judge self-agreement (kappa)</th><td>Trusting an inconsistent judge</td><td>Gradia's calibration statistics, per check</td></tr>
+            <tr><th scope="row">A noise floor set before the run</th><td>Reading noise as a gain</td><td>The rule used in round 4 and the held-out rerun</td></tr>
+            <tr><th scope="row">More than one baseline</th><td>Beating only a weak opponent</td><td>No skills, older rules, and three public skill packs</td></tr>
+            <tr><th scope="row">Keyed checks instead of general ones</th><td>A check every answer passes</td><td>200 company-specific profile expectations</td></tr>
+            <tr><th scope="row">Mutation testing</th><td>Tests that pass whatever the code does</td><td><a href="https://github.com/davidcelekli/davidc-revops/blob/main/evals/robustness/README.md">Tests caught 60–87% of deliberate mistakes</a></td></tr>
+            <tr><th scope="row">Metamorphic tests</th><td>Answers that change when they shouldn't</td><td>Renaming fields changes the words, never the numbers</td></tr>
+            <tr><th scope="row">Fuzzing with messy exports</th><td>Crashes on real data</td><td>UTF-16, byte-order marks, Excel dates and 1.200,50 € amounts, from fixed seeds</td></tr>
+            <tr><th scope="row">Determinism checks</th><td>Results that depend on luck</td><td>Byte-identical output with a different hash seed, time zone and folder</td></tr>
+            <tr><th scope="row">Scaling tests</th><td>A skill that only works on samples</td><td>1x to 100x rows; fails when time grows faster than rows<sup>1.5</sup></td></tr>
+            <tr><th scope="row">Adversarial inputs</th><td>Instructions hidden in data</td><td>Text addressed to an AI is flagged, even when split with zero-width characters</td></tr>
+            <tr><th scope="row">A regression ratchet</th><td>Silent backsliding</td><td>29,885 gated bench checks on nine simulated companies in CI</td></tr>
+            <tr><th scope="row">Reference solution scores 1, a broken run scores 0</th><td>A grader that can't fail</td><td>The Harbor pilot in workpaper F, before any agent is graded</td></tr>
+          </tbody>
+        </table>
+      </div>
+
       <h3>What's still open</h3>
       <ul class="prose">
         <li><svg class="tm tm-pending" aria-hidden="true"><use href="#t-pending"/></svg> Ratings by RevOps practitioners are pending for every round. Until then the same model family writes and judges.</li>
@@ -439,13 +518,14 @@
 <!-- ================= F. ROADMAP ================= -->
 <section class="wp wrap" id="roadmap" aria-labelledby="f-title">
   <div class="paper">
-    <div class="margin"><span class="ref">W/P F</span><span class="meta">Roadmap</span><span class="meta">Future state</span></div>
+    <div class="margin"><span class="ref">W/P F</span><span class="meta">Roadmap</span><span class="meta">Local pilot</span></div>
     <div class="sheet-body">
       <h2 id="f-title">Next: Harbor tasks in RevBench-style environments</h2>
       <div class="future">
-        <span class="stamp">Not built · future state</span>
+        <span class="stamp">Local pilot · not yet run</span>
         <div class="prose">
           <p class="lede">Today's A/B test grades a written plan. The next step grades work: an agent dropped into a company's CRM, billing and contract exports with a real task, a deadline and messages arriving mid-task, checked by code wherever code can check it.</p>
+          <p><strong>Where it stands.</strong> Six tasks are written in Harbor's format: forecast check, pipeline hygiene, renewal notices, billing check, board-claim check, and capacity and territory. Each is scored by code only. Each reference solution scores 1, and a set of wrong answers shows that every single check can fail. None has been built in a container or tried by a model yet, and the tasks aren't published.</p>
           <p>Two public projects show how. <a href="https://github.com/snorkel-ai/RevBench">RevBench</a> builds sales and RevOps tasks as sealed environments: a folder of exports, memos and threads, often a live open-source CRM, and messages injected while the agent works. <a href="https://github.com/harbor-framework/harbor">Harbor</a> runs tasks like these at scale. Each task is an instruction, an environment, a reference solution and a test script that writes a reward. Harbor can also install a repository's skills folder into the agent, and records which version of each skill it used.</p>
         </div>
         <ol class="phases">
