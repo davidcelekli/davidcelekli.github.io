@@ -1261,6 +1261,10 @@
   "rhesis-ai/rhesis#3647": {
    "theme": "J",
    "kind": "fix"
+  },
+  "wealthfolio/wealthfolio#2974": {
+   "theme": "E",
+   "kind": "fix"
   }
  },
  "stages": [
