@@ -1277,6 +1277,10 @@
   "SeraphimSerapis/tool-eval-bench#448": {
    "theme": "E",
    "kind": "feature"
+  },
+  "pigontech/inkvoice#101": {
+   "theme": "M",
+   "kind": "fix"
   }
  },
  "stages": [
