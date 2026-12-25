@@ -398,7 +398,7 @@
 
       <div class="schedule-wrap">
         <table>
-          <caption>Schedule E-2 · Every round of the skills A/B test<small>Claude Sonnet 5.5 writes and judges · rubric checks passed, with skills / without · compare within a row only · <a href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/skills-ab/README.md">round write-ups</a></small></caption>
+          <caption>Schedule E-2 · Every round of the skills A/B test<small>Claude Sonnet 5.5 writes and judges unless the row names another model · rubric checks passed, with skills / without · compare within a row only · <a href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/skills-ab/README.md">round write-ups</a></small></caption>
           <thead><tr><th scope="col">Round</th><th scope="col" class="n">Companies</th><th scope="col" class="n">Checks with / without</th><th scope="col" class="n">All six passed</th><th scope="col" class="n">Judge agrees with itself</th></tr></thead>
           <tbody>
             <tr><th scope="row">First run, 17 Dec</th><td class="n">100</td><td class="n">493 / 351 of 600</td><td class="n">37 / 4</td><td class="n">not measured</td></tr>
@@ -407,9 +407,12 @@
             <tr><th scope="row">Round 3, 19 Dec</th><td class="n">100</td><td class="n">579 / 272 of 600</td><td class="n">85 / 0</td><td class="n">92.0%, κ 0.80</td></tr>
             <tr><th scope="row">Round 4, unseen set, new rules</th><td class="n">98</td><td class="n">575 / 258–274 of 588</td><td class="n">86 / 0</td><td class="n">90.9%, κ 0.78</td></tr>
             <tr><th scope="row">Held-out, GPT-6.2 Sol, 15 Dec</th><td class="n">50</td><td class="n">291 / 229 of 300</td><td class="n">42 / 3</td><td class="n">different rubric wording</td></tr>
+            <tr><th scope="row">The same held-out 50, Claude Opus 5.6, 25 Dec</th><td class="n">50</td><td class="n">298.5 / 288 of 300</td><td class="n">48.5 / 38</td><td class="n">99.2% (5 of 600 changed)</td></tr>
           </tbody>
         </table>
       </div>
+      <p class="prose">On the held-out 50, a stronger model shrinks the gain. Claude Opus 5.6 without the skills scores close to GPT-6.2 Sol with them, and the skills now add 10.5 checks, not 62. All of the gain is in naming one accountable owner and putting first what blocks the decision. A new keyed check of 200 company-specific expectations came out level (181 against 179.5), so the skills don't yet make reports fit the company better. Three public RevOps skill packs, tested the same way and anonymised, gained +5, +3.5 and −2 checks, none of them more than the judge's noise. Head to head, the reports with these skills scored higher than all three, by a margin clear of the noise against two. <a href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/skills-ab/heldout-opus/README.md">Held-out rerun</a>, with the plan committed before any report.</p>
+
       <p class="prose">The rows aren't a trend line. The scenario sets, keys and regradings differ between them, and the same unchanged baseline plans scored 351, 312 and then 275 as they were regraded alongside each new round (the first run, round 1 after fixes, and round 2). That drift is why each row compares two arms graded together, and nothing across rows.</p>
 
       <div class="note found">
