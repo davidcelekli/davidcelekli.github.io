@@ -125,6 +125,26 @@
         <li><div><strong>Disclose the tools</strong><p>At least <!--g:ai_disclosed-->247<!--/g:ai_disclosed--> of <!--g:merged-->263<!--/g:merged--> merged descriptions state AI assistance in the form each project asks for. Where a project forbids that line, its rule wins.</p></div></li>
       </ol>
 
+      <h3>Where the fixes come from</h3>
+      <div class="prose">
+        <p>The skills and the wiki set the rules. Each skill tests rules a revenue number has to follow, and the wiki defines each metric and the ways it goes wrong. To find upstream bugs, I check open-source CRM, billing, finance and eval tools against the same rules. Where a tool breaks one, I reproduce the case on its main branch and fix it with a test.</p>
+      </div>
+      <div class="schedule-wrap">
+        <table>
+          <caption>Schedule A-0 · Rules from the skills and wiki, applied upstream<small>One merged example per rule</small></caption>
+          <thead><tr><th scope="col">Rule</th><th scope="col">Where it's defined</th><th scope="col">A merged fix that applies it</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Amounts in different currencies are never added without a rate</th><td><a href="https://github.com/davidcelekli/davidc-revops/tree/main/skills/revops-billing-collections">billing-collections</a>, <a href="https://github.com/davidcelekli/davidc-revops/tree/main/skills/revops-renewals">renewals</a> and <a href="https://github.com/davidcelekli/davidc-revops/tree/main/skills/revops-feedback-themes">feedback-themes</a> skills</td><td><a class="pr" href="https://github.com/kittendevv/Invio/pull/212">Invio #212</a> the dashboard added euros and yen into one total</td></tr>
+            <tr><th scope="row">A win rate says what it counts, and each deal counts once</th><td>wiki: <a href="https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/undefined-win-rate.md">undefined win rate</a>, <a href="https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/opportunity-win-rate.md">opportunity win rate</a></td><td><a class="pr" href="https://github.com/melgarafael/DeskcommCRM/pull/6916">DeskcommCRM #6916</a> a deal moved to another pipeline counted twice, showing 25% instead of 33.3%</td></tr>
+            <tr><th scope="row">A deal past its close date is flagged, not forecast as on track</th><td><a href="https://github.com/davidcelekli/davidc-revops/tree/main/skills/revops-crm-data-audit">crm-data-audit</a> skill; wiki: <a href="https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/stale-pipeline.md">stale pipeline</a></td><td><a class="pr" href="https://github.com/melgarafael/DeskcommCRM/pull/6471">DeskcommCRM #6471</a> the forecast now shows how much comes from deals whose close date has passed</td></tr>
+            <tr><th scope="row">Overdue invoices are a figure of their own</th><td><a href="https://github.com/davidcelekli/davidc-revops/tree/main/skills/revops-billing-collections">billing-collections</a> skill; wiki: <a href="https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/failure-modes/overdue-invoices-not-chased.md">overdue invoices not chased</a>, <a href="https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics/days-sales-outstanding.md">days sales outstanding</a></td><td><a class="pr" href="https://github.com/pigontech/inkvoice/pull/82">inkvoice #82</a> the cash-flow forecast dropped invoices already past due</td></tr>
+            <tr><th scope="row">A rate carries its sample size and an interval</th><td>Wilson intervals in 10 skills</td><td><a class="pr" href="https://github.com/SeraphimSerapis/tool-eval-bench/pull/420">tool-eval-bench #420</a> repeating 20 questions ten times made a 50% score look far more certain than it was</td></tr>
+            <tr><th scope="row">An AI grader&#x27;s output is checked before it&#x27;s trusted</th><td>the evals and the <a href="https://davidcelekli.github.io/#judges">AI-judge failure catalogue</a></td><td><a class="pr" href="https://github.com/comet-ml/opik/pull/10558">Opik #10558</a> a scorer accepted 15 on its 0-to-10 scale</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="prose">One bug came from the skills themselves. Running NVIDIA's SkillEvaluator on this skill pack gave 16 false warnings, fixed in <a href="https://github.com/NVIDIA/SkillEvaluator/pull/1158">SkillEvaluator #1158</a>.</p>
+
       <div class="schedule-wrap">
         <table>
           <caption>Schedule A-1 · Merged pull requests by what was wrong<small>Each PR counted once under its main theme · <!--g:merged-->263<!--/g:merged--> in total · <!--g:asof-->25 Dec 2026<!--/g:asof--></small></caption>
