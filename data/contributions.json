@@ -1181,6 +1181,10 @@
   "MigoXLab/dingo#572": {
    "theme": "E",
    "kind": "feature"
+  },
+  "Speicherstadt/haben#4025": {
+   "theme": "R",
+   "kind": "feature"
   }
  },
  "stages": [
