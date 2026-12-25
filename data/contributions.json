@@ -1145,6 +1145,10 @@
   "genspark-ai/genoffice#3355": {
    "theme": "X",
    "kind": "fix"
+  },
+  "freescout-help-desk/freescout#6008": {
+   "theme": "X",
+   "kind": "fix"
   }
  },
  "stages": [
