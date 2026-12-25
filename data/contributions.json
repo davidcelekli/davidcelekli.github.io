@@ -1213,6 +1213,14 @@
   "eitchtee/WYGIWYH#724": {
    "theme": "M",
    "kind": "fix"
+  },
+  "MigoXLab/dingo#573": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "kLOsk/adloop#160": {
+   "theme": "R",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -1309,7 +1317,8 @@
    "short": "judge's arithmetic trusted",
    "what": "A difficulty score copied the judge's total even when its sum was wrong. It's now worked out from the three ratings.",
    "merged": [
-    "MigoXLab/dingo#565"
+    "MigoXLab/dingo#565",
+    "MigoXLab/dingo#573"
    ],
    "open": []
   },
