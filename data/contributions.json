@@ -1281,6 +1281,10 @@
   "pigontech/inkvoice#101": {
    "theme": "M",
    "kind": "fix"
+  },
+  "FinancePy-Org/FinancePy#621": {
+   "theme": "Q",
+   "kind": "fix"
   }
  },
  "stages": [
