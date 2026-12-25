@@ -1265,6 +1265,10 @@
   "wealthfolio/wealthfolio#2974": {
    "theme": "E",
    "kind": "fix"
+  },
+  "kittendevv/Invio#219": {
+   "theme": "M",
+   "kind": "feature"
   }
  },
  "stages": [
