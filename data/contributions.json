@@ -1105,6 +1105,14 @@
   "melgarafael/DeskcommCRM#7114": {
    "theme": "R",
    "kind": "fix"
+  },
+  "melgarafael/DeskcommCRM#7118": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "NVlabs/nanolize#88": {
+   "theme": "E",
+   "kind": "fix"
   }
  },
  "stages": [
