@@ -1285,6 +1285,10 @@
   "FinancePy-Org/FinancePy#621": {
    "theme": "Q",
    "kind": "fix"
+  },
+  "tradermonty/claude-trading-skills#1292": {
+   "theme": "D",
+   "kind": "fix"
   }
  },
  "stages": [
