@@ -1221,6 +1221,14 @@
   "kLOsk/adloop#160": {
    "theme": "R",
    "kind": "fix"
+  },
+  "rsheftel/pandas_market_calendars#579": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "OfinTech/ofinTech-Desk#201": {
+   "theme": "A",
+   "kind": "feature"
   }
  },
  "stages": [
