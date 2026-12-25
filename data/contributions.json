@@ -1249,6 +1249,14 @@
   "dgunning/edgartools#2234": {
    "theme": "D",
    "kind": "fix"
+  },
+  "Panelica/pnlcs#745": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "Panelica/pnlcs#746": {
+   "theme": "R",
+   "kind": "feature"
   }
  },
  "stages": [
