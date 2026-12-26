@@ -1385,6 +1385,14 @@
   "farisbasha/pacegate#36": {
    "theme": "M",
    "kind": "fix"
+  },
+  "OfinTech/ofinTech-Desk#206": {
+   "theme": "A",
+   "kind": "feature"
+  },
+  "DRYTRIX/TimeTracker#1136": {
+   "theme": "R",
+   "kind": "fix"
   }
  },
  "stages": [
