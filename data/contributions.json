@@ -1397,6 +1397,14 @@
   "MigoXLab/dingo#578": {
    "theme": "E",
    "kind": "fix"
+  },
+  "MigoXLab/dingo#580": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "schmitech/orbit#508": {
+   "theme": "A",
+   "kind": "fix"
   }
  },
  "stages": [
