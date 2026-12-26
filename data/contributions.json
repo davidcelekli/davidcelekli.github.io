@@ -1445,6 +1445,10 @@
   "junhoyeo/tokscale#1863": {
    "theme": "M",
    "kind": "fix"
+  },
+  "FinancePy-Org/FinancePy#640": {
+   "theme": "Q",
+   "kind": "feature"
   }
  },
  "stages": [
