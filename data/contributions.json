@@ -1301,6 +1301,10 @@
   "invoice-x/invoice2data#839": {
    "theme": "M",
    "kind": "fix"
+  },
+  "pdovhomilja/nextcrm-app#695": {
+   "theme": "R",
+   "kind": "feature"
   }
  },
  "stages": [
