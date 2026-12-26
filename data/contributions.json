@@ -1437,6 +1437,10 @@
   "OfinTech/ofinTech-Desk#275": {
    "theme": "D",
    "kind": "fix"
+  },
+  "GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK#1072": {
+   "theme": "M",
+   "kind": "feature"
   }
  },
  "stages": [
