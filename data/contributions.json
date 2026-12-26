@@ -1349,6 +1349,14 @@
   "MigoXLab/dingo#575": {
    "theme": "J",
    "kind": "fix"
+  },
+  "frappe/insights#1680": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "akshaysharma1088/dataranger#301": {
+   "theme": "P",
+   "kind": "fix"
   }
  },
  "stages": [
