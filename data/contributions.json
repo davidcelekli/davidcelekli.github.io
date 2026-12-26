@@ -1313,6 +1313,14 @@
   "GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK#1056": {
    "theme": "E",
    "kind": "feature"
+  },
+  "sendbird/cc-plugin-codex#166": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "genspark-ai/genoffice#3369": {
+   "theme": "D",
+   "kind": "fix"
   }
  },
  "stages": [
