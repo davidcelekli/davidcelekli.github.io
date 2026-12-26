@@ -222,3 +222,50 @@ footer.end .fine { margin-top: 2.2rem; font: .78rem var(--mono); }
   .bar, .filters { display: none; }
   body { background: #fff; }
 }
+
+/* ---------- progressive disclosure: summary first, the full workpaper one click away ---------- */
+.keyfig { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 1rem; margin: 1.4rem 0 1.2rem; padding: .9rem 0; border-block: 1px solid var(--rule-strong); max-width: 68ch; }
+.keyfig .kf-n { font: 600 clamp(1.6rem, 3vw, 2.2rem)/1 var(--mono); color: var(--green-ink); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.keyfig .kf-t { flex: 1 1 20ch; color: var(--ink-2); font-size: .97rem; }
+details.more { margin: 1.2rem 0 0; }
+details.more > summary { display: inline-flex; align-items: center; gap: .55rem; cursor: pointer; list-style: none; font: 600 .95rem var(--body); color: var(--green-ink); padding: .55rem .9rem .55rem .7rem; border: 1px solid var(--rule-strong); border-radius: 4px; background: var(--sheet); min-height: 44px; }
+details.more > summary::-webkit-details-marker { display: none; }
+details.more > summary::before { content: ""; width: .5rem; height: .5rem; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: rotate(-45deg); transition: transform .15s cubic-bezier(.23, 1, .32, 1); flex: none; }
+details.more[open] > summary::before { transform: rotate(45deg); }
+details.more > summary:hover { border-color: var(--ink); }
+details.more[open] > summary { margin-bottom: .6rem; }
+
+/* ---------- the system diagram ---------- */
+.system { margin: 1.6rem 0; max-width: 62rem; }
+.system figcaption { font: 600 .78rem var(--mono); text-transform: uppercase; letter-spacing: .04em; color: var(--ink-2); margin-bottom: .6rem; }
+.sys-chain, .sys-out { list-style: none; padding: 0; margin: 0; display: grid; gap: .6rem; }
+.sys-chain { grid-template-columns: repeat(4, minmax(0, 1fr)); counter-reset: layer; }
+.sys-chain > li, .sys-out > li { margin: 0; position: relative; }
+.sys-chain > li > a, .sys-chain > li:not(:has(a)), .sys-out > li > a { display: block; height: 100%; padding: .75rem .85rem; border: 1px solid var(--rule-strong); border-radius: 3px; background: var(--sheet); color: var(--ink); text-decoration: none; }
+.sys-chain strong, .sys-out strong { display: block; font: 600 1rem var(--display); }
+.sys-chain span, .sys-out span { display: block; font-size: .86rem; color: var(--ink-2); margin-top: .2rem; line-height: 1.4; }
+.sys-chain > li + li::before { content: "→"; position: absolute; left: -.62rem; top: 50%; transform: translate(-50%, -50%); font: .9rem var(--mono); color: var(--green-ink); }
+.sys-chain > li:last-child > a { border-color: var(--green); box-shadow: inset 0 -3px 0 var(--green); }
+.sys-out { grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 1.1rem; padding-top: 1.1rem; border-top: 1px dashed var(--rule-strong); position: relative; }
+.sys-out::before { content: "the same rules and data go out to"; position: absolute; top: -.7em; left: 0; background: var(--stock); padding-right: .5rem; font: .75rem var(--mono); color: var(--ink-2); }
+.sys-out > li > a { background: transparent; }
+.sys-chain a:hover, .sys-out a:hover { border-color: var(--ink); }
+@media (max-width: 760px) {
+  .sys-chain, .sys-out { grid-template-columns: 1fr 1fr; }
+  .sys-chain > li + li::before { display: none; }
+}
+
+/* ---------- live tools ---------- */
+pre.config { margin: .6rem 0 1.4rem; padding: .9rem 1rem; background: var(--ink); color: var(--stock); border-radius: 3px; overflow-x: auto; font: .84rem/1.55 var(--mono); max-width: 68rem; }
+pre.config code { background: none; padding: 0; color: inherit; font: inherit; }
+pre.config:focus-visible { outline-offset: 2px; }
+.tools th[scope="row"] code { white-space: nowrap; }
+
+/* ---------- the one motion moment: the legend's tickmarks draw in once on first paint ---------- */
+.draw-in path, .draw-in circle[fill="none"] { stroke-dasharray: 1; stroke-dashoffset: 0; animation: tick-draw .6s cubic-bezier(.23, 1, .32, 1) .2s both; }
+.legend li:nth-child(2) .draw-in path, .legend li:nth-child(2) .draw-in circle[fill="none"] { animation-delay: .35s; }
+@keyframes tick-draw { from { stroke-dashoffset: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  .draw-in path, .draw-in circle[fill="none"] { animation: none; }
+  details.more > summary::before { transition: none; }
+}

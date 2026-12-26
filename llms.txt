@@ -1,14 +1,25 @@
 # David M. Celekli: workpapers
 
-> The method behind David M. Celekli's upstream open-source fixes, RevOps wiki, agent skills and evals. Revenue operations leader, more than 14 years. Figures as of 26 December 2026.
+> The method behind David M. Celekli's upstream open-source fixes, RevOps wiki, agent skills and evals, and the live tools built on them. Revenue operations leader, more than 14 years. Figures as of 26 December 2026.
 
 Career and results: https://davidcelekli.com
-Every merged upstream fix, one line each: https://github.com/davidcelekli
+Every merged upstream fix, one line each: https://github.com/davidcelekli/davidcelekli/blob/main/CONTRIBUTIONS.md
+GitHub profile: https://github.com/davidcelekli
 Skills, wiki source, bench and evals: https://github.com/davidcelekli/davidc-revops
 RevOps wiki: https://davidcelekli.com/wiki/
 Metrics benchmark: https://github.com/davidcelekli/revops-metrics-bench-data
 LinkedIn: https://www.linkedin.com/in/davidmcelekli
 Eval method: Gradia (https://www.gradiahq.com), the evaluation framework by Rudy Celekli that David collaborates on. Used for dataset checks and judge-agreement statistics; no Gradia code is in the public repositories or upstream pull requests.
+
+## Live tools for agents and people
+Free and read-only, no account or key. Streamable HTTP. Tools and setup: https://davidcelekli.com/mcp-server · API and docs: https://davidcelekli.com/developers
+- MCP server, RevOps calculators: https://davidcelekli.com/mcp/revops (30 tools: calculators with cited benchmarks, seeded simulations, a health check, a SaaS metrics pack)
+- MCP server, RevOps wiki and skills: https://davidcelekli.com/mcp/docs (3 tools: search, fetch, list)
+- MCP server, profile: https://davidcelekli.com/mcp/profile (9 tools: career, results, projects, repositories, contributions)
+- Claude Code: claude mcp add --transport http davidcelekli-revops https://davidcelekli.com/mcp/revops
+- ChatGPT app: the RevOps server, as "RevOps Calculators & Wiki", is submitted to OpenAI's app directory and under review; not yet listed.
+- Website: Ask (questions answered from the resume), live demos on sample data (pipeline and forecast, ICP scoring, territories, deal desk, CRM data audit) and a CPQ pricing calculator at https://davidcelekli.com
+- CLI and SDK: https://www.npmjs.com/package/davidcelekli-mcp
 
 ## 0. How I think
 Four layers, each checked differently: a sourced wiki (definitions, failure modes, owners, proof metrics), skills (procedures an agent follows on top of it), deterministic scripts (every count), and evals (questions fixed before answers exist). Grounding the skills in the wiki took them from 35 to 58 of 64 held-out wiki-keyed cases after one blind round of fixes (a second, not blind, round reached 63). The same rules are used to find upstream bugs. Evidence rules: a tuned-against result is never the reported one; a gain under the judge's noise is no gain; a failed run is a finding, not a zero; misses stay in the write-up. Methods borrowed from model evaluation: pre-registered plans, frozen hashed inputs, held-out sets with contamination checks, blind order-swapped pairwise judging, judge kappa, noise floors, several baselines including public skill packs, keyed checks, mutation testing, metamorphic tests, fuzzing, determinism and scaling checks, adversarial inputs, a CI regression ratchet.
