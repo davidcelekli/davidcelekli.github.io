@@ -1441,6 +1441,10 @@
   "GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK#1072": {
    "theme": "M",
    "kind": "feature"
+  },
+  "junhoyeo/tokscale#1863": {
+   "theme": "M",
+   "kind": "fix"
   }
  },
  "stages": [
