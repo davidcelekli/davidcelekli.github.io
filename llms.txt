@@ -28,7 +28,7 @@ Four layers, each checked differently: a sourced wiki (definitions, failure mode
 - 642 pull requests opened 10-26 Dec 2026; 343 merged across 90 projects; 19 closed unmerged; 280 open. 95% of decided PRs merged; median time to merge 8.5 hours.
 - Gate before any code: active repo, recent outsider merges, a confirmed unclaimed bug, contributing guide, licence-agreement terms and AI policy read.
 - Every PR: reproduce first, a test that fails before the fix, values checked by hand where possible, one focused change per project, written fresh, untested parts stated, AI assistance disclosed per project rules.
-- Themes: AI-judge output 42, eval harnesses 64, AI assistants in finance/CRM apps 15, money arithmetic 47, dates and time zones 24, revenue lifecycle 72, quant and statistics 24, payment files and data contracts 22, report tests 6, product 27.
+- Themes: AI-judge output 42, eval harnesses 64, AI assistants in finance/CRM apps 16, money arithmetic 46, dates and time zones 24, revenue lifecycle 72, quant and statistics 24, payment files and data contracts 22, report tests 6, product 27.
 
 ## B. AI-judge failure modes (merged fixes in 18 projects)
 Judge error became a score; failed reply counted as a pass; unreadable reply got a middle score; off-scale score accepted; reply misread; judge's arithmetic trusted; rounding landed on a threshold; failures dropped from the denominator; baseline used the wrong weights; judge disagreement hidden; small sample shown as certain; setting ignored without warning; judge never checked against people; guard test stopped checking.
