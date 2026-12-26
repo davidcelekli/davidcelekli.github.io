@@ -1333,6 +1333,14 @@
   "DRYTRIX/TimeTracker#1131": {
    "theme": "R",
    "kind": "feature"
+  },
+  "brekkylab/backlot#2118": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "MigoXLab/dingo#574": {
+   "theme": "E",
+   "kind": "fix"
   }
  },
  "stages": [
