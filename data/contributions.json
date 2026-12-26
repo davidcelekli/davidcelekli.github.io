@@ -1309,6 +1309,10 @@
   "google-deepmind/gbench#219": {
    "theme": "E",
    "kind": "feature"
+  },
+  "GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK#1056": {
+   "theme": "E",
+   "kind": "feature"
   }
  },
  "stages": [
