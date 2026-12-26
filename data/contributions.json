@@ -1369,6 +1369,14 @@
   "Kamra-PMS/kamra-pms#1073": {
    "theme": "R",
    "kind": "fix"
+  },
+  "JerBouma/FinanceToolkit#1083": {
+   "theme": "Q",
+   "kind": "feature"
+  },
+  "farisbasha/pacegate#34": {
+   "theme": "M",
+   "kind": "fix"
   }
  },
  "stages": [
