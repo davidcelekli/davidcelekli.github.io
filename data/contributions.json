@@ -1345,6 +1345,10 @@
   "JerBouma/FinanceToolkit#1079": {
    "theme": "Q",
    "kind": "feature"
+  },
+  "MigoXLab/dingo#575": {
+   "theme": "J",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -1429,7 +1433,8 @@
     "melgarafael/DeskcommCRM#6643",
     "DRYTRIX/TimeTracker#1088",
     "dynamiq-ai/dynamiq#1241",
-    "google-deepmind/gbench#136"
+    "google-deepmind/gbench#136",
+    "MigoXLab/dingo#575"
    ],
    "open": [
     "Agenta-AI/agenta#9011"
