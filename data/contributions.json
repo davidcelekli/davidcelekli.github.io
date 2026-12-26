@@ -1357,6 +1357,14 @@
   "akshaysharma1088/dataranger#301": {
    "theme": "P",
    "kind": "fix"
+  },
+  "SeraphimSerapis/tool-eval-bench#454": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "farisbasha/pacegate#33": {
+   "theme": "D",
+   "kind": "fix"
   }
  },
  "stages": [
