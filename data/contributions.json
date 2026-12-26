@@ -1461,6 +1461,14 @@
   "schmitech/orbit#512": {
    "theme": "M",
    "kind": "fix"
+  },
+  "FreeOpenSourcePOS/FloCafe#1879": {
+   "theme": "A",
+   "kind": "fix"
+  },
+  "akshaysharma1088/dataranger#304": {
+   "theme": "P",
+   "kind": "feature"
   }
  },
  "stages": [
