@@ -1425,6 +1425,18 @@
   "schmitech/orbit#511": {
    "theme": "A",
    "kind": "fix"
+  },
+  "tradermonty/claude-trading-skills#1322": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "akshaysharma1088/dataranger#302": {
+   "theme": "P",
+   "kind": "fix"
+  },
+  "OfinTech/ofinTech-Desk#275": {
+   "theme": "D",
+   "kind": "fix"
   }
  },
  "stages": [
