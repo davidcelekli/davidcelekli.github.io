@@ -1321,6 +1321,10 @@
   "genspark-ai/genoffice#3369": {
    "theme": "D",
    "kind": "fix"
+  },
+  "gouline/dbt-metabase#415": {
+   "theme": "X",
+   "kind": "fix"
   }
  },
  "stages": [
