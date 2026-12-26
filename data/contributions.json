@@ -1405,6 +1405,10 @@
   "schmitech/orbit#508": {
    "theme": "A",
    "kind": "fix"
+  },
+  "jazzenchen/agent-hud-open#357": {
+   "theme": "M",
+   "kind": "fix"
   }
  },
  "stages": [

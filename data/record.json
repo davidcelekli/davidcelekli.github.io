@@ -153,6 +153,7 @@
   {"pr": "invoiceninja/invoiceninja#13606", "created": "2026-12-15T21:29:03Z", "merged": "2026-12-17T01:38:57Z", "checks": ["fails_first", "hand_checked", "ai_disclosed"]},
   {"pr": "invoiceninja/invoiceninja#13609", "created": "2026-12-16T01:16:31Z", "merged": "2026-12-17T01:40:32Z", "checks": ["fails_first", "hand_checked", "ai_disclosed"]},
   {"pr": "jazzenchen/agent-hud-open#343", "created": "2026-12-25T06:36:10Z", "merged": "2026-12-25T17:05:22Z", "checks": ["fails_first", "ai_disclosed"]},
+  {"pr": "jazzenchen/agent-hud-open#357", "created": "2026-12-25T22:42:42Z", "merged": "2026-12-26T15:18:03Z", "checks": ["fails_first", "ai_disclosed"]},
   {"pr": "JerBouma/FinanceToolkit#1037", "created": "2026-12-23T00:12:35Z", "merged": "2026-12-23T08:35:10Z", "checks": ["hand_checked", "ai_disclosed"]},
   {"pr": "JerBouma/FinanceToolkit#1042", "created": "2026-12-23T11:19:15Z", "merged": "2026-12-23T11:32:58Z", "checks": ["hand_checked", "ai_disclosed"]},
   {"pr": "JerBouma/FinanceToolkit#1045", "created": "2026-12-23T13:00:25Z", "merged": "2026-12-23T13:34:18Z", "checks": ["fails_first", "ai_disclosed"]},
@@ -363,6 +364,7 @@
   {"pr": "Asymptote-Labs/agent-beacon#1876", "created": "2026-12-18T02:34:53Z"},
   {"pr": "Auriti-Labs/geo-optimizer-skill#826", "created": "2026-12-24T08:21:02Z"},
   {"pr": "autogluon/fev#277", "created": "2026-12-26T07:31:43Z"},
+  {"pr": "aws-samples/generative-ai-use-cases#1987", "created": "2026-12-26T15:05:16Z"},
   {"pr": "awslabs/stickler#871", "created": "2026-12-26T13:12:17Z"},
   {"pr": "bagisto/bagisto#11728", "created": "2026-12-24T17:28:26Z"},
   {"pr": "beancount/fava#2461", "created": "2026-12-12T04:38:58Z"},
@@ -469,7 +471,6 @@
   {"pr": "InvoiceShelf/InvoiceShelf#1027", "created": "2026-12-12T03:40:23Z"},
   {"pr": "InvoiceShelf/InvoiceShelf#1034", "created": "2026-12-16T09:46:09Z"},
   {"pr": "InvoiceShelf/InvoiceShelf#1035", "created": "2026-12-16T11:18:09Z"},
-  {"pr": "jazzenchen/agent-hud-open#357", "created": "2026-12-25T22:42:42Z"},
   {"pr": "junhoyeo/tokscale#1863", "created": "2026-12-26T05:29:29Z"},
   {"pr": "Jwuthri/Tracely-ai#167", "created": "2026-12-26T11:04:02Z"},
   {"pr": "Kamra-PMS/kamra-pms#1087", "created": "2026-12-26T12:18:11Z"},
@@ -601,6 +602,7 @@
   {"pr": "wealthfolio/wealthfolio#2975", "created": "2026-12-12T23:45:58Z"},
   {"pr": "woocommerce/woocommerce#72623", "created": "2026-12-23T22:42:16Z"},
   {"pr": "wshobson/agents#964", "created": "2026-12-24T17:29:28Z"},
+  {"pr": "xiufengsun/TokenTracker#1364", "created": "2026-12-26T15:05:33Z"},
   {"pr": "zencart/zencart#8230", "created": "2026-12-24T06:29:37Z"}
  ],
  "closed": [
