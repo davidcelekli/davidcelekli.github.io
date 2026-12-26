@@ -1325,6 +1325,10 @@
   "gouline/dbt-metabase#415": {
    "theme": "X",
    "kind": "fix"
+  },
+  "zzet/gortex#3003": {
+   "theme": "E",
+   "kind": "test"
   }
  },
  "stages": [

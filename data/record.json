@@ -306,7 +306,8 @@
   {"pr": "yagobski/agentleak#170", "created": "2026-12-25T00:27:16Z", "merged": "2026-12-25T00:54:19Z", "checks": ["fails_first", "ai_disclosed"]},
   {"pr": "yagobski/agentleak#171", "created": "2026-12-25T02:54:12Z", "merged": "2026-12-25T14:42:52Z", "checks": ["fails_first", "ai_disclosed"]},
   {"pr": "ZUGFeRD/mustangproject#1386", "created": "2026-12-16T06:00:42Z", "merged": "2026-12-16T13:21:28Z", "checks": ["fails_first", "ai_disclosed"]},
-  {"pr": "ZUGFeRD/mustangproject#1387", "created": "2026-12-18T01:45:49Z", "merged": "2026-12-21T16:28:46Z", "checks": ["fails_first", "ai_disclosed"]}
+  {"pr": "ZUGFeRD/mustangproject#1387", "created": "2026-12-18T01:45:49Z", "merged": "2026-12-21T16:28:46Z", "checks": ["fails_first", "ai_disclosed"]},
+  {"pr": "zzet/gortex#3003", "created": "2026-12-25T06:40:52Z", "merged": "2026-12-26T02:34:17Z", "checks": ["hand_checked", "ai_disclosed"]}
  ],
  "open": [
   {"pr": "0din-ai/ai-scanner#238", "created": "2026-12-18T10:49:10Z"},
@@ -565,8 +566,7 @@
   {"pr": "wealthfolio/wealthfolio#2975", "created": "2026-12-12T23:45:58Z"},
   {"pr": "woocommerce/woocommerce#72623", "created": "2026-12-23T22:42:16Z"},
   {"pr": "wshobson/agents#964", "created": "2026-12-24T17:29:28Z"},
-  {"pr": "zencart/zencart#8230", "created": "2026-12-24T06:29:37Z"},
-  {"pr": "zzet/gortex#3003", "created": "2026-12-25T06:40:52Z"}
+  {"pr": "zencart/zencart#8230", "created": "2026-12-24T06:29:37Z"}
  ],
  "closed": [
   {"pr": "akaunting/akaunting#3467", "created": "2026-12-11T06:32:28Z", "closed": "2026-12-16T13:26:18Z"},
