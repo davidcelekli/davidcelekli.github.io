@@ -1365,6 +1365,10 @@
   "farisbasha/pacegate#33": {
    "theme": "D",
    "kind": "fix"
+  },
+  "Kamra-PMS/kamra-pms#1073": {
+   "theme": "R",
+   "kind": "fix"
   }
  },
  "stages": [
