@@ -1393,6 +1393,10 @@
   "DRYTRIX/TimeTracker#1136": {
    "theme": "R",
    "kind": "fix"
+  },
+  "MigoXLab/dingo#578": {
+   "theme": "E",
+   "kind": "fix"
   }
  },
  "stages": [
