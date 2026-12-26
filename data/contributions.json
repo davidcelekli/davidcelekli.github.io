@@ -1377,6 +1377,14 @@
   "farisbasha/pacegate#34": {
    "theme": "M",
    "kind": "fix"
+  },
+  "farisbasha/pacegate#35": {
+   "theme": "P",
+   "kind": "feature"
+  },
+  "farisbasha/pacegate#36": {
+   "theme": "M",
+   "kind": "fix"
   }
  },
  "stages": [
