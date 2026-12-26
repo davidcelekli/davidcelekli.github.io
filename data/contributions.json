@@ -1449,6 +1449,14 @@
   "FinancePy-Org/FinancePy#640": {
    "theme": "Q",
    "kind": "feature"
+  },
+  "sneg55/warpdrive#115": {
+   "theme": "X",
+   "kind": "feature"
+  },
+  "pigontech/inkvoice#107": {
+   "theme": "R",
+   "kind": "feature"
   }
  },
  "stages": [
