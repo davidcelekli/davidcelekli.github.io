@@ -1545,6 +1545,14 @@
   "FreeOpenSourcePOS/FloCafe#1883": {
    "theme": "D",
    "kind": "fix"
+  },
+  "we-promise/sure#6872": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "MigoXLab/dingo#581": {
+   "theme": "J",
+   "kind": "feature"
   }
  },
  "stages": [
