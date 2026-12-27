@@ -1733,6 +1733,10 @@
   "nikhilb2/simple-invoicing-free-gst-billing-software#1954": {
    "theme": "R",
    "kind": "fix"
+  },
+  "OfinTech/ofinTech-Desk#300": {
+   "theme": "M",
+   "kind": "feature"
   }
  },
  "stages": [
