@@ -1745,6 +1745,10 @@
   "OfinTech/ofinTech-Desk#309": {
    "theme": "X",
    "kind": "fix"
+  },
+  "ahaan-shah/opentern#173": {
+   "theme": "Q",
+   "kind": "fix"
   }
  },
  "stages": [
