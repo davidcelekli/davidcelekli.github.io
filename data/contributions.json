@@ -1709,6 +1709,30 @@
   "tradermonty/claude-trading-skills#1346": {
    "theme": "Q",
    "kind": "feature"
+  },
+  "opensourcepos/opensourcepos#4958": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "Dolibarr/dolibarr#44896": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "howeyc/ledger#99": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "Ade-Adeleke/judge-checker#85": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "farisbasha/pacegate#39": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "nikhilb2/simple-invoicing-free-gst-billing-software#1954": {
+   "theme": "R",
+   "kind": "fix"
   }
  },
  "stages": [
