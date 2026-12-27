@@ -1641,6 +1641,14 @@
   "MigoXLab/dingo#585": {
    "theme": "J",
    "kind": "fix"
+  },
+  "invoice-x/invoice2data#843": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "Dolibarr/dolibarr#44893": {
+   "theme": "R",
+   "kind": "fix"
   }
  },
  "stages": [
