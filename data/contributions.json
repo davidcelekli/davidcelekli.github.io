@@ -1561,6 +1561,18 @@
   "SeraphimSerapis/tool-eval-bench#466": {
    "theme": "E",
    "kind": "feature"
+  },
+  "farisbasha/pacegate#37": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK#1103": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "DRYTRIX/TimeTracker#1147": {
+   "theme": "R",
+   "kind": "fix"
   }
  },
  "stages": [
