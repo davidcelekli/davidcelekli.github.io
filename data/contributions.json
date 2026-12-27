@@ -1493,6 +1493,10 @@
   "Jwuthri/Tracely-ai#170": {
    "theme": "J",
    "kind": "fix"
+  },
+  "GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK#1086": {
+   "theme": "E",
+   "kind": "feature"
   }
  },
  "stages": [
