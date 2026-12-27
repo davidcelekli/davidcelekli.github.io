@@ -1537,6 +1537,14 @@
   "akshaysharma1088/dataranger#309": {
    "theme": "P",
    "kind": "fix"
+  },
+  "huggingface/Repo2RLEnv#381": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "FreeOpenSourcePOS/FloCafe#1883": {
+   "theme": "D",
+   "kind": "fix"
   }
  },
  "stages": [
