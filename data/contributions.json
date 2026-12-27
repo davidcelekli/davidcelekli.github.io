@@ -1593,6 +1593,26 @@
   "howeyc/ledger#94": {
    "theme": "P",
    "kind": "fix"
+  },
+  "apache/devlake#9556": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "apache/devlake#9557": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "Speicherstadt/haben#4198": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "Dolibarr/dolibarr#44881": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "sneg55/warpdrive#119": {
+   "theme": "R",
+   "kind": "fix"
   }
  },
  "stages": [
