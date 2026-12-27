@@ -1697,6 +1697,18 @@
   "splitrb/split#781": {
    "theme": "X",
    "kind": "fix"
+  },
+  "schmitech/orbit#513": {
+   "theme": "X",
+   "kind": "feature"
+  },
+  "GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK#1113": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "tradermonty/claude-trading-skills#1346": {
+   "theme": "Q",
+   "kind": "feature"
   }
  },
  "stages": [
