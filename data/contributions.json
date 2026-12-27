@@ -1661,6 +1661,14 @@
   "Ade-Adeleke/judge-checker#82": {
    "theme": "E",
    "kind": "fix"
+  },
+  "AlexZeitler/zugpferd#70": {
+   "theme": "P",
+   "kind": "feature"
+  },
+  "akshaysharma1088/dataranger#310": {
+   "theme": "P",
+   "kind": "feature"
   }
  },
  "stages": [
