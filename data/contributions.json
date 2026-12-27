@@ -1573,6 +1573,14 @@
   "DRYTRIX/TimeTracker#1147": {
    "theme": "R",
    "kind": "fix"
+  },
+  "sneg55/warpdrive#117": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "sneg55/warpdrive#118": {
+   "theme": "R",
+   "kind": "fix"
   }
  },
  "stages": [
