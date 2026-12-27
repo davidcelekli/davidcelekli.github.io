@@ -1581,6 +1581,14 @@
   "sneg55/warpdrive#118": {
    "theme": "R",
    "kind": "fix"
+  },
+  "nikhilb2/simple-invoicing-free-gst-billing-software#1942": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "SeraphimSerapis/tool-eval-bench#469": {
+   "theme": "E",
+   "kind": "feature"
   }
  },
  "stages": [
