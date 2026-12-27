@@ -1749,6 +1749,14 @@
   "ahaan-shah/opentern#173": {
    "theme": "Q",
    "kind": "fix"
+  },
+  "FinancePy-Org/FinancePy#647": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "schmitech/orbit#514": {
+   "theme": "E",
+   "kind": "fix"
   }
  },
  "stages": [
