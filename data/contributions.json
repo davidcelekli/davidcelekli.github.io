@@ -1553,6 +1553,14 @@
   "MigoXLab/dingo#581": {
    "theme": "J",
    "kind": "feature"
+  },
+  "tombadilo-bombadilo/budgero#231": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "SeraphimSerapis/tool-eval-bench#466": {
+   "theme": "E",
+   "kind": "feature"
   }
  },
  "stages": [
