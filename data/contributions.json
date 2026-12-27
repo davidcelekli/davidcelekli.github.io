@@ -1613,6 +1613,18 @@
   "sneg55/warpdrive#119": {
    "theme": "R",
    "kind": "fix"
+  },
+  "apache/devlake#9558": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "apache/devlake#9559": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "farisbasha/pacegate#38": {
+   "theme": "M",
+   "kind": "fix"
   }
  },
  "stages": [
