@@ -1737,6 +1737,10 @@
   "OfinTech/ofinTech-Desk#300": {
    "theme": "M",
    "kind": "feature"
+  },
+  "Jwuthri/Tracely-ai#172": {
+   "theme": "M",
+   "kind": "fix"
   }
  },
  "stages": [
