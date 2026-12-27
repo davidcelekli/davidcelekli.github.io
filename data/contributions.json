@@ -1649,6 +1649,18 @@
   "Dolibarr/dolibarr#44893": {
    "theme": "R",
    "kind": "fix"
+  },
+  "howeyc/ledger#95": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "eitchtee/WYGIWYH#728": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "Ade-Adeleke/judge-checker#82": {
+   "theme": "E",
+   "kind": "fix"
   }
  },
  "stages": [
