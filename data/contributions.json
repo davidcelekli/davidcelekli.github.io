@@ -1473,6 +1473,14 @@
   "Jwuthri/Tracely-ai#167": {
    "theme": "M",
    "kind": "fix"
+  },
+  "OfinTech/ofinTech-Desk#282": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "akshaysharma1088/dataranger#308": {
+   "theme": "P",
+   "kind": "fix"
   }
  },
  "stages": [
