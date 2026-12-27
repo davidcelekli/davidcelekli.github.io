@@ -1677,6 +1677,14 @@
   "howeyc/ledger#98": {
    "theme": "X",
    "kind": "fix"
+  },
+  "FinancePy-Org/FinancePy#642": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "SeraphimSerapis/tool-eval-bench#476": {
+   "theme": "E",
+   "kind": "test"
   }
  },
  "stages": [
