@@ -1669,6 +1669,14 @@
   "akshaysharma1088/dataranger#310": {
    "theme": "P",
    "kind": "feature"
+  },
+  "eitchtee/WYGIWYH#730": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "howeyc/ledger#98": {
+   "theme": "X",
+   "kind": "fix"
   }
  },
  "stages": [
