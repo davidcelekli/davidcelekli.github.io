@@ -1685,6 +1685,18 @@
   "SeraphimSerapis/tool-eval-bench#476": {
    "theme": "E",
    "kind": "test"
+  },
+  "GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK#1112": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "tombadilo-bombadilo/budgero#234": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "splitrb/split#781": {
+   "theme": "X",
+   "kind": "fix"
   }
  },
  "stages": [
