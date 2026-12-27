@@ -1625,6 +1625,22 @@
   "farisbasha/pacegate#38": {
    "theme": "M",
    "kind": "fix"
+  },
+  "tradermonty/claude-trading-skills#1327": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "OfinTech/ofinTech-Desk#288": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "OfinTech/ofinTech-Desk#289": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "MigoXLab/dingo#585": {
+   "theme": "J",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -1710,7 +1726,8 @@
     "DRYTRIX/TimeTracker#1088",
     "dynamiq-ai/dynamiq#1241",
     "google-deepmind/gbench#136",
-    "MigoXLab/dingo#575"
+    "MigoXLab/dingo#575",
+    "MigoXLab/dingo#585"
    ],
    "open": [
     "Agenta-AI/agenta#9011"
