@@ -1921,6 +1921,10 @@
   "eitchtee/WYGIWYH#734": {
    "theme": "M",
    "kind": "fix"
+  },
+  "plausible/analytics#6999": {
+   "theme": "T",
+   "kind": "test"
   }
  },
  "stages": [
