@@ -1837,6 +1837,42 @@
   "DRYTRIX/TimeTracker#1161": {
    "theme": "R",
    "kind": "fix"
+  },
+  "kLOsk/adloop#161": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "kLOsk/adloop#162": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "nikhilb2/simple-invoicing-free-gst-billing-software#1955": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "Dolibarr/dolibarr#44906": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "Ade-Adeleke/judge-checker#90": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "akshaysharma1088/dataranger#312": {
+   "theme": "P",
+   "kind": "feature"
+  },
+  "cosmoplat-opensource/cosmo-datamind#122": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK#1139": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "Hitheshkaranth/OpenTerminalUI#12": {
+   "theme": "Q",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -1927,7 +1963,8 @@
     "MigoXLab/dingo#575",
     "MigoXLab/dingo#585",
     "Ade-Adeleke/judge-checker#88",
-    "MigoXLab/dingo#587"
+    "MigoXLab/dingo#587",
+    "Ade-Adeleke/judge-checker#90"
    ],
    "open": [
     "Agenta-AI/agenta#9011"
