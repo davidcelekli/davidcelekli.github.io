@@ -1977,6 +1977,14 @@
   "davidjurgens/potato#216": {
    "theme": "J",
    "kind": "fix"
+  },
+  "PostHog/posthog-python#1447": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "apelabs-dev/hermes-finance#84": {
+   "theme": "D",
+   "kind": "fix"
   }
  },
  "stages": [
