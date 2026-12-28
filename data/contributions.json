@@ -1789,6 +1789,14 @@
   "davidjurgens/potato#212": {
    "theme": "J",
    "kind": "fix"
+  },
+  "GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK#1129": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "MigoXLab/dingo#587": {
+   "theme": "J",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -1878,7 +1886,8 @@
     "google-deepmind/gbench#136",
     "MigoXLab/dingo#575",
     "MigoXLab/dingo#585",
-    "Ade-Adeleke/judge-checker#88"
+    "Ade-Adeleke/judge-checker#88",
+    "MigoXLab/dingo#587"
    ],
    "open": [
     "Agenta-AI/agenta#9011"
