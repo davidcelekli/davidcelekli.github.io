@@ -1969,6 +1969,14 @@
   "nikhilb2/simple-invoicing-free-gst-billing-software#1966": {
    "theme": "R",
    "kind": "fix"
+  },
+  "igerber/diff-diff#1260": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "davidjurgens/potato#216": {
+   "theme": "J",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -2099,7 +2107,8 @@
     "hidai25/eval-view#289",
     "agentscope-ai/OpenJudge#295",
     "AgenticDataBench/AgenticDataBench#5",
-    "comet-ml/opik#10698"
+    "comet-ml/opik#10698",
+    "davidjurgens/potato#216"
    ],
    "open": [
     "ruvnet/ruflo#5424"
