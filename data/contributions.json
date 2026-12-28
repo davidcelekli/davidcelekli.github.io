@@ -1985,6 +1985,10 @@
   "apelabs-dev/hermes-finance#84": {
    "theme": "D",
    "kind": "fix"
+  },
+  "rybbit-io/rybbit#1420": {
+   "theme": "X",
+   "kind": "fix"
   }
  },
  "stages": [
