@@ -1989,6 +1989,18 @@
   "rybbit-io/rybbit#1420": {
    "theme": "X",
    "kind": "fix"
+  },
+  "Panelica/pnlcs#757": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "Panelica/pnlcs#767": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "awslabs/stickler#888": {
+   "theme": "J",
+   "kind": "fix"
   }
  },
  "stages": [
