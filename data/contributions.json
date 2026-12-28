@@ -2001,6 +2001,26 @@
   "awslabs/stickler#888": {
    "theme": "J",
    "kind": "fix"
+  },
+  "rybbit-io/rybbit#1417": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "rybbit-io/rybbit#1418": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "rybbit-io/rybbit#1419": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "bruin-data/ingestr#1603": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "bennycode/trading-signals#1603": {
+   "theme": "Q",
+   "kind": "fix"
   }
  },
  "stages": [
