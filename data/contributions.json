@@ -1925,6 +1925,22 @@
   "plausible/analytics#6999": {
    "theme": "T",
    "kind": "test"
+  },
+  "getlago/lago-cli#57": {
+   "theme": "T",
+   "kind": "feature"
+  },
+  "tradermonty/claude-trading-skills#1352": {
+   "theme": "Q",
+   "kind": "feature"
+  },
+  "pay-rails/pay#1360": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "Hitheshkaranth/OpenTerminalUI#15": {
+   "theme": "M",
+   "kind": "fix"
   }
  },
  "stages": [
