@@ -1965,6 +1965,10 @@
   "tombadilo-bombadilo/budgero#235": {
    "theme": "D",
    "kind": "fix"
+  },
+  "nikhilb2/simple-invoicing-free-gst-billing-software#1966": {
+   "theme": "R",
+   "kind": "fix"
   }
  },
  "stages": [
