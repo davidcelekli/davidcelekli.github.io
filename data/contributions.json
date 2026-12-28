@@ -1893,6 +1893,14 @@
   "OfinTech/ofinTech-Desk#315": {
    "theme": "X",
    "kind": "feature"
+  },
+  "margbug01/OpenBar#250": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "ucbepic/docetl#555": {
+   "theme": "Q",
+   "kind": "fix"
   }
  },
  "stages": [
