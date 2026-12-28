@@ -1757,6 +1757,26 @@
   "schmitech/orbit#514": {
    "theme": "E",
    "kind": "fix"
+  },
+  "cosmoplat-opensource/cosmo-datamind#117": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "davidjurgens/potato#210": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "howeyc/ledger#100": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "farisbasha/pacegate#40": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "Ade-Adeleke/judge-checker#88": {
+   "theme": "J",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -1788,7 +1808,8 @@
     "Asymptote-Labs/agent-beacon#1871",
     "NVIDIA/AutoFA#73",
     "rhesis-ai/rhesis#3613",
-    "MigoXLab/dingo#570"
+    "MigoXLab/dingo#570",
+    "davidjurgens/potato#210"
    ],
    "open": [
     "Giskard-AI/giskard-oss#3052"
@@ -1843,7 +1864,8 @@
     "dynamiq-ai/dynamiq#1241",
     "google-deepmind/gbench#136",
     "MigoXLab/dingo#575",
-    "MigoXLab/dingo#585"
+    "MigoXLab/dingo#585",
+    "Ade-Adeleke/judge-checker#88"
    ],
    "open": [
     "Agenta-AI/agenta#9011"
@@ -2001,6 +2023,8 @@
   "wshobson/agents": "wshobson/agents",
   "AgenticDataBench/AgenticDataBench": "AgenticDataBench",
   "google-deepmind/gbench": "gbench",
-  "SeraphimSerapis/tool-eval-bench": "tool-eval-bench"
+  "SeraphimSerapis/tool-eval-bench": "tool-eval-bench",
+  "davidjurgens/potato": "potato",
+  "Ade-Adeleke/judge-checker": "judge-checker"
  }
 }
