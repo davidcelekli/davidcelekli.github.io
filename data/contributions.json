@@ -1777,6 +1777,14 @@
   "Ade-Adeleke/judge-checker#88": {
    "theme": "J",
    "kind": "fix"
+  },
+  "xiufengsun/TokenTracker#1369": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "MigoXLab/dingo#586": {
+   "theme": "J",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -1835,7 +1843,8 @@
    "what": "A reply that couldn't be parsed was scored 3 out of 5, and could decide an A/B comparison, or was counted as a \"No\".",
    "merged": [
     "dgunning/edgartools#2146",
-    "oumi-ai/oumi#2816"
+    "oumi-ai/oumi#2816",
+    "MigoXLab/dingo#586"
    ],
    "open": []
   },
