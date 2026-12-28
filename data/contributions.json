@@ -1813,6 +1813,18 @@
   "DRYTRIX/TimeTracker#1150": {
    "theme": "D",
    "kind": "fix"
+  },
+  "DRYTRIX/TimeTracker#1151": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "zugpferd-dev/zugpferd#73": {
+   "theme": "P",
+   "kind": "feature"
+  },
+  "SeraphimSerapis/tool-eval-bench#477": {
+   "theme": "E",
+   "kind": "feature"
   }
  },
  "stages": [
