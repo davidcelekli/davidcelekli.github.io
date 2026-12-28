@@ -1825,6 +1825,14 @@
   "SeraphimSerapis/tool-eval-bench#477": {
    "theme": "E",
    "kind": "feature"
+  },
+  "genspark-ai/genoffice#3413": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "radzenhq/radzen-blazor#2954": {
+   "theme": "D",
+   "kind": "fix"
   }
  },
  "stages": [
