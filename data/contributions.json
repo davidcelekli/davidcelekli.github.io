@@ -1889,6 +1889,10 @@
   "sneg55/warpdrive#120": {
    "theme": "R",
    "kind": "fix"
+  },
+  "OfinTech/ofinTech-Desk#315": {
+   "theme": "X",
+   "kind": "feature"
   }
  },
  "stages": [
