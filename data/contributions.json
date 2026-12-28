@@ -1941,6 +1941,18 @@
   "Hitheshkaranth/OpenTerminalUI#15": {
    "theme": "M",
    "kind": "fix"
+  },
+  "melgarafael/DeskcommCRM#7119": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "davidjurgens/potato#213": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "zugpferd-dev/zugpferd#84": {
+   "theme": "P",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -1986,7 +1998,8 @@
    "what": "The judge failed, and the record still passed in the summary, or the metric reported success.",
    "merged": [
     "MigoXLab/dingo#564",
-    "rhesis-ai/rhesis#3550"
+    "rhesis-ai/rhesis#3550",
+    "davidjurgens/potato#213"
    ],
    "open": [
     "hidai25/eval-view#293"

@@ -65,6 +65,7 @@
   {"pr": "datacontract/datacontract-cli#1923", "created": "2026-12-16T08:51:27Z", "merged": "2026-12-19T11:35:32Z", "checks": ["fails_first", "ai_disclosed"]},
   {"pr": "davidjurgens/potato#210", "created": "2026-12-27T15:59:26Z", "merged": "2026-12-28T00:32:11Z", "checks": ["fails_first", "ai_disclosed"]},
   {"pr": "davidjurgens/potato#212", "created": "2026-12-28T01:01:22Z", "merged": "2026-12-28T03:56:50Z", "checks": ["fails_first", "hand_checked", "ai_disclosed"]},
+  {"pr": "davidjurgens/potato#213", "created": "2026-12-28T05:21:44Z", "merged": "2026-12-28T16:36:28Z", "checks": ["fails_first", "ai_disclosed"]},
   {"pr": "dgunning/edgartools#2146", "created": "2026-12-16T03:02:16Z", "merged": "2026-12-17T15:44:26Z", "checks": ["ai_disclosed"]},
   {"pr": "dgunning/edgartools#2168", "created": "2026-12-18T00:12:43Z", "merged": "2026-12-22T20:17:55Z", "checks": ["hand_checked", "ai_disclosed"]},
   {"pr": "dgunning/edgartools#2209", "created": "2026-12-23T06:43:25Z", "merged": "2026-12-23T22:17:48Z", "checks": ["fails_first", "ai_disclosed"]},
@@ -262,6 +263,7 @@
   {"pr": "melgarafael/DeskcommCRM#6951", "created": "2026-12-23T15:09:09Z", "merged": "2026-12-24T02:29:58Z", "checks": ["fails_first", "ai_disclosed"]},
   {"pr": "melgarafael/DeskcommCRM#7114", "created": "2026-12-25T00:59:17Z", "merged": "2026-12-25T01:22:28Z", "checks": ["fails_first", "ai_disclosed"]},
   {"pr": "melgarafael/DeskcommCRM#7118", "created": "2026-12-25T01:35:23Z", "merged": "2026-12-25T02:18:15Z", "checks": ["fails_first", "ai_disclosed"]},
+  {"pr": "melgarafael/DeskcommCRM#7119", "created": "2026-12-25T02:21:18Z", "merged": "2026-12-28T16:35:30Z", "checks": ["fails_first", "ai_disclosed"]},
   {"pr": "MigoXLab/dingo#563", "created": "2026-12-18T07:51:09Z", "merged": "2026-12-18T07:57:20Z", "checks": ["fails_first", "hand_checked", "ai_disclosed"]},
   {"pr": "MigoXLab/dingo#564", "created": "2026-12-18T10:01:34Z", "merged": "2026-12-19T07:38:28Z", "checks": ["fails_first", "hand_checked", "ai_disclosed"]},
   {"pr": "MigoXLab/dingo#565", "created": "2026-12-18T10:16:32Z", "merged": "2026-12-19T07:03:28Z", "checks": ["fails_first", "hand_checked", "ai_disclosed"]},
@@ -460,6 +462,7 @@
   {"pr": "ZUGFeRD/mustangproject#1387", "created": "2026-12-18T01:45:49Z", "merged": "2026-12-21T16:28:46Z", "checks": ["fails_first", "ai_disclosed"]},
   {"pr": "zugpferd-dev/zugpferd#70", "created": "2026-12-26T11:07:02Z", "merged": "2026-12-27T16:23:38Z", "checks": ["fails_first", "ai_disclosed"]},
   {"pr": "zugpferd-dev/zugpferd#73", "created": "2026-12-27T17:31:09Z", "merged": "2026-12-28T06:02:51Z", "checks": ["fails_first", "ai_disclosed"]},
+  {"pr": "zugpferd-dev/zugpferd#84", "created": "2026-12-28T15:39:59Z", "merged": "2026-12-28T16:33:48Z", "checks": ["fails_first", "ai_disclosed"]},
   {"pr": "zzet/gortex#3003", "created": "2026-12-25T06:40:52Z", "merged": "2026-12-26T02:34:17Z", "checks": ["hand_checked", "ai_disclosed"]}
  ],
  "open": [
@@ -533,7 +536,6 @@
   {"pr": "cube-js/cube#14401", "created": "2026-12-23T05:12:40Z"},
   {"pr": "DarkWorldCoder/market-mirror#1069", "created": "2026-12-27T19:07:56Z"},
   {"pr": "datacontract/datacontract-cli#1954", "created": "2026-12-20T00:08:21Z"},
-  {"pr": "davidjurgens/potato#213", "created": "2026-12-28T05:21:44Z"},
   {"pr": "dbt-labs/metricflow#2164", "created": "2026-12-11T14:17:46Z"},
   {"pr": "DefaultHQ/revopsskills#6", "created": "2026-12-19T03:53:08Z"},
   {"pr": "DefaultHQ/revopsskills#7", "created": "2026-12-19T04:04:13Z"},
@@ -604,6 +606,7 @@
   {"pr": "growthbook/growthbook#8074", "created": "2026-12-11T04:48:42Z"},
   {"pr": "hidai25/eval-view#293", "created": "2026-12-18T07:24:50Z"},
   {"pr": "HiEventsDev/Hi.Events#1558", "created": "2026-12-11T10:42:53Z"},
+  {"pr": "Hitheshkaranth/OpenTerminalUI#16", "created": "2026-12-28T16:37:10Z"},
   {"pr": "horilla/horilla-hr#1465", "created": "2026-12-17T03:28:37Z"},
   {"pr": "IamRamgarhia/Free-GST-Billing-Software#334", "created": "2026-12-28T04:33:14Z"},
   {"pr": "idurar/idurar-erp-crm#1564", "created": "2026-12-27T16:38:53Z"},
@@ -638,7 +641,6 @@
   {"pr": "mautic/mautic#18733", "created": "2026-12-19T03:22:32Z"},
   {"pr": "mbzuai-oryx/LoopedWSP#21", "created": "2026-12-28T07:34:19Z"},
   {"pr": "mbzuai-oryx/LoopedWSP#22", "created": "2026-12-28T07:39:54Z"},
-  {"pr": "melgarafael/DeskcommCRM#7119", "created": "2026-12-25T02:21:18Z"},
   {"pr": "metabase/metabase#89938", "created": "2026-12-11T13:31:57Z"},
   {"pr": "metabase/metabase#90327", "created": "2026-12-16T08:03:45Z"},
   {"pr": "metabase/metabase#90809", "created": "2026-12-19T23:25:50Z"},
@@ -675,6 +677,7 @@
   {"pr": "nyllon-software/SignuDoc#359", "created": "2026-12-17T02:17:10Z"},
   {"pr": "OCA/commission#716", "created": "2026-12-18T22:06:30Z"},
   {"pr": "odoo/odoo#309869", "created": "2026-12-11T02:59:17Z"},
+  {"pr": "OfinTech/ofinTech-Desk#322", "created": "2026-12-28T16:36:49Z"},
   {"pr": "open-compass/opencompass#2837", "created": "2026-12-16T00:17:08Z"},
   {"pr": "open-mercato/open-mercato#12724", "created": "2026-12-16T06:18:27Z"},
   {"pr": "open-multi-agent/open-multi-agent#850", "created": "2026-12-25T00:10:57Z"},
@@ -751,8 +754,7 @@
   {"pr": "woocommerce/woocommerce#72623", "created": "2026-12-23T22:42:16Z"},
   {"pr": "wshobson/agents#964", "created": "2026-12-24T17:29:28Z"},
   {"pr": "wshobson/agents#973", "created": "2026-12-27T07:40:01Z"},
-  {"pr": "zencart/zencart#8230", "created": "2026-12-24T06:29:37Z"},
-  {"pr": "zugpferd-dev/zugpferd#84", "created": "2026-12-28T15:39:59Z"}
+  {"pr": "zencart/zencart#8230", "created": "2026-12-24T06:29:37Z"}
  ],
  "closed": [
   {"pr": "akaunting/akaunting#3467", "created": "2026-12-11T06:32:28Z", "closed": "2026-12-16T13:26:18Z"},
