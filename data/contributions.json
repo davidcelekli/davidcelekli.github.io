@@ -1833,6 +1833,10 @@
   "radzenhq/radzen-blazor#2954": {
    "theme": "D",
    "kind": "fix"
+  },
+  "DRYTRIX/TimeTracker#1161": {
+   "theme": "R",
+   "kind": "fix"
   }
  },
  "stages": [
