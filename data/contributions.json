@@ -1877,6 +1877,14 @@
   "revive-adserver/revive-adserver#1869": {
    "theme": "M",
    "kind": "fix"
+  },
+  "bruin-data/ingestr#1610": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "stigmer/stigmer#4197": {
+   "theme": "E",
+   "kind": "fix"
   }
  },
  "stages": [
