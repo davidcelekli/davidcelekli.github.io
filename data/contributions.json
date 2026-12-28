@@ -1953,6 +1953,18 @@
   "zugpferd-dev/zugpferd#84": {
    "theme": "P",
    "kind": "fix"
+  },
+  "NVIDIA/AutoFA#83": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "awslabs/stickler#871": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "tombadilo-bombadilo/budgero#235": {
+   "theme": "D",
+   "kind": "fix"
   }
  },
  "stages": [
