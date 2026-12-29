@@ -95,6 +95,8 @@ section.wp .margin { position: sticky; top: 5rem; align-self: start; }
 .where dt { font-weight: 600; }
 .where dd { margin: 0; color: var(--ink-2); }
 .where dd a { font-weight: 500; }
+.where dd.rank a { display: inline-block; line-height: 0; }
+.where dd.rank img { display: block; height: 20px; width: auto; }
 
 /* the index sheet */
 .index { background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: 3px; box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 8px 24px rgb(40 34 20 / .06); }
