@@ -2025,6 +2025,10 @@
   "genspark-ai/genoffice#3471": {
    "theme": "X",
    "kind": "feature"
+  },
+  "Hitheshkaranth/OpenTerminalUI#16": {
+   "theme": "M",
+   "kind": "fix"
   }
  },
  "stages": [
