@@ -555,6 +555,7 @@
   {"pr": "ArnasDon/wacrm#851", "created": "2026-12-15T20:43:59Z"},
   {"pr": "ArnasDon/wacrm#852", "created": "2026-12-16T09:31:02Z"},
   {"pr": "Asymptote-Labs/agent-beacon#1876", "created": "2026-12-18T02:34:53Z"},
+  {"pr": "Audrey-cn/agent-dispatch#32", "created": "2026-12-29T22:51:33Z"},
   {"pr": "Auriti-Labs/geo-optimizer-skill#826", "created": "2026-12-24T08:21:02Z"},
   {"pr": "autogluon/fev#277", "created": "2026-12-26T07:31:43Z"},
   {"pr": "aws-samples/bedrock-chat#1224", "created": "2026-12-28T23:58:08Z"},
@@ -620,6 +621,7 @@
   {"pr": "every-app/open-crm#6", "created": "2026-12-16T08:30:24Z"},
   {"pr": "evidence-dev/evidence#3395", "created": "2026-12-11T14:31:01Z"},
   {"pr": "evidence-dev/evidence#3396", "created": "2026-12-11T14:31:04Z"},
+  {"pr": "extend-hq/react-xlsx#100", "created": "2026-12-29T22:45:13Z"},
   {"pr": "fatfreecrm/fat_free_crm#1831", "created": "2026-12-25T08:03:22Z"},
   {"pr": "fivetran/dbt_recurly#62", "created": "2026-12-23T05:14:32Z"},
   {"pr": "fivetran/dbt_salesforce#106", "created": "2026-12-10T20:06:25Z"},
@@ -661,6 +663,7 @@
   {"pr": "google-deepmind/physics-IQ-benchmark#121", "created": "2026-12-25T03:01:10Z"},
   {"pr": "google-gemini/cookbook#1702", "created": "2026-12-26T06:04:22Z"},
   {"pr": "google/adk-web#580", "created": "2026-12-26T23:03:00Z"},
+  {"pr": "google/agentmesh#1162", "created": "2026-12-29T23:08:16Z"},
   {"pr": "googleads/google-ads-mcp#164", "created": "2026-12-27T19:19:14Z"},
   {"pr": "GoogleChrome/lighthouse-ci#1247", "created": "2026-12-28T13:25:31Z"},
   {"pr": "GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK#1209", "created": "2026-12-29T22:23:27Z"},
@@ -761,6 +764,7 @@
   {"pr": "oss-apps/split-pro#844", "created": "2026-12-18T05:28:58Z"},
   {"pr": "Paymenter/Paymenter#1506", "created": "2026-12-16T06:06:32Z"},
   {"pr": "Paymenter/Paymenter#1516", "created": "2026-12-23T04:53:11Z"},
+  {"pr": "Piebald-AI/splitrail#324", "created": "2026-12-29T22:48:16Z"},
   {"pr": "pipecat-ai/pipecat#7457", "created": "2026-12-15T20:55:45Z"},
   {"pr": "pipecat-ai/pipecat#7458", "created": "2026-12-15T20:55:51Z"},
   {"pr": "plausible/analytics#6998", "created": "2026-12-11T07:48:14Z"},
@@ -815,7 +819,8 @@
   {"pr": "woocommerce/woocommerce#72623", "created": "2026-12-23T22:42:16Z"},
   {"pr": "wshobson/agents#964", "created": "2026-12-24T17:29:28Z"},
   {"pr": "wshobson/agents#973", "created": "2026-12-27T07:40:01Z"},
-  {"pr": "zencart/zencart#8230", "created": "2026-12-24T06:29:37Z"}
+  {"pr": "zencart/zencart#8230", "created": "2026-12-24T06:29:37Z"},
+  {"pr": "zhukunpenglinyutong/jetbrains-cc-gui#2245", "created": "2026-12-29T22:59:25Z"}
  ],
  "closed": [
   {"pr": "akaunting/akaunting#3467", "created": "2026-12-11T06:32:28Z", "closed": "2026-12-16T13:26:18Z"},
