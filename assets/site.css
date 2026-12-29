@@ -188,7 +188,7 @@ footer.end .fine { margin-top: 2.2rem; font: .78rem var(--mono); }
 
 /* ---------- responsive ---------- */
 /* The top bar: name, GitRanks badge and buttons on the first row, the workpaper links on their own row below, at every
-   width, so the links never scroll out of view behind the badge. On phones the badge is left out: the row has no room. */
+   width, so the links never scroll out of view behind the badge. On phones the badge sits beside the name and the buttons share a row of their own. */
 .bar-in { gap: .3rem .8rem; padding: .55rem 1.5rem .35rem; flex-wrap: wrap; }
 .bar nav { order: 3; width: 100%; margin: 0 -.6rem; }
 .bar .out { margin-left: auto; }
@@ -204,10 +204,14 @@ footer.end .fine { margin-top: 2.2rem; font: .78rem var(--mono); }
   .margin .meta { margin-top: 0; }
   section.wp .margin { position: static; }
   section.wp { padding-block: 3rem 2.5rem; }
-  .bar .out a.site { display: none; }
-  .bar .out a.rank { display: none; }
+  .bar-in { position: relative; }
+  .bar .out { width: 100%; }
+  .bar .out a:not(.rank) { flex: 1 1 auto; text-align: center; }
+  .bar .out a.rank { position: absolute; top: .65rem; right: 1rem; }
+  .bar .out a.rank img { width: min(204px, calc(100vw - 10.6rem)); height: auto; }
   section.wp .margin, section.wp { scroll-margin-top: 6rem; }
   .wrap { padding: 0 1rem; }
+  .opening.wrap { padding-block: 1.6rem 2.5rem; }
   .bar-in { padding-inline: 1rem; }
   .where div { grid-template-columns: 1fr; gap: .15rem; }
   dl.decisions > div { grid-template-columns: 1fr; gap: .3rem; }
