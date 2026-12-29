@@ -2185,6 +2185,14 @@
   "melgarafael/DeskcommCRM#7309": {
    "theme": "M",
    "kind": "fix"
+  },
+  "cheaper-inference/OmniRoute#24759": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "Piebald-AI/splitrail#324": {
+   "theme": "M",
+   "kind": "fix"
   }
  },
  "stages": [
