@@ -2037,6 +2037,10 @@
   "IamRamgarhia/Free-GST-Billing-Software#334": {
    "theme": "P",
    "kind": "fix"
+  },
+  "GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK#1138": {
+   "theme": "R",
+   "kind": "feature"
   }
  },
  "stages": [
