@@ -65,6 +65,9 @@ code { font: .9em var(--mono); background: var(--stock-2); padding: .05em .3em; 
 .bar .out { display: flex; gap: .4rem; }
 .bar .out a { font: 500 .85rem var(--body); color: var(--ink); text-decoration: none; border: 1px solid var(--rule-strong); padding: .3rem .65rem; border-radius: 4px; white-space: nowrap; }
 .bar .out a:hover { border-color: var(--ink); }
+.bar .out { align-items: center; }
+.bar .out a.rank { border: 0; padding: 0; line-height: 0; }
+.bar .out a.rank img { display: block; width: 204px; height: 20px; }
 
 /* ---------- layout: workpaper with a margin column ---------- */
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
@@ -95,8 +98,6 @@ section.wp .margin { position: sticky; top: 5rem; align-self: start; }
 .where dt { font-weight: 600; }
 .where dd { margin: 0; color: var(--ink-2); }
 .where dd a { font-weight: 500; }
-.where dd.rank a { display: inline-block; line-height: 0; }
-.where dd.rank img { display: block; height: 20px; width: auto; }
 
 /* the index sheet */
 .index { background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: 3px; box-shadow: 0 1px 2px rgb(0 0 0 / .05), 0 8px 24px rgb(40 34 20 / .06); }
@@ -186,10 +187,12 @@ footer.end li { margin: .3rem 0; }
 footer.end .fine { margin-top: 2.2rem; font: .78rem var(--mono); }
 
 /* ---------- responsive ---------- */
+/* The top bar: name, GitRanks badge and buttons on the first row, the workpaper links on their own row below, at every
+   width, so the links never scroll out of view behind the badge. On phones the badge is left out: the row has no room. */
+.bar-in { gap: .3rem .8rem; padding: .55rem 1.5rem .35rem; flex-wrap: wrap; }
+.bar nav { order: 3; width: 100%; margin: 0 -.6rem; }
+.bar .out { margin-left: auto; }
 @media (max-width: 1000px) {
-  .bar-in { gap: .3rem .8rem; padding: .55rem 1.5rem .35rem; flex-wrap: wrap; }
-  .bar nav { order: 3; width: 100%; margin: 0 -.6rem; }
-  .bar .out { margin-left: auto; }
   .opening-grid { grid-template-columns: 1fr; gap: 2.2rem; }
   ol.phases { grid-template-columns: 1fr; }
   footer.end .cols { grid-template-columns: 1fr 1fr; }
@@ -202,6 +205,7 @@ footer.end .fine { margin-top: 2.2rem; font: .78rem var(--mono); }
   section.wp .margin { position: static; }
   section.wp { padding-block: 3rem 2.5rem; }
   .bar .out a.site { display: none; }
+  .bar .out a.rank { display: none; }
   section.wp .margin, section.wp { scroll-margin-top: 6rem; }
   .wrap { padding: 0 1rem; }
   .bar-in { padding-inline: 1rem; }
