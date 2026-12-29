@@ -2041,6 +2041,10 @@
   "GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK#1138": {
    "theme": "R",
    "kind": "feature"
+  },
+  "kLOsk/adloop#164": {
+   "theme": "R",
+   "kind": "fix"
   }
  },
  "stages": [
