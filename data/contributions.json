@@ -2053,6 +2053,26 @@
   "horilla/horilla-hr#1465": {
    "theme": "R",
    "kind": "fix"
+  },
+  "coreyhaines31/marketingskills#1211": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "coreyhaines31/marketingskills#1212": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "coreyhaines31/marketingskills#1215": {
+   "theme": "E",
+   "kind": "test"
+  },
+  "OpenDCAI/DataFlow#641": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "OfinTech/ofinTech-Desk#322": {
+   "theme": "A",
+   "kind": "feature"
   }
  },
  "stages": [
