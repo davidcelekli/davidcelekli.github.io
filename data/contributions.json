@@ -2049,6 +2049,10 @@
   "SeraphimSerapis/tool-eval-bench#483": {
    "theme": "E",
    "kind": "feature"
+  },
+  "horilla/horilla-hr#1465": {
+   "theme": "R",
+   "kind": "fix"
   }
  },
  "stages": [
