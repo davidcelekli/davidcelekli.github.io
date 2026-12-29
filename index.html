@@ -69,8 +69,19 @@
 <section class="opening wrap" id="top" aria-labelledby="title">
   <div class="opening-grid">
     <div>
-      <h1 id="title">David M. Celekli<span class="role">Revenue operations, worked in the open. These are the workpapers behind the numbers.</span></h1>
-      <p class="lede">I've spent more than 14 years building the systems underneath revenue. Since December 2026 I've been doing it in public: fixing wrong numbers in other people's finance, CRM and AI-evaluation software, and publishing a RevOps wiki, agent skills and the evals that test them. This page is the method. It explains how each piece was built and why, and the key figures carry a tickmark that links to where you can check them. Everything else is in the repositories linked beside it.</p>
+      <h1 id="title">David M. Celekli<span class="role">Revenue operations and AI evaluation, worked in the open. These are the workpapers behind the numbers.</span></h1>
+      <p class="lede">I've spent more than 14 years building the systems underneath revenue. The question I work on now is how to know when an AI agent doing that work is right. Since December 2026 I've been doing it in public: fixing wrong numbers in other people's AI-evaluation, finance and CRM software, and publishing a RevOps wiki, agent skills and the evals that test them. This page is the method. It explains how each piece was built and why, and the key figures carry a tickmark that links to where you can check them. Everything else is in the repositories linked beside it.</p>
+      <section class="abstract" aria-labelledby="abs-title">
+        <h2 id="abs-title">Abstract</h2>
+        <dl class="where">
+          <div><dt>Question</dt><dd>When an AI agent does revenue operations work, how do you know its numbers and its advice are right?</dd></div>
+          <div><dt>Approach</dt><dd>A sourced wiki, agent skills built on it, deterministic scripts for every count, and evaluations whose plans are committed before any output exists (<a href="#method">0</a>, <a href="#evals">E</a>).</dd></div>
+          <div><dt>Finding</dt><dd>On 50 held-out cases the skills added 10.5 of 300 rubric checks (95% CI 5.5 to 16.5; 13 scenarios better, 1 worse). Three public RevOps skill packs were indistinguishable from none (<a href="#evals">E</a>).</dd></div>
+          <div><dt>Finding</dt><dd>Grounding the skills in the wiki took them from 35 to 58 of 64 held-out wiki-keyed cases (<a href="#method">0</a>).</dd></div>
+          <div><dt>Finding</dt><dd>A wrong AI judge rarely crashes; it returns a believable score. <!--g:modes-->14<!--/g:modes--> ways it happens, each with a merged fix in evaluation code (<a href="#judges">B</a>).</dd></div>
+          <div><dt>Limits</dt><dd>One model family writes and judges, and no practitioner has rated the reports yet. On long tasks graded by code, the skills make no measurable difference (<a href="#evals">E</a>).</dd></div>
+        </dl>
+      </section>
       <ul class="legend" aria-label="Tickmark legend">
         <li><svg class="tm tm-traced draw-in" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.2 10.6l3.9 3.7L16.8 4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M5.5 17.2h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" pathLength="1"/></svg>Traced to a public source</li>
         <li><svg class="tm tm-fail draw-in" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6" fill="none" stroke="currentColor" stroke-width="1.8" pathLength="1"/><path d="M10 5.6v5.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" pathLength="1"/><circle cx="10" cy="14.2" r="1.25" fill="currentColor"/></svg>A failure found and fixed</li>
@@ -78,7 +89,7 @@
       </ul>
       <dl class="where" aria-label="Where each thing lives">
         <div><dt>Career and results</dt><dd><a href="https://davidcelekli.com/">davidcelekli.com</a>, with the résumé you can question</dd></div>
-        <div><dt>Every merged fix</dt><dd>One line each, by project, in <a href="https://github.com/davidcelekli/davidcelekli/blob/main/CONTRIBUTIONS.md">CONTRIBUTIONS.md</a>; every project, by stars, is on my <a href="https://github.com/davidcelekli">GitHub profile</a></dd></div>
+        <div><dt>Every merged fix</dt><dd>One line each, by project, with every open pull request, in <a href="https://github.com/davidcelekli/davidcelekli/blob/main/CONTRIBUTIONS.md">CONTRIBUTIONS.md</a>; selected results are on my <a href="https://github.com/davidcelekli">GitHub profile</a></dd></div>
         <div><dt>Skills and evals</dt><dd>The code, tests and every round in <a href="https://github.com/davidcelekli/davidc-revops">davidc-revops</a></dd></div>
         <div><dt>The wiki</dt><dd>All 115 metrics and 758 source notes at <a href="https://davidcelekli.com/wiki/">davidcelekli.com/wiki</a></dd></div>
         <div><dt>Eval method</dt><dd><a href="https://www.gradiahq.com">Gradia</a>, the evaluation framework by Rudy Celekli that I collaborate on, behind the judge statistics in workpapers B and E</dd></div>
@@ -323,6 +334,7 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
       <p class="signoff"><span><!--g:modes-->14<!--/g:modes--> failure modes</span><span>Fixes merged in <!--g:judge_projects-->20<!--/g:judge_projects--> evaluation and AI projects</span></p>
       <div class="prose">
         <p class="lede">Evaluation tools ask a model to grade another model's work, then turn the grades into a score people ship on. Across <!--g:ai_prs-->173<!--/g:ai_prs--> merged fixes, the same mistakes kept coming back. The judge didn't answer, or answered something unreadable, and the tool recorded a number anyway.</p>
+        <p>The fixes are in evaluation and agent code from Google DeepMind, NVIDIA, Hugging Face, AWS Labs and Google Cloud, and in frameworks such as Opik, OpenJudge and Oumi.</p>
         <p>This schedule groups them by where in the pipeline they happen. Each row links to the merged fixes, and, where the same mode turned up again, to the pull request still under review. Open ones aren't counted anywhere.</p>
       </div>
 
@@ -556,7 +568,7 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
           </tbody>
         </table>
       </div>
-      <p class="prose">On the held-out 50, a stronger model shrinks the gain. Claude Opus 5.6 without the skills scores close to GPT-6.2 Sol with them, and the skills now add 10.5 checks, not 62. All of the gain is in naming one accountable owner and putting first what blocks the decision. A new keyed check of 200 company-specific expectations came out level (181 against 179.5), so the skills don't yet make reports fit the company better. Three public RevOps skill packs, tested the same way and anonymised, gained +5, +3.5 and −2 checks, none of them more than the judge's noise. Head to head, the reports with these skills scored higher than all three, by a margin clear of the noise against two. <a href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/skills-ab/heldout-opus/README.md">Held-out rerun</a>, with the plan committed before any report.</p>
+      <p class="prose">On the held-out 50, a stronger model shrinks the gain. Claude Opus 5.6 without the skills scores close to GPT-6.2 Sol with them, and the skills now add 10.5 checks, not 62 (95% CI 5.5 to 16.5 from 20,000 bootstrap resamples of the 50 scenarios in the published verdicts; 13 better, 1 worse). All of the gain is in naming one accountable owner and putting first what blocks the decision. A new keyed check of 200 company-specific expectations came out level (181 against 179.5), so the skills don't yet make reports fit the company better. Three public RevOps skill packs, tested the same way and anonymised, gained +5, +3.5 and −2 checks, none of them more than the judge's noise. Head to head, the reports with these skills scored higher than all three, by a margin clear of the noise against two. <a href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/skills-ab/heldout-opus/README.md">Held-out rerun</a>, with the plan committed before any report.</p>
       <p class="prose">Written advice is the easier half. On six longer hands-on jobs scored by code, such as running a simulated company for a year, no skills averaged 0.702, these skills 0.707 and the strongest of the three public packs 0.694: no measurable difference. The written test also favours these skills, because they had been tuned on the same six checks using other scenarios. <a href="https://davidcelekli.com/benchmark">The benchmark page</a> has both tests side by side, with the method and limits.</p>
 
       <p class="prose">The rows aren't a trend line. The scenario sets, keys and regradings differ between them, and the same unchanged baseline plans scored 351, 312 and then 275 as they were regraded alongside each new round (the first run, round 1 after fixes, and round 2). That drift is why each row compares two arms graded together, and nothing across rows.</p>
@@ -645,6 +657,13 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
           <li>Several judges, with their spread reported.</li>
           <li>A noise bar set before the run, and paired tests.</li>
           <li>The reference solution must score 1.0 and a deliberately broken run must score 0, before any agent is graded.</li>
+        </ul>
+        <h3>Private work, described not linked</h3>
+        <ul class="prose">
+          <li><strong>Held-out evaluation set.</strong> The scenarios, keys and reports behind the held-out result are held back so no model or skill author can tune against them, and for practitioner review. The plan, scripts, key hashes and every verdict are public.</li>
+          <li><strong>Learning pipeline.</strong> A daily job reads what went wrong in logged runs, distils it into proposed rule changes and opens each as a pull request held behind tests and review. Running since 28 December 2026.</li>
+          <li><strong>The task environments above.</strong> Built privately until a set is hard enough to separate the arms; the design and the guardrails are public here.</li>
+          <li><strong>Site insights.</strong> Analytics that separates people, AI assistants fetching a page for someone, training crawlers and MCP tool calls, described under <a href="#tools">L</a>.</li>
         </ul>
         <h3>Open questions</h3>
         <ul class="prose">
