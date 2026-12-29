@@ -2117,6 +2117,58 @@
   "bonguynvan/tradecanvas#649": {
    "theme": "Q",
    "kind": "fix"
+  },
+  "NVIDIA/SkillEvaluator#1179": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "opencart/opencart#16029": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "opencart/opencart#16030": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "FinancePy-Org/FinancePy#652": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "DRYTRIX/TimeTracker#1168": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "career-ops-hq/career-ops#10443": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "0sec-labs/0security#1722": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "dokimos-dev/dokimos#315": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "DRYTRIX/TimeTracker#1169": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "awslabs/stickler#901": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "magnussolution/magnusbilling#779": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "shopperlabs/shopper#842": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "MervinPraison/PraisonAI#8701": {
+   "theme": "A",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -2149,7 +2201,8 @@
     "NVIDIA/AutoFA#73",
     "rhesis-ai/rhesis#3613",
     "MigoXLab/dingo#570",
-    "davidjurgens/potato#210"
+    "davidjurgens/potato#210",
+    "NVIDIA/SkillEvaluator#1179"
    ],
    "open": [
     "Giskard-AI/giskard-oss#3052"
