@@ -2033,6 +2033,10 @@
   "schmitech/orbit#517": {
    "theme": "A",
    "kind": "fix"
+  },
+  "IamRamgarhia/Free-GST-Billing-Software#334": {
+   "theme": "P",
+   "kind": "fix"
   }
  },
  "stages": [
