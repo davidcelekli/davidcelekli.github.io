@@ -2045,6 +2045,10 @@
   "kLOsk/adloop#164": {
    "theme": "R",
    "kind": "fix"
+  },
+  "SeraphimSerapis/tool-eval-bench#483": {
+   "theme": "E",
+   "kind": "feature"
   }
  },
  "stages": [
