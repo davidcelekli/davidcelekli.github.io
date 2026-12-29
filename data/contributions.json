@@ -2169,6 +2169,10 @@
   "MervinPraison/PraisonAI#8701": {
    "theme": "A",
    "kind": "fix"
+  },
+  "piratuks/invoice-builder#408": {
+   "theme": "X",
+   "kind": "feature"
   }
  },
  "stages": [
