@@ -2173,6 +2173,14 @@
   "piratuks/invoice-builder#408": {
    "theme": "X",
    "kind": "feature"
+  },
+  "ruvnet/ruflo#5488": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK#1185": {
+   "theme": "E",
+   "kind": "feature"
   }
  },
  "stages": [
