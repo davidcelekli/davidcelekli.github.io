@@ -2073,6 +2073,26 @@
   "OfinTech/ofinTech-Desk#322": {
    "theme": "A",
    "kind": "feature"
+  },
+  "hidai25/eval-view#293": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "Kamra-PMS/kamra-pms#1087": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "invoice-x/invoice2data#849": {
+   "theme": "P",
+   "kind": "fix"
+  },
+  "sneg55/warpdrive#121": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "MigoXLab/dingo#589": {
+   "theme": "J",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -2119,11 +2139,10 @@
    "merged": [
     "MigoXLab/dingo#564",
     "rhesis-ai/rhesis#3550",
-    "davidjurgens/potato#213"
-   ],
-   "open": [
+    "davidjurgens/potato#213",
     "hidai25/eval-view#293"
-   ]
+   ],
+   "open": []
   },
   {
    "stage": "read",
