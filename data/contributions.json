@@ -2333,6 +2333,14 @@
   "GoogleCloudPlatform/professional-services-data-validator#1970": {
    "theme": "P",
    "kind": "fix"
+  },
+  "microsoft/SkillOpt#589": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "microsoft/conductor#773": {
+   "theme": "A",
+   "kind": "fix"
   }
  },
  "stages": [
