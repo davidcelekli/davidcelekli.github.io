@@ -67,6 +67,13 @@ code { font: .9em var(--mono); background: var(--stock-2); padding: .05em .3em; 
 .bar .out a:hover { border-color: var(--ink); }
 .bar .out { align-items: center; }
 .bar .out a.rank { border: 0; padding: 0; line-height: 0; }
+.bar .out a.book, .act--go { background: var(--green); border-color: var(--green); color: #fff; }
+.bar .out a.book:hover, .act--go:hover { background: var(--green-ink); border-color: var(--green-ink); }
+/* Booking and contact, under the opening paragraph. */
+.acts { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 1.3rem 0 0; }
+.act { font: 600 .95rem var(--body); color: var(--ink); text-decoration: none; border: 1px solid var(--rule-strong); padding: .55rem 1rem; border-radius: 4px; white-space: nowrap; }
+.act:hover { border-color: var(--ink); }
+.act:focus-visible, .bar .out a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .bar .out a.rank img { display: block; width: 204px; height: 20px; }
 
 /* ---------- layout: workpaper with a margin column ---------- */
@@ -210,6 +217,7 @@ footer.end .fine { margin-top: 2.2rem; font: .78rem var(--mono); }
   .bar-in { position: relative; }
   .bar .out { width: 100%; }
   .bar .out a:not(.rank) { flex: 1 1 auto; text-align: center; }
+  .bar .out a.site { display: none; } /* in "Elsewhere" below; leaves room for Book a call */
   .bar .out a.rank { position: absolute; top: .65rem; right: 1rem; }
   .bar .out a.rank img { width: min(204px, calc(100vw - 10.6rem)); height: auto; }
   section.wp .margin, section.wp { scroll-margin-top: 6rem; }
