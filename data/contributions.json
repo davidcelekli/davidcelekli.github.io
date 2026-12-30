@@ -2209,6 +2209,18 @@
   "Kaelio/ktx#463": {
    "theme": "M",
    "kind": "fix"
+  },
+  "Hitheshkaranth/OpenTerminalUI#19": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "zhukunpenglinyutong/jetbrains-cc-gui#2245": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "Kaelio/ktx#468": {
+   "theme": "M",
+   "kind": "fix"
   }
  },
  "stages": [
