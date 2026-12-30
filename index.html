@@ -183,10 +183,10 @@
       <h3>What the merged pull requests taught</h3>
       <div class="prose">
         <ul>
-          <li><strong>Pick the project by its record, not the bug.</strong> Projects that already take outside changes answer fast: the median merge took <!--g:median_hours-->9.2<!--/g:median_hours--> hours, and <!--g:within_day-->416<!--/g:within_day--> of <!--g:merged-->561<!--/g:merged--> merged within a day.</li>
-          <li><strong>Proof gets a change merged.</strong> At least <!--g:fails_first-->401<!--/g:fails_first--> merged descriptions show a test failing on the old code, and <!--g:hand_checked-->184<!--/g:hand_checked--> compare against numbers worked out by hand. Both became required steps, not extras (<a href="#upstream">A</a>).</li>
-          <li><strong>One small change first, then follow-ups.</strong> <!--g:single_merge_projects-->60<!--/g:single_merge_projects--> of <!--g:merged_projects-->147<!--/g:merged_projects--> projects took exactly one; where a project took more, each built on what its maintainers had already accepted.</li>
-          <li><strong>One rule set travels.</strong> <!--g:ai_prs-->184<!--/g:ai_prs--> merges fixed AI evaluation and <!--g:money_prs-->243<!--/g:money_prs--> fixed money, dates and revenue meaning. They are the same skill pointed at different software: knowing what a number is supposed to mean (<a href="#judges">B</a>).</li>
+          <li><strong>Pick the project by its record, not the bug.</strong> Projects that already take outside changes answer fast: the median merge took <!--g:median_hours-->9.2<!--/g:median_hours--> hours, and <!--g:within_day-->416<!--/g:within_day--> of <!--g:merged-->562<!--/g:merged--> merged within a day.</li>
+          <li><strong>Proof gets a change merged.</strong> At least <!--g:fails_first-->402<!--/g:fails_first--> merged descriptions show a test failing on the old code, and <!--g:hand_checked-->185<!--/g:hand_checked--> compare against numbers worked out by hand. Both became required steps, not extras (<a href="#upstream">A</a>).</li>
+          <li><strong>One small change first, then follow-ups.</strong> <!--g:single_merge_projects-->61<!--/g:single_merge_projects--> of <!--g:merged_projects-->148<!--/g:merged_projects--> projects took exactly one; where a project took more, each built on what its maintainers had already accepted.</li>
+          <li><strong>One rule set travels.</strong> <!--g:ai_prs-->185<!--/g:ai_prs--> merges fixed AI evaluation and <!--g:money_prs-->243<!--/g:money_prs--> fixed money, dates and revenue meaning. They are the same skill pointed at different software: knowing what a number is supposed to mean (<a href="#judges">B</a>).</li>
         </ul>
       </div>
       <h3>What the closed pull requests taught</h3>
@@ -250,13 +250,13 @@
     <div class="margin"><span class="ref">W/P A</span><span class="meta">Upstream</span><span class="meta">Source: GitHub search, PR bodies</span></div>
     <div class="sheet-body">
       <h2 id="a-title">Picking and proving upstream fixes</h2>
-      <p class="signoff"><span><!--g:opened-->881<!--/g:opened--> PRs opened, <!--g:opened_range-->10–30 Dec 2026<!--/g:opened_range--></span><span><!--g:merged-->561<!--/g:merged--> merged across <!--g:merged_projects-->147<!--/g:merged_projects--> projects</span></p>
+      <p class="signoff"><span><!--g:opened-->887<!--/g:opened--> PRs opened, <!--g:opened_range-->10–30 Dec 2026<!--/g:opened_range--></span><span><!--g:merged-->562<!--/g:merged--> merged across <!--g:merged_projects-->148<!--/g:merged_projects--> projects</span></p>
       <div class="prose">
         <p class="lede">Most wrong numbers in business software aren't crashes. A report adds euros to yen, a forecast counts deals that already closed, an AI judge times out and the agent gets a zero. Nobody notices, because the output looks like a number. I go looking for those.</p>
         <p>Every merged fix, one sentence each, is in <a href="https://github.com/davidcelekli/davidcelekli/blob/main/CONTRIBUTIONS.md">CONTRIBUTIONS.md</a>. This is how a target gets picked and what every pull request shows.</p>
       </div>
 
-            <p class="keyfig"><span class="kf-n"><!--g:decided_pct-->96%<!--/g:decided_pct--></span><span class="kf-t">of decided pull requests merged: <!--g:merged-->561<!--/g:merged--> across <!--g:merged_projects-->147<!--/g:merged_projects--> projects, median <!--g:median_hours-->9.2<!--/g:median_hours--> hours to merge</span></p>
+            <p class="keyfig"><span class="kf-n"><!--g:decided_pct-->96%<!--/g:decided_pct--></span><span class="kf-t">of decided pull requests merged: <!--g:merged-->562<!--/g:merged--> across <!--g:merged_projects-->148<!--/g:merged_projects--> projects, median <!--g:median_hours-->9.2<!--/g:median_hours--> hours to merge</span></p>
       <details class="more">
         <summary>Read workpaper A in full: the gate, the procedure, the rules applied, the record</summary>
       <h3>The gate: before any code</h3>
@@ -267,12 +267,12 @@
       <h3>The procedure: what every pull request shows</h3>
       <ol class="procedure">
         <li><div><strong>Reproduce it first</strong><p>Find the input that gives the wrong number, on the project's own main branch, before touching the code.</p></div></li>
-        <li><div><strong>A test that fails before the fix</strong><p>At least <!--g:fails_first-->401<!--/g:fails_first--> of the <!--g:merged-->561<!--/g:merged--> merged descriptions show the new test failing on the old code <a class="tml" href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Amerged%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests" aria-label="Source: merged pull requests on GitHub"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a>. The count is a keyword lower bound, so the real number is higher.</p></div></li>
-        <li><div><strong>Check against numbers worked by hand</strong><p>At least <!--g:hand_checked-->184<!--/g:hand_checked--> compare the result with values worked out independently, such as option sensitivities against central differences of the price across 3,200 cases in <a href="https://github.com/FinancePy-Org/FinancePy/pull/582">FinancePy #582</a>, or ACH control totals summed by hand in <a href="https://github.com/moov-io/ach/pull/2057">moov ACH #2057</a>.</p></div></li>
-        <li><div><strong>One focused change per project, then follow-ups</strong><p><!--g:single_merge_projects-->60<!--/g:single_merge_projects--> of the <!--g:merged_projects-->147<!--/g:merged_projects--> projects with a merge have exactly one. Where a project got several, the later ones built on what the maintainers had already accepted or asked for.</p></div></li>
+        <li><div><strong>A test that fails before the fix</strong><p>At least <!--g:fails_first-->402<!--/g:fails_first--> of the <!--g:merged-->562<!--/g:merged--> merged descriptions show the new test failing on the old code <a class="tml" href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Amerged%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests" aria-label="Source: merged pull requests on GitHub"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a>. The count is a keyword lower bound, so the real number is higher.</p></div></li>
+        <li><div><strong>Check against numbers worked by hand</strong><p>At least <!--g:hand_checked-->185<!--/g:hand_checked--> compare the result with values worked out independently, such as option sensitivities against central differences of the price across 3,200 cases in <a href="https://github.com/FinancePy-Org/FinancePy/pull/582">FinancePy #582</a>, or ACH control totals summed by hand in <a href="https://github.com/moov-io/ach/pull/2057">moov ACH #2057</a>.</p></div></li>
+        <li><div><strong>One focused change per project, then follow-ups</strong><p><!--g:single_merge_projects-->61<!--/g:single_merge_projects--> of the <!--g:merged_projects-->148<!--/g:merged_projects--> projects with a merge have exactly one. Where a project got several, the later ones built on what the maintainers had already accepted or asked for.</p></div></li>
         <li><div><strong>Written fresh, in the project's own style</strong><p>No code carried between repositories. Sign-offs where a project requires them, and the maintainer's language where they write in it.</p></div></li>
         <li><div><strong>Say what wasn't run</strong><p>Descriptions list the tests run, what couldn't run locally and why, and anything that already fails the same way on main.</p></div></li>
-        <li><div><strong>Disclose the tools</strong><p>At least <!--g:ai_disclosed-->544<!--/g:ai_disclosed--> of <!--g:merged-->561<!--/g:merged--> merged descriptions state AI assistance in the form each project asks for. Where a project forbids that line, its rule wins.</p></div></li>
+        <li><div><strong>Disclose the tools</strong><p>At least <!--g:ai_disclosed-->545<!--/g:ai_disclosed--> of <!--g:merged-->562<!--/g:merged--> merged descriptions state AI assistance in the form each project asks for. Where a project forbids that line, its rule wins.</p></div></li>
       </ol>
 
       <h3>Where the fixes come from</h3>
@@ -295,11 +295,11 @@
 
       <div class="schedule-wrap">
         <table>
-          <caption>Schedule A-1 · Merged pull requests by what was wrong<small>Each PR counted once under its main theme · <!--g:merged-->561<!--/g:merged--> in total · <!--g:asof-->30 Dec 2026<!--/g:asof--></small></caption>
+          <caption>Schedule A-1 · Merged pull requests by what was wrong<small>Each PR counted once under its main theme · <!--g:merged-->562<!--/g:merged--> in total · <!--g:asof-->30 Dec 2026<!--/g:asof--></small></caption>
           <thead><tr><th scope="col">Theme</th><th scope="col" class="n">PRs</th><th scope="col" class="n">Projects</th><th scope="col">Examples</th></tr></thead>
           <tbody><!--g:a1_rows-->
             <tr><th scope="row">AI-judge output and score aggregation</th><td class="n">60</td><td class="n">20</td><td><a class="pr" href="https://github.com/agentscope-ai/OpenJudge/pull/296">OpenJudge #296</a><a class="pr" href="https://github.com/comet-ml/opik/pull/10427">Opik #10427</a></td></tr>
-            <tr><th scope="row">Eval harnesses, golden sets, repeat runs</th><td class="n">101</td><td class="n">37</td><td><a class="pr" href="https://github.com/hidai25/eval-view/pull/289">EvalView #289</a><a class="pr" href="https://github.com/OfinTech/ofinTech-Desk/pull/179">ofinTech #179</a></td></tr>
+            <tr><th scope="row">Eval harnesses, golden sets, repeat runs</th><td class="n">102</td><td class="n">38</td><td><a class="pr" href="https://github.com/hidai25/eval-view/pull/289">EvalView #289</a><a class="pr" href="https://github.com/OfinTech/ofinTech-Desk/pull/179">ofinTech #179</a></td></tr>
             <tr><th scope="row">AI assistants in finance and CRM apps</th><td class="n">23</td><td class="n">10</td><td><a class="pr" href="https://github.com/we-promise/sure/pull/6499">Sure #6499</a><a class="pr" href="https://github.com/wealthfolio/wealthfolio/pull/2973">Wealthfolio #2973</a></td></tr>
             <tr><th scope="row">Money arithmetic</th><td class="n">91</td><td class="n">46</td><td><a class="pr" href="https://github.com/actualbudget/actual/pull/9945">Actual #9945</a><a class="pr" href="https://github.com/invoiceninja/invoiceninja/pull/13609">Invoice Ninja #13609</a></td></tr>
             <tr><th scope="row">Dates, time zones, period edges</th><td class="n">40</td><td class="n">29</td><td><a class="pr" href="https://github.com/Countly/countly-server/pull/8349">Countly #8349</a><a class="pr" href="https://github.com/espocrm/espocrm/pull/3930">EspoCRM #3930</a></td></tr>
@@ -308,7 +308,7 @@
             <tr><th scope="row">Payment files and data contracts</th><td class="n">34</td><td class="n">13</td><td><a class="pr" href="https://github.com/moov-io/ach/pull/2056">moov ACH #2056</a><a class="pr" href="https://github.com/datacontract/datacontract-cli/pull/1923">datacontract #1923</a></td></tr>
             <tr><th scope="row">Report tests in finance and analytics apps</th><td class="n">12</td><td class="n">11</td><td><a class="pr" href="https://github.com/umami-software/umami/pull/4886">Umami #4886</a><a class="pr" href="https://github.com/akaunting/akaunting/pull/3466">Akaunting #3466</a></td></tr>
             <tr><th scope="row">Product fixes and features</th><td class="n">43</td><td class="n">21</td><td><a class="pr" href="https://github.com/freescout-help-desk/freescout/pull/5951">FreeScout #5951</a><a class="pr" href="https://github.com/cube-js/cube/pull/13449">Cube #13449</a></td></tr>
-            <tr class="total"><th scope="row">Total</th><td class="n">561</td><td class="n">147</td><td>411 fixes, 127 features or new checks, 23 test-only</td></tr>
+            <tr class="total"><th scope="row">Total</th><td class="n">562</td><td class="n">148</td><td>412 fixes, 127 features or new checks, 23 test-only</td></tr>
           <!--/g:a1_rows--></tbody>
         </table>
       </div>
@@ -317,12 +317,12 @@
           <caption>Schedule A-2 · The record<small>GitHub search, <!--g:asof-->30 Dec 2026<!--/g:asof-->, excluding my own and collaborators' repositories · <a href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Amerged%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests">merged</a> · <a href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Aopen%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests">open</a> · <a href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Aclosed%20is%3Aunmerged%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests">closed</a></small></caption>
           <thead><tr><th scope="col">Measure</th><th scope="col" class="n">Value</th><th scope="col">Note</th></tr></thead>
           <tbody><!--g:a2_rows-->
-            <tr><th scope="row">Pull requests opened</th><td class="n">881</td><td>From 10 to 30 December 2026</td></tr>
-            <tr><th scope="row">Merged</th><td class="n">561</td><td>Across 147 projects</td></tr>
+            <tr><th scope="row">Pull requests opened</th><td class="n">887</td><td>From 10 to 30 December 2026</td></tr>
+            <tr><th scope="row">Merged</th><td class="n">562</td><td>Across 148 projects</td></tr>
             <tr><th scope="row">Closed without merging</th><td class="n">23</td><td>Across 21 projects</td></tr>
-            <tr><th scope="row">Still open</th><td class="n">297</td><td>Across 206 projects <svg class="tm tm-pending" aria-label="still open" role="img"><use href="#t-pending"/></svg></td></tr>
-            <tr><th scope="row">Merged, of those decided</th><td class="n">96%</td><td>561 of 584. Not a rate over everything opened.</td></tr>
-            <tr><th scope="row">Median time to merge</th><td class="n">9.2 h</td><td>416 of 561 within a day; slowest 18.3 days</td></tr>
+            <tr><th scope="row">Still open</th><td class="n">302</td><td>Across 211 projects <svg class="tm tm-pending" aria-label="still open" role="img"><use href="#t-pending"/></svg></td></tr>
+            <tr><th scope="row">Merged, of those decided</th><td class="n">96%</td><td>562 of 585. Not a rate over everything opened.</td></tr>
+            <tr><th scope="row">Median time to merge</th><td class="n">9.2 h</td><td>416 of 562 within a day; slowest 18.3 days</td></tr>
           <!--/g:a2_rows--></tbody>
         </table>
       </div>
@@ -339,7 +339,7 @@
       <h2 id="b-title">When the AI judge is wrong, the score still looks fine</h2>
       <p class="signoff"><span><!--g:modes-->14<!--/g:modes--> failure modes</span><span>Fixes merged in <!--g:judge_projects-->21<!--/g:judge_projects--> evaluation and AI projects</span></p>
       <div class="prose">
-        <p class="lede">Evaluation tools ask a model to grade another model's work, then turn the grades into a score people ship on. Across <!--g:ai_prs-->184<!--/g:ai_prs--> merged fixes, the same mistakes kept coming back. The judge didn't answer, or answered something unreadable, and the tool recorded a number anyway.</p>
+        <p class="lede">Evaluation tools ask a model to grade another model's work, then turn the grades into a score people ship on. Across <!--g:ai_prs-->185<!--/g:ai_prs--> merged fixes, the same mistakes kept coming back. The judge didn't answer, or answered something unreadable, and the tool recorded a number anyway.</p>
       </div>
 
             <p class="keyfig"><span class="kf-n"><!--g:modes-->14<!--/g:modes--></span><span class="kf-t">ways a wrong AI judge became a believable score, each with a merged fix</span></p>
