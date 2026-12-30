@@ -2225,6 +2225,10 @@
   "Kaelio/ktx#477": {
    "theme": "M",
    "kind": "fix"
+  },
+  "Kaelio/ktx#479": {
+   "theme": "D",
+   "kind": "fix"
   }
  },
  "stages": [
