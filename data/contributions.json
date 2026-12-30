@@ -2257,6 +2257,30 @@
   "AI4Finance-Foundation/FinRobot#135": {
    "theme": "Q",
    "kind": "fix"
+  },
+  "bagisto/bagisto#11728": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "MervinPraison/PraisonAI#8706": {
+   "theme": "A",
+   "kind": "fix"
+  },
+  "GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK#1209": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "OpenDCAI/DataFlow#650": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "Hebbian-Robotics/hflow#907": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "elie222/rakazo#11534": {
+   "theme": "E",
+   "kind": "feature"
   }
  },
  "stages": [
