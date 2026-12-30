@@ -2353,6 +2353,14 @@
   "OfinTech/ofinTech-Desk#329": {
    "theme": "M",
    "kind": "fix"
+  },
+  "davidjurgens/potato#218": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "davidjurgens/potato#219": {
+   "theme": "E",
+   "kind": "fix"
   }
  },
  "stages": [
