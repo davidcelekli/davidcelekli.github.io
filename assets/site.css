@@ -73,6 +73,7 @@ code { font: .9em var(--mono); background: var(--stock-2); padding: .05em .3em; 
 .acts { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem 1rem; margin: 1.3rem 0 0; }
 .act { font: 600 .95rem var(--body); color: var(--ink); text-decoration: none; border: 1px solid var(--rule-strong); padding: .55rem 1rem; border-radius: 4px; white-space: nowrap; }
 .act:hover { border-color: var(--ink); }
+.act.act--go, .act.act--go:hover { color: #fff; }
 .act:focus-visible, .bar .out a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
 .bar .out a.rank img { display: block; width: 204px; height: 20px; }
 
