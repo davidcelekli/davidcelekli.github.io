@@ -2229,6 +2229,14 @@
   "Kaelio/ktx#479": {
    "theme": "D",
    "kind": "fix"
+  },
+  "MemTensor/OmniMemEval#51": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "Hitheshkaranth/OpenTerminalUI#20": {
+   "theme": "Q",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -2262,7 +2270,8 @@
     "rhesis-ai/rhesis#3613",
     "MigoXLab/dingo#570",
     "davidjurgens/potato#210",
-    "NVIDIA/SkillEvaluator#1179"
+    "NVIDIA/SkillEvaluator#1179",
+    "MemTensor/OmniMemEval#51"
    ],
    "open": [
     "Giskard-AI/giskard-oss#3052"
@@ -2482,6 +2491,7 @@
   "google-deepmind/gbench": "gbench",
   "SeraphimSerapis/tool-eval-bench": "tool-eval-bench",
   "davidjurgens/potato": "potato",
-  "Ade-Adeleke/judge-checker": "judge-checker"
+  "Ade-Adeleke/judge-checker": "judge-checker",
+  "MemTensor/OmniMemEval": "OmniMemEval"
  }
 }
