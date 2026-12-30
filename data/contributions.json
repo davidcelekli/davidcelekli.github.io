@@ -2345,6 +2345,14 @@
   "PreferredAI/cornac#807": {
    "theme": "E",
    "kind": "fix"
+  },
+  "OfinTech/ofinTech-Desk#325": {
+   "theme": "A",
+   "kind": "feature"
+  },
+  "OfinTech/ofinTech-Desk#329": {
+   "theme": "M",
+   "kind": "fix"
   }
  },
  "stages": [
