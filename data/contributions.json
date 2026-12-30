@@ -2245,6 +2245,18 @@
   "raycast/extensions#36234": {
    "theme": "M",
    "kind": "fix"
+  },
+  "AI4Finance-Foundation/FinRobot#133": {
+   "theme": "T",
+   "kind": "test"
+  },
+  "AI4Finance-Foundation/FinRobot#134": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "AI4Finance-Foundation/FinRobot#135": {
+   "theme": "Q",
+   "kind": "fix"
   }
  },
  "stages": [
