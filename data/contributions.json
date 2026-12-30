@@ -2281,6 +2281,58 @@
   "elie222/rakazo#11534": {
    "theme": "E",
    "kind": "feature"
+  },
+  "mautic/mautic#18733": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "akaunting/akaunting#3481": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "mvanhorn/last30days-skill#2035": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "blnkfinance/blnk#542": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "tddworks/ClaudeBar#801": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "shopperlabs/shopper#847": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "google/agentmesh#1162": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "OfinTech/ofinTech-Desk#326": {
+   "theme": "A",
+   "kind": "fix"
+  },
+  "feast-dev/feast#7555": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "schmitech/orbit#519": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "cosmoplat-opensource/cosmo-datamind#155": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "NVIDIA-NeMo/labs-molt#373": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "GoogleCloudPlatform/professional-services-data-validator#1970": {
+   "theme": "P",
+   "kind": "fix"
   }
  },
  "stages": [
