@@ -67,6 +67,14 @@ code { font: .9em var(--mono); background: var(--stock-2); padding: .05em .3em; 
 .bar .out a:hover { border-color: var(--ink); }
 .bar .out { align-items: center; }
 .bar .out a.rank { border: 0; padding: 0; line-height: 0; }
+/* Floating bar at the bottom: three workpapers and the booking button. */
+.dock { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); z-index: 6; display: flex; gap: 2px; padding: 4px; border-radius: 8px; background: var(--sheet); border: 1px solid var(--rule-strong); box-shadow: 0 6px 24px rgb(27 29 28 / .16); }
+.dock a { font: 500 .9rem var(--body); color: var(--ink-2); text-decoration: none; padding: .45rem .8rem; border-radius: 5px; white-space: nowrap; }
+.dock a:hover { background: var(--stock-2); color: var(--ink); }
+.dock a:focus-visible { outline: 2px solid var(--green); outline-offset: 2px; }
+.dock a.dock-book, .dock a.dock-book:hover { background: var(--green); color: #fff; font-weight: 600; margin-left: 4px; }
+.dock a.dock-book:hover { background: var(--green-ink); }
+@media print { .dock { display: none; } }
 .bar .out a.book, .act--go { background: var(--green); border-color: var(--green); color: #fff; }
 .bar .out a.book:hover, .act--go:hover { background: var(--green-ink); border-color: var(--green-ink); }
 /* Booking and contact, under the opening paragraph. */
@@ -190,7 +198,7 @@ ol.phases h4, ol.phases .h4 { margin: .2rem 0 .4rem; font-size: 1.05rem; }
 ol.phases p, ol.phases ul { font-size: .95rem; color: var(--ink-2); }
 
 /* ---------- footer ---------- */
-footer.end { border-top: 1px solid var(--rule-strong); padding-block: 3rem 4rem; font-size: .92rem; color: var(--ink-2); }
+footer.end { border-top: 1px solid var(--rule-strong); padding-block: 3rem 7rem; font-size: .92rem; color: var(--ink-2); }
 footer.end .cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2rem; }
 footer.end h2 { font-size: 1rem; color: var(--ink); margin-bottom: .6rem; letter-spacing: 0; }
 footer.end ul { list-style: none; padding: 0; }
@@ -218,7 +226,6 @@ footer.end .fine { margin-top: 2.2rem; font: .78rem var(--mono); }
   .bar-in { position: relative; }
   .bar .out { width: 100%; }
   .bar .out a:not(.rank) { flex: 1 1 auto; text-align: center; }
-  .bar .out a.site { display: none; } /* in "Elsewhere" below; leaves room for Book a call */
   .bar .out a.rank { position: absolute; top: .65rem; right: 1rem; }
   .bar .out a.rank img { width: min(204px, calc(100vw - 10.6rem)); height: auto; }
   section.wp .margin, section.wp { scroll-margin-top: 6rem; }
