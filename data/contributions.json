@@ -2241,6 +2241,10 @@
   "Hitheshkaranth/OpenTerminalUI#21": {
    "theme": "Q",
    "kind": "fix"
+  },
+  "raycast/extensions#36234": {
+   "theme": "M",
+   "kind": "fix"
   }
  },
  "stages": [
