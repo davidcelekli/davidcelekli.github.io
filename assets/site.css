@@ -298,3 +298,22 @@ pre.config:focus-visible { outline-offset: 2px; }
   .draw-in path, .draw-in circle[fill="none"] { animation: none; }
   details.more > summary::before { transition: none; }
 }
+
+/* Protocol steps and experiment cards. */
+.steps { counter-reset: st; list-style: none; margin: 1.4rem 0 0; padding: 0; max-width: 72ch; }
+.steps > li { counter-increment: st; position: relative; padding: .9rem 0 .9rem 2.6rem; border-top: 1px solid var(--rule); }
+.steps > li::before { content: counter(st); position: absolute; left: 0; top: .9rem; font: 600 1rem var(--mono); color: var(--green-ink); }
+.steps--plain > li { padding-left: 0; } .steps--plain > li::before { content: none; }
+.steps strong { display: block; font-size: 1.02rem; }
+.steps p { margin: .3rem 0 0; color: var(--ink-2); }
+.exps { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 30rem), 1fr)); gap: 1rem; margin: 1.4rem 0 2rem; }
+.exp { background: var(--sheet); border: 1px solid var(--rule-strong); border-radius: 3px; padding: 1rem 1.1rem; }
+.exp--miss { border-style: dashed; }
+.exp h3 { margin: 0 0 .6rem; font-size: 1.02rem; line-height: 1.35; }
+.exp .xn { display: block; font: 600 .75rem var(--mono); color: var(--green-ink); letter-spacing: .06em; margin-bottom: .2rem; }
+.exp--miss .xn { color: var(--red); }
+.exp dl { margin: 0; }
+.exp dl div { display: grid; grid-template-columns: 5rem 1fr; gap: .6rem; padding: .4rem 0; border-top: 1px solid var(--rule); font-size: .93rem; }
+.exp dt { font: 600 .78rem var(--mono); color: var(--ink-2); text-transform: uppercase; letter-spacing: .05em; padding-top: .12rem; }
+.exp dd { margin: 0; }
+@media (max-width: 560px) { .exp dl div { grid-template-columns: 1fr; gap: .1rem; } }

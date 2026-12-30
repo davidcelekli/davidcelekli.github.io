@@ -45,14 +45,16 @@
   <div class="bar-in">
     <a class="who" href="#top">David M. Celekli</a>
     <nav aria-label="Workpapers">
-      <a href="#tools"><span class="wp">L</span>Live tools</a>
-      <a href="#method"><span class="wp">0</span>Method</a>
+      <a href="#protocol"><span class="wp">P</span>Protocol</a>
+      <a href="#experiments"><span class="wp">X</span>Experiments</a>
+      <a href="#method"><span class="wp">0</span>System</a>
       <a href="#upstream"><span class="wp">A</span>Upstream</a>
       <a href="#judges"><span class="wp">B</span>Judges</a>
       <a href="#wiki"><span class="wp">C</span>Wiki</a>
       <a href="#skills"><span class="wp">D</span>Skills</a>
       <a href="#evals"><span class="wp">E</span>Evals</a>
-      <a href="#roadmap"><span class="wp">F</span>Roadmap</a>
+      <a href="#around"><span class="wp">S</span>Systems</a>
+      <a href="#roadmap"><span class="wp">F</span>Open problems</a>
     </nav>
     <div class="out">
       <a class="rank" href="https://gitranks.com/profile/davidcelekli" rel="noopener" target="_blank"><img src="https://gitranks.com/badge/user/davidcelekli/rank.svg?by=contributions" alt="davidcelekli on GitRanks: contrib rank #4,806 · top 0.5%" width="204" height="20"></a>
@@ -70,100 +72,130 @@
   <div class="opening-grid">
     <div>
       <h1 id="title">David M. Celekli<span class="role">AI-native revenue operations. 14+ years building the systems underneath revenue, now run by AI agents and checked with evals.</span></h1>
-      <p class="lede">The question I work on is how to know when an agent doing revenue work is right. Since December 2026 I've been doing it in public: fixing wrong numbers in other people's AI-evaluation, finance and CRM software, and publishing a RevOps wiki, agent skills and the evals that test them. This page is the method. It explains how each piece was built and why, and the key figures carry a tickmark that links to where you can check them. Everything else is in the repositories linked beside it.</p>
+      <p class="lede">This is my lab notebook. The question I work on is how to know when an agent doing revenue work is right, and this page is how I go about answering it: how I start a project, how each experiment was set up, what it found, and what I got wrong. Key figures carry a tickmark that links to where you can check them.</p>
       <p class="acts"><a class="act act--go" href="https://cal.com/david-m-celekli-tzxl2e/30min" rel="noopener" target="_blank" data-cta>Book a 30-minute call</a><a class="act" href="https://davidcelekli.com/contact" data-cta>Send a message</a></p>
-      <section class="abstract" aria-labelledby="abs-title">
-        <h2 id="abs-title">Abstract</h2>
-        <dl class="where">
-          <div><dt>Question</dt><dd>When an AI agent does revenue operations work, how do you know its numbers and its advice are right?</dd></div>
-          <div><dt>Approach</dt><dd>A sourced wiki, agent skills built on it, deterministic scripts for every count, and evaluations whose plans are committed before any output exists (<a href="#method">0</a>, <a href="#evals">E</a>).</dd></div>
-          <div><dt>Finding</dt><dd>On 50 held-out cases the skills added 10.5 of 300 rubric checks (95% CI 5.5 to 16.5; 13 scenarios better, 1 worse). Three public RevOps skill packs were indistinguishable from none (<a href="#evals">E</a>).</dd></div>
-          <div><dt>Finding</dt><dd>Grounding the skills in the wiki took them from 35 to 58 of 64 held-out wiki-keyed cases (<a href="#method">0</a>).</dd></div>
-          <div><dt>Finding</dt><dd>A wrong AI judge rarely crashes; it returns a believable score. <!--g:modes-->14<!--/g:modes--> ways it happens, each with a merged fix in evaluation code (<a href="#judges">B</a>).</dd></div>
-          <div><dt>Limits</dt><dd>One model family writes and judges, and no practitioner has rated the reports yet. On long tasks graded by code, the skills make no measurable difference (<a href="#evals">E</a>).</dd></div>
-        </dl>
-      </section>
       <ul class="legend" aria-label="Tickmark legend">
         <li><svg class="tm tm-traced draw-in" viewBox="0 0 20 20" aria-hidden="true"><path d="M3.2 10.6l3.9 3.7L16.8 4.6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" pathLength="1"/><path d="M5.5 17.2h9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" pathLength="1"/></svg>Traced to a public source</li>
         <li><svg class="tm tm-fail draw-in" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="7.6" fill="none" stroke="currentColor" stroke-width="1.8" pathLength="1"/><path d="M10 5.6v5.6" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" pathLength="1"/><circle cx="10" cy="14.2" r="1.25" fill="currentColor"/></svg>A failure found and fixed</li>
         <li><svg class="tm tm-pending" aria-hidden="true"><use href="#t-pending"/></svg>Still open or not yet checked</li>
       </ul>
-      <dl class="where" aria-label="Where each thing lives">
-        <div><dt>Career and results</dt><dd><a href="https://davidcelekli.com/">davidcelekli.com</a>, with the résumé you can question</dd></div>
-        <div><dt>Every merged fix</dt><dd>One line each, by project, with every open pull request, in <a href="https://github.com/davidcelekli/davidcelekli/blob/main/CONTRIBUTIONS.md">CONTRIBUTIONS.md</a>; selected results are on my <a href="https://github.com/davidcelekli">GitHub profile</a></dd></div>
-        <div><dt>Skills and evals</dt><dd>The code, tests and every round in <a href="https://github.com/davidcelekli/davidc-revops">davidc-revops</a></dd></div>
-        <div><dt>The wiki</dt><dd>All 115 metrics and 761 source notes at <a href="https://davidcelekli.com/wiki/">davidcelekli.com/wiki</a></dd></div>
-        <div><dt>Eval method</dt><dd><a href="https://www.gradiahq.com">Gradia</a>, the evaluation framework by Rudy Celekli that I collaborate on, behind the judge statistics in workpapers B and E</dd></div>
-        <div><dt>Live tools</dt><dd>Three free MCP servers for agents, a ChatGPT app submission and the calculators, <a href="#tools">below</a></dd></div>
-        <div><dt>This page</dt><dd>How each piece was chosen, built and tested, and what comes next</dd></div>
-      </dl>
     </div>
 
     <aside class="index" aria-labelledby="index-title">
       <header><strong id="index-title">Index of workpapers</strong><span>Figures as of <!--g:asof-->29 Dec 2026<!--/g:asof--></span></header>
       <ol>
-        <li><a class="row" href="#tools"><span class="r">L</span><span class="t">Live tools for people and agents<span class="s">MCP servers, the ChatGPT app submission, calculators</span></span><span class="f">42 tools</span></a></li>
-        <li><a class="row" href="#method"><span class="r">0</span><span class="t">How I think<span class="s">Four layers, each checked differently</span></span><span class="f">35 → 58 of 64</span></a></li>
+        <li><a class="row" href="#protocol"><span class="r">P</span><span class="t">How I start a new project<span class="s">Nine steps, each with the case that taught it</span></span><span class="f">9 steps</span></a></li>
+        <li><a class="row" href="#experiments"><span class="r">X</span><span class="t">Experiment log<span class="s">Question, plan, result, threats, what changed</span></span><span class="f">8 experiments</span></a></li>
+        <li><a class="row" href="#method"><span class="r">0</span><span class="t">The system<span class="s">Four layers, each checked differently</span></span><span class="f">4 layers</span></a></li>
         <li><a class="row" href="#upstream"><span class="r">A</span><span class="t">Picking and proving upstream fixes<span class="s">The gate, the procedure, the record</span></span><span class="f"><!--g:decided_pct-->96%<!--/g:decided_pct--> merged</span></a></li>
         <li><a class="row" href="#judges"><span class="r">B</span><span class="t">When the AI judge is wrong<span class="s">A failure catalogue built from merged fixes</span></span><span class="f"><!--g:modes-->14<!--/g:modes--> modes</span></a></li>
         <li><a class="row" href="#wiki"><span class="r">C</span><span class="t">The RevOps wiki<span class="s">A graph agents can walk, with sourced claims</span></span><span class="f">761 source notes</span></a></li>
         <li><a class="row" href="#skills"><span class="r">D</span><span class="t">The agent skills<span class="s">What they refuse to guess, and how they're tested</span></span><span class="f">6,190 tests</span></a></li>
         <li><a class="row" href="#evals"><span class="r">E</span><span class="t">The evals<span class="s">Four layers, every round, including the misses</span></span><span class="f">4 rounds</span></a></li>
-        <li><a class="row" href="#roadmap"><span class="r">F</span><span class="t">Roadmap<span class="s">Harbor tasks on RevBench-style environments</span></span><span class="f">First runs too easy</span></a></li>
+        <li><a class="row" href="#around"><span class="r">S</span><span class="t">Systems around the work<span class="s">A learning pipeline, an agent team, site insights</span></span><span class="f">Gated by review</span></a></li>
+        <li><a class="row" href="#roadmap"><span class="r">F</span><span class="t">Open problems<span class="s">Task environments that need judgement</span></span><span class="f">Headroom found</span></a></li>
       </ol>
       <footer>Merge figures: GitHub search, <!--g:asof-->29 Dec 2026<!--/g:asof-->, excluding my own and collaborators' repositories.</footer>
     </aside>
   </div>
 </section>
 
-<!-- ================= LIVE TOOLS ================= -->
-<section class="wp wrap tools" id="tools" aria-labelledby="l-title">
+<!-- ================= PROTOCOL ================= -->
+<section class="wp wrap" id="protocol" aria-labelledby="p-title">
   <div class="paper">
-    <div class="margin"><span class="ref">LIVE</span><span class="meta">Tools</span><span class="meta">Source: the servers themselves</span></div>
+    <div class="margin"><span class="ref">W/P P</span><span class="meta">Protocol</span><span class="meta">Source: the cases linked in each step</span></div>
     <div class="sheet-body">
-      <h2 id="l-title">Live tools for people and agents</h2>
-      <p class="signoff"><span>3 MCP servers · 42 read-only tools</span><span>Free, no account or key</span></p>
+      <h2 id="p-title">How I start a new project</h2>
       <div class="prose">
-        <p class="lede">The wiki and the skills aren't only files to read. Three MCP servers put them in front of any agent, the RevOps server is submitted to the ChatGPT app directory, and the website runs the same methods on sample data for people.</p>
+        <p class="lede">The same nine steps, whether it's a skill, an eval, an upstream fix or a new system. Each is there because a case taught it.</p>
       </div>
+      <ol class="steps">
+        <li><strong>Start from a problem someone has, with evidence.</strong><p>Not from code: a user must reach it through a real screen, with data the product really produces. 6 of my first 16 closed pull requests had no shown need.</p></li>
+        <li><strong>Reproduce it with a worked number first.</strong><p>A judge asked for 0 to 10 said 85 and the tool stored 0.84; that is shown failing on the project's main branch before any fix (<a href="#judges">B</a>).</p></li>
+        <li><strong>Fix the bar before the output exists.</strong><p>Plans, noise rules and keys are committed first; a change of plan is a dated addendum (<a href="#evals">E</a>).</p></li>
+        <li><strong>Measure the noise first.</strong><p>Rewriting and regrading alone move results by about 6 points, so a 5-point "drop" I first called a regression was noise (<a href="#experiments">X-5</a>).</p></li>
+        <li><strong>Probe with the strongest model before building more.</strong><p>Twelve tasks were written before current models scored 1.0 on them; now one task of a new type is tried first (<a href="#experiments">X-7</a>).</p></li>
+        <li><strong>When models agree against the key, check the key.</strong><p>That found a missing renewal in one of my own answer keys. Before blaming a model for a hidden rule, count how often the data shows it.</p></li>
+        <li><strong>Agents choose, scripts count.</strong><p>A model decides what to run and how to explain it; deterministic scripts compute every count, rate and interval (<a href="#method">0</a>).</p></li>
+        <li><strong>Publish the miss, with the reason.</strong><p>A round that reached 63 of 64 doesn't count because its brief described the failing cases; only the blind 58 does (<a href="#experiments">X-3</a>).</p></li>
+        <li><strong>Change only through tested, reviewed pull requests.</strong><p>Maintainers decide every upstream merge, and my own learning pipeline only proposes (<a href="#around">S</a>).</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
 
-      <div class="schedule-wrap">
-        <table>
-          <caption>Schedule L-1 · The MCP servers<small>At davidcelekli.com, Streamable HTTP, read-only · <a href="https://davidcelekli.com/mcp-server">tools and how to connect</a> · <a href="https://davidcelekli.com/developers">API and docs</a></small></caption>
-          <thead><tr><th scope="col">Server</th><th scope="col" class="n">Tools</th><th scope="col">What it answers</th></tr></thead>
-          <tbody>
-            <tr><th scope="row"><code>/mcp/revops</code></th><td class="n">30</td><td>RevOps calculators with cited benchmarks (retention, ARR bridge, CAC payback, pipeline coverage, win rate and more), seeded simulations, a health check and a SaaS metrics pack</td></tr>
-            <tr><th scope="row"><code>/mcp/docs</code></th><td class="n">3</td><td>Search and read the RevOps wiki and the agent skills</td></tr>
-            <tr><th scope="row"><code>/mcp/profile</code></th><td class="n">9</td><td>Where to find me, career, results, projects, public repositories and open-source contributions</td></tr>
-          </tbody>
-        </table>
-      </div>
-
-      <h3>Connect one</h3>
+<!-- ================= EXPERIMENTS ================= -->
+<section class="wp wrap" id="experiments" aria-labelledby="x-title">
+  <div class="paper">
+    <div class="margin"><span class="ref">W/P X</span><span class="meta">Experiment log</span><span class="meta">Source: bench/ and evals/ in davidc-revops</span></div>
+    <div class="sheet-body">
+      <h2 id="x-title">Experiment log</h2>
       <div class="prose">
-        <p>Any client that speaks Streamable HTTP can use the addresses as they are. For Claude Code:</p>
+        <p class="lede">Every experiment gets the same card: the question, the plan fixed before results, what came out, what could make the conclusion wrong, and what changed because of it. The misses are cards too.</p>
       </div>
-      <pre class="config" tabindex="0" role="region" aria-label="Commands to add the three servers to Claude Code"><code>claude mcp add --transport http davidcelekli-revops https://davidcelekli.com/mcp/revops
-claude mcp add --transport http davidcelekli-docs https://davidcelekli.com/mcp/docs
-claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mcp/profile</code></pre>
-      <div class="prose"><p>Or in a client's JSON settings:</p></div>
-      <pre class="config" tabindex="0" role="region" aria-label="JSON settings for the three servers"><code>{
-  "mcpServers": {
-    "davidcelekli-revops":  { "type": "streamable-http", "url": "https://davidcelekli.com/mcp/revops" },
-    "davidcelekli-docs":    { "type": "streamable-http", "url": "https://davidcelekli.com/mcp/docs" },
-    "davidcelekli-profile": { "type": "streamable-http", "url": "https://davidcelekli.com/mcp/profile" }
-  }
-}</code></pre>
-
+      <div class="exps">
+        <article class="exp"><h3><span class="xn">X-1</span>Do the skills improve decisions on cases they were never tuned on?</h3><dl>
+          <div><dt>Plan</dt><dd>50 held-out scenarios, six checks each, two blind order-swapped judges, noise rule committed first. <a href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/skills-ab/heldout-opus/README.md">Write-up</a></dd></div>
+          <div><dt>Result</dt><dd><b>+10.5 of 300 checks</b> (95% CI 5.5 to 16.5); 13 scenarios better, 1 worse (sign test p = 0.002).</dd></div>
+          <div><dt>Threats</dt><dd>One model family writes and judges; four of six checks are passed by both arms everywhere; the skills were tuned on the same checks with other scenarios.</dd></div>
+          <div><dt>Changed</dt><dd>All of the gain was in naming one owner and putting first what blocks the decision, which is what the wiki supplies, so the wiki became the place to improve.</dd></div></dl></article>
+        <article class="exp"><h3><span class="xn">X-3</span>Does grounding skills in a sourced wiki make them more accurate?</h3><dl>
+          <div><dt>Plan</dt><dd>64 held-out cases with keys taken from the wiki; one round of fixes made from the wiki and a gap report, without seeing the cases.</dd></div>
+          <div><dt>Result</dt><dd><b>35 → 58 of 64</b> (55% → 91%; Wilson 95% intervals 43–66% and 81–96%).</dd></div>
+          <div><dt>Threats</dt><dd>The keys come from the same wiki the fixes used. A second round reached 63, but its brief described the failing cases, so it doesn't count.</dd></div>
+          <div><dt>Changed</dt><dd>Only blind rounds are reported as results; a round that saw failures is labelled as tuning.</dd></div></dl></article>
+        <article class="exp exp--miss"><h3><span class="xn">X-5</span>How much do results move on their own?</h3><dl>
+          <div><dt>Plan</dt><dd>The same skills written twice per scenario, and identical reports regraded, before reading any gap.</dd></div>
+          <div><dt>Result</dt><dd>About <b>6 of 200</b> checks between two writings, and up to <b>6 of 300</b> from regrading alone.</dd></div>
+          <div><dt>Threats</dt><dd>One writing per scenario is still the default, so small gaps stay unresolved unless more writings are run.</dd></div>
+          <div><dt>Changed</dt><dd>A 5-point drop first read as a regression was reclassified as noise. Gaps under about 6 are now level.</dd></div></dl></article>
+        <article class="exp exp--miss"><h3><span class="xn">X-7</span>Can Harbor-format tasks with written rules show what skills add?</h3><dl>
+          <div><dt>Plan</dt><dd>Twelve tasks scored by code only; each reference solution must score 1 and 4,614 deliberately wrong answers must each fail the right check.</dd></div>
+          <div><dt>Result</dt><dd>With no skills, current models scored <b>1.0</b>: the tasks saturated.</dd></div>
+          <div><dt>Threats</dt><dd>Run locally without containers, on a few tasks per model.</dd></div>
+          <div><dt>Changed</dt><dd>The probe-first rule (step 5), and a new task design built on hidden, shifting economics.</dd></div></dl></article>
+      </div>
       <details class="more">
-        <summary>The ChatGPT app, the website's tools, and how visits are measured</summary>
-        <dl class="decisions">
-          <div><dt>ChatGPT app <svg class="tm tm-pending" aria-label="pending review" role="img"><use href="#t-pending"/></svg></dt><dd>The RevOps server, packaged as "RevOps Calculators &amp; Wiki", is submitted to OpenAI's app directory and under review. Every tool is read-only and needs no sign-in.</dd></div>
-          <div><dt>On the website</dt><dd><a href="https://davidcelekli.com/">Ask</a> answers questions from the résumé. Live demos run on sample data: <a href="https://davidcelekli.com/demos/pipeline-forecast">pipeline and forecast</a>, <a href="https://davidcelekli.com/demos/icp-scoring">ICP scoring</a>, <a href="https://davidcelekli.com/demos/territories">territories</a>, <a href="https://davidcelekli.com/demos/deal-desk">deal desk</a> and a <a href="https://davidcelekli.com/demos/data-audit">CRM data audit</a>, with a CPQ pricing calculator on the homepage.</dd></div>
-          <div><dt>Without MCP</dt><dd>The same data as a <a href="https://davidcelekli.com/developers">REST API</a> with OpenAPI, a command-line tool and SDK on <a href="https://www.npmjs.com/package/davidcelekli-mcp">npm</a>, and the profile and docs servers in the MCP Registry.</dd></div>
-          <div><dt>Site insights</dt><dd>A private analytics system on Cloudflare's free tier. It tells apart people, AI assistants fetching a page for someone, training crawlers and MCP tool calls. <strong>Why:</strong> a site built for agents needs to know which agents came and what they asked for.</dd></div>
-        </dl>
+        <summary>Four more: public skill packs, judge agreement, long tasks, messy data</summary>
+      <div class="exps">
+        <article class="exp"><h3><span class="xn">X-2</span>Do public RevOps skill packs do the same?</h3><dl>
+          <div><dt>Plan</dt><dd>The same 50 cases, three public packs, anonymised before judging. <a href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/skills-ab/heldout-opus/README.md#against-three-public-revops-skill-packs">Write-up</a></dd></div>
+          <div><dt>Result</dt><dd>+5, +3.5 and −2 checks, with 95% CIs of −0.5 to 11, −1.5 to 8.5 and −8 to 4: none distinguishable from no skills.</dd></div>
+          <div><dt>Threats</dt><dd>Home advantage: the rubric's checks are the ones my skills were built for, so the comparison isn't neutral.</dd></div>
+          <div><dt>Changed</dt><dd>Next: a rubric written without these skills in view, so the comparison is fair to the other packs.</dd></div></dl></article>
+        <article class="exp"><h3><span class="xn">X-4</span>Is the AI judge consistent enough to trust?</h3><dl>
+          <div><dt>Plan</dt><dd>Every verdict regraded in swapped order; agreement reported per check, with statistics from <a href="https://www.gradiahq.com">Gradia</a>.</dd></div>
+          <div><dt>Result</dt><dd>Agrees with itself on <b>90.9%</b> of checks (κ 0.78); 5 of 600 verdicts changed on the held-out rerun.</dd></div>
+          <div><dt>Threats</dt><dd>Two checks never reached κ 0.60. They are reported as the weakest figures instead of being dropped.</dd></div>
+          <div><dt>Changed</dt><dd>Practitioner ratings are the next check; until then one model family writes and judges, and that is stated beside every result.</dd></div></dl></article>
+        <article class="exp exp--miss"><h3><span class="xn">X-6</span>Do the skills help on long tasks graded by code?</h3><dl>
+          <div><dt>Plan</dt><dd>Hands-on tasks with code-checked answers, three arms: no skills, my skills, the strongest public pack. <a href="https://davidcelekli.com/benchmark">Benchmark</a></dd></div>
+          <div><dt>Result</dt><dd><b>No measurable difference</b>: 0.702 without skills, 0.707 with them, 0.694 for the public pack.</dd></div>
+          <div><dt>Threats</dt><dd>When the files settle every answer, careful reading is enough; these tasks may not need judgement at all.</dd></div>
+          <div><dt>Changed</dt><dd>The next environments hide the rules that matter (<a href="#roadmap">F</a>).</dd></div></dl></article>
+        <article class="exp"><h3><span class="xn">X-8</span>Do the skills' scripts get the arithmetic right on messy data?</h3><dl>
+          <div><dt>Plan</dt><dd>100 simulated companies with messy exports and planted decoys. <a href="https://github.com/davidcelekli/davidc-revops/tree/main/bench">Bench</a></dd></div>
+          <div><dt>Result</dt><dd><b>199,755 of 199,758</b> checks; 0 of 41,191 decoys flagged.</dd></div>
+          <div><dt>Threats</dt><dd>The companies are simulated, and the skills were built alongside them; 25 were kept aside and scored blind (98.3–99.6%).</dd></div>
+          <div><dt>Changed</dt><dd>The arithmetic is settled, so the open question moved to judgement (X-1, X-6).</dd></div></dl></article>
+      </div>
       </details>
+      <h3>What the merged pull requests taught</h3>
+      <div class="prose">
+        <ul>
+          <li><strong>Pick the project by its record, not the bug.</strong> Projects that already take outside changes answer fast: the median merge took <!--g:median_hours-->8.6<!--/g:median_hours--> hours, and <!--g:within_day-->398<!--/g:within_day--> of <!--g:merged-->533<!--/g:merged--> merged within a day.</li>
+          <li><strong>Proof gets a change merged.</strong> At least <!--g:fails_first-->378<!--/g:fails_first--> merged descriptions show a test failing on the old code, and <!--g:hand_checked-->181<!--/g:hand_checked--> compare against numbers worked out by hand. Both became required steps, not extras (<a href="#upstream">A</a>).</li>
+          <li><strong>One small change first, then follow-ups.</strong> <!--g:single_merge_projects-->52<!--/g:single_merge_projects--> of <!--g:merged_projects-->134<!--/g:merged_projects--> projects took exactly one; where a project took more, each built on what its maintainers had already accepted.</li>
+          <li><strong>One rule set travels.</strong> <!--g:ai_prs-->173<!--/g:ai_prs--> merges fixed AI evaluation and <!--g:money_prs-->234<!--/g:money_prs--> fixed money, dates and revenue meaning. They are the same skill pointed at different software: knowing what a number is supposed to mean (<a href="#judges">B</a>).</li>
+        </ul>
+      </div>
+      <h3>What the closed pull requests taught</h3>
+      <div class="prose">
+        <p>Of my first 16 upstream pull requests closed without merging, 3 had their change taken by the maintainers another way, 6 were overtaken by the maintainers' own change, 6 had no shown need and 1 was wrong about a vendor's field names. The avoidable ones started from code instead of a user's problem. They became the first step of the protocol, plus one check right before opening: read the new commits on the same files.</p>
+        <details class="more"><summary>And what silence taught</summary>
+        <p>Silence measured too: across 203 merges, 83% came within 3 days and 98% within 7, and silent pull requests looked like merged ones in size and linked issues. Test-only changes were twice as common among the silent ones (12% against 6%). The project matters more than the polish, so I now choose projects by how many outside changes they merged in the last month.</p>
+        </details>
+      </div>
     </div>
   </div>
 </section>
@@ -173,11 +205,10 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
   <div class="paper">
     <div class="margin"><span class="ref">W/P 0</span><span class="meta">Method</span><span class="meta">Source: evals/, bench/ in davidc-revops</span></div>
     <div class="sheet-body">
-      <h2 id="m-title">How I think: four layers, each checked differently</h2>
+      <h2 id="m-title">The system: four layers, each checked differently</h2>
       <div class="prose">
         <p class="lede">An agent doing revenue work fails in predictable ways. It doesn't know what a metric means, so it invents a definition. It's confident on twelve deals. It adds euros to yen. And it can't tell when it's wrong. Each layer of this system answers one of those failures, and each is checked by a different kind of test.</p>
       </div>
-            <p class="keyfig"><span class="kf-n">35 → 58 of 64</span><span class="kf-t">held-out cases keyed to the wiki, after one blind round of fixes made from the wiki</span></p>
       <figure class="system" aria-labelledby="sys-cap">
         <figcaption id="sys-cap">How the pieces feed each other</figcaption>
         <ol class="sys-chain">
@@ -188,13 +219,13 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
         </ol>
         <ul class="sys-out" aria-label="Where the same rules and data go">
           <li><a href="#upstream"><strong>Upstream fixes</strong><span>The rules, tested on other people's software</span></a></li>
-          <li><a href="#tools"><strong>Live MCP servers</strong><span>The wiki and calculators, for any agent</span></a></li>
-          <li><a href="#tools"><strong>ChatGPT app</strong><span>The RevOps server, submitted for review</span></a></li>
+          <li><a href="https://davidcelekli.com/mcp-server"><strong>Live MCP servers</strong><span>The wiki and calculators, for any agent</span></a></li>
+          <li><a href="https://davidcelekli.com/mcp-server"><strong>ChatGPT app</strong><span>The RevOps server, submitted for review</span></a></li>
           <li><a href="https://davidcelekli.com/wiki/"><strong>davidcelekli.com</strong><span>The wiki for people, demos and Ask</span></a></li>
         </ul>
       </figure>
       <details class="more">
-        <summary>Read workpaper 0 in full: the four layers, why a wiki, what counts as evidence</summary>
+        <summary>The four layers, and how each is checked</summary>
       <div class="schedule-wrap">
         <table>
           <caption>Schedule 0-1 · The four layers<small>Workpapers C, D and E cover each in detail</small></caption>
@@ -208,28 +239,6 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
         </table>
       </div>
 
-      <h3>Why a wiki under the skills</h3>
-      <div class="prose">
-        <p>A skill written from scratch carries its author's assumptions. A skill grounded in a sourced wiki carries the field's definitions, and when the wiki changes, every skill that cites it can be rechecked.</p>
-        <p>That shows up in accuracy. On 64 held-out cases, each with an answer key taken from the wiki, the skills got 35 right (55%). After one blind round of fixes, made from the wiki and a gap report without seeing the cases, they got 58. A second round reached 63, but its brief described the failing cases, so only the 58 counts as an independent result <a class="tml" href="https://github.com/davidcelekli/davidc-revops/blob/main/evals/wiki/README.md" aria-label="Source: wiki correctness evals"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a>.</p>
-        <p>It shows up in behaviour too. In the latest held-out A/B test, all of the skills' gain was in naming one accountable owner and putting first what blocks the decision <a class="tml" href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/skills-ab/heldout-opus/README.md" aria-label="Source: held-out rerun"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a>. Owners and proof metrics are exactly what the wiki supplies.</p>
-      </div>
-
-      <h3>Why the same rules work upstream</h3>
-      <div class="prose">
-        <p>A rule precise enough for a script to enforce is also precise enough to test someone else's software against. The wiki's failure modes became a list of bug classes, and the skills' checks became the tests I run on open-source CRM, billing, finance and eval tools. Where one breaks, I reproduce it on the project's main branch and fix it with a test. <a href="#upstream">Workpaper A</a> has one merged example per rule.</p>
-      </div>
-
-      <h3>What I treat as evidence</h3>
-      <div class="prose">
-        <ul>
-          <li>A result I tuned against is never the result I report.</li>
-          <li>A gain smaller than the judge's own noise is not a gain.</li>
-          <li>A run that fails is a finding, not a zero.</li>
-          <li>A miss stays in the write-up.</li>
-        </ul>
-        <p>The held-out rerun with a stronger model is an example. The skills' gain shrank from 62 checks to 10.5, and fit to each company's profile came out level. Both are stated where the result is. <a href="#evals">Workpaper E</a> lists the methods behind this, most of them borrowed from how frontier labs evaluate models.</p>
-      </div>
       </details>
     </div>
   </div>
@@ -244,7 +253,7 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
       <p class="signoff"><span><!--g:opened-->861<!--/g:opened--> PRs opened, <!--g:opened_range-->10–29 Dec 2026<!--/g:opened_range--></span><span><!--g:merged-->533<!--/g:merged--> merged across <!--g:merged_projects-->134<!--/g:merged_projects--> projects</span></p>
       <div class="prose">
         <p class="lede">Most wrong numbers in business software aren't crashes. A report adds euros to yen, a forecast counts deals that already closed, an AI judge times out and the agent gets a zero. Nobody notices, because the output looks like a number. I go looking for those.</p>
-        <p>The full list of merged fixes, one plain sentence each, is in <a href="https://github.com/davidcelekli/davidcelekli/blob/main/CONTRIBUTIONS.md">CONTRIBUTIONS.md</a> beside my GitHub profile. This workpaper covers what that list can't: how a target gets picked, what every pull request has to show before it's opened, and what the record looks like in aggregate.</p>
+        <p>Every merged fix, one sentence each, is in <a href="https://github.com/davidcelekli/davidcelekli/blob/main/CONTRIBUTIONS.md">CONTRIBUTIONS.md</a>. This is how a target gets picked and what every pull request shows.</p>
       </div>
 
             <p class="keyfig"><span class="kf-n"><!--g:decided_pct-->96%<!--/g:decided_pct--></span><span class="kf-t">of decided pull requests merged: <!--g:merged-->533<!--/g:merged--> across <!--g:merged_projects-->134<!--/g:merged_projects--> projects, median <!--g:median_hours-->8.6<!--/g:median_hours--> hours to merge</span></p>
@@ -267,9 +276,7 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
       </ol>
 
       <h3>Where the fixes come from</h3>
-      <div class="prose">
-        <p>The skills and the wiki set the rules. Each skill tests rules a revenue number has to follow, and the wiki defines each metric and the ways it goes wrong. To find upstream bugs, I check open-source CRM, billing, finance and eval tools against the same rules. Where a tool breaks one, I reproduce the case on its main branch and fix it with a test.</p>
-      </div>
+      <p class="prose">The skills' and the wiki's rules, tested on other people's software. One merged example per rule:</p>
       <div class="schedule-wrap">
         <table>
           <caption>Schedule A-0 · Rules from the skills and wiki, applied upstream<small>One merged example per rule</small></caption>
@@ -305,8 +312,6 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
           <!--/g:a1_rows--></tbody>
         </table>
       </div>
-      <p class="prose">The first three rows are the AI and evaluation work, <!--g:ai_prs-->173<!--/g:ai_prs--> pull requests. The middle three are money, time and revenue meaning, <!--g:money_prs-->234<!--/g:money_prs-->. Those two groups are the same skill pointed at different software: knowing what the number is supposed to mean and testing whether it does.</p>
-
       <div class="schedule-wrap">
         <table>
           <caption>Schedule A-2 · The record<small>GitHub search, <!--g:asof-->29 Dec 2026<!--/g:asof-->, excluding my own and collaborators' repositories · <a href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Amerged%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests">merged</a> · <a href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Aopen%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests">open</a> · <a href="https://github.com/search?q=author%3Adavidcelekli%20type%3Apr%20is%3Aclosed%20is%3Aunmerged%20-user%3Adavidcelekli%20-user%3Arudycelekli%20-repo%3Aespocrm/cla&amp;type=pullrequests">closed</a></small></caption>
@@ -335,13 +340,15 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
       <p class="signoff"><span><!--g:modes-->14<!--/g:modes--> failure modes</span><span>Fixes merged in <!--g:judge_projects-->20<!--/g:judge_projects--> evaluation and AI projects</span></p>
       <div class="prose">
         <p class="lede">Evaluation tools ask a model to grade another model's work, then turn the grades into a score people ship on. Across <!--g:ai_prs-->173<!--/g:ai_prs--> merged fixes, the same mistakes kept coming back. The judge didn't answer, or answered something unreadable, and the tool recorded a number anyway.</p>
-        <p>The fixes are in evaluation and agent code from Google DeepMind, NVIDIA, Hugging Face, AWS Labs and Google Cloud, and in frameworks such as Opik, OpenJudge and Oumi.</p>
-        <p>This schedule groups them by where in the pipeline they happen. Each row links to the merged fixes, and, where the same mode turned up again, to the pull request still under review. Open ones aren't counted anywhere.</p>
       </div>
 
             <p class="keyfig"><span class="kf-n"><!--g:modes-->14<!--/g:modes--></span><span class="kf-t">ways a wrong AI judge became a believable score, each with a merged fix</span></p>
       <details class="more">
-        <summary>Read workpaper B in full: every failure mode, with the merged fixes</summary>
+        <summary>Every failure mode, with the merged fixes</summary>
+      <div class="prose">
+        <p>The fixes are in evaluation and agent code from Google DeepMind, NVIDIA, Hugging Face, AWS Labs and Google Cloud, and in frameworks such as Opik, OpenJudge and Oumi.</p>
+        <p>This schedule groups them by where in the pipeline they happen. Each row links to the merged fixes, and, where the same mode turned up again, to the pull request still under review. Open ones aren't counted anywhere.</p>
+      </div>
       <div class="filters" data-filter-for="taxonomy" data-status="tax-status" role="group" aria-label="Filter by pipeline stage" hidden><!--g:b1_filters-->
         <button type="button" data-stage="all" aria-pressed="true">All<span class="c">14</span></button>
         <button type="button" data-stage="call" aria-pressed="false">Calling the judge<span class="c">2</span></button>
@@ -397,7 +404,7 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
 
             <p class="keyfig"><span class="kf-n">9 of 159</span><span class="kf-t">claims wrong in an independent fact-check, all corrected; every claim carries a footnote to a source note</span></p>
       <details class="more">
-        <summary>Read workpaper C in full: design decisions, sources, machine-readable definitions</summary>
+        <summary>Design decisions and sources</summary>
       <h3>Design decisions, and why</h3>
       <dl class="decisions">
         <div><dt>Every link is written on one page only</dt><dd>The reverse link is computed. <strong>Why:</strong> two hand-kept copies of a link drift apart, and an agent following the stale one goes the wrong way.</dd></div>
@@ -408,9 +415,7 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
       </dl>
 
       <h3>Where the claims come from</h3>
-      <div class="prose">
-        <p>Every claim has a footnote to a source note: one page per outside source, with its address, publication date, read date, licence, an evidence label and a section on its limits and bias. Research order is standards, filings, research and dated surveys first. A claim that rests only on a vendor or on my own experience has to say so in the text.</p>
-      </div>
+      <p class="prose">Every claim has a footnote to a source note: one page per outside source with its date, licence, evidence label and limits. A claim resting only on a vendor says so.</p>
       <div class="schedule-wrap">
         <table>
           <caption>Schedule C-1 · The 761 source notes by evidence label<small>Counted from the note headers in <a href="https://github.com/davidcelekli/davidc-revops/tree/main/skills/revops-complete-audit/references/wiki/sources">wiki/sources</a></small></caption>
@@ -432,14 +437,6 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
         <p>An independent fact-check of 159 claims found 9 errors, 5.7%, all corrected <a class="tml" href="https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/log.md" aria-label="Source: wiki log"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a>. The same pass cut unsourced footnotes from 33% to about 7%. An AI-written benchmark page was rejected outright.</p>
       </div>
 
-      <h3>Definitions a machine can hold you to</h3>
-      <div class="prose">
-        <p>Each of the 115 metric pages carries a stable ID such as <code>revops.renewal-expansion.net_revenue_retention</code>, the other names it goes by (each name belongs to one metric only), a 240-character hint with the rule agents most often get wrong, and a specification in a closed vocabulary: unit, aggregation, window, cohort, grain, direction, what's excluded. The build writes them to <a href="https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/metrics.json">metrics.json</a>, and the skills' tests read that file, so changing either the wiki or the code alone fails a test.</p>
-      </div>
-      <div class="note found">
-        <h4><svg class="tm tm-fail" aria-hidden="true"><use href="#t-fail"/></svg> Why that mattered</h4>
-        <p>Once the definitions were machine-readable, an audit of the 83 there were then against the code found that 19 skills computed something different from the wiki and one metric wasn't computed at all. All 20 were fixed, each with a test that failed on the old code. The renewals headline moved from one quarter's net revenue retention, 96.2%, to the trailing twelve months the wiki defines, 86.1% <a class="tml" href="https://github.com/davidcelekli/davidc-revops/pull/26" aria-label="Source: davidc-revops pull request 26"><svg class="tm tm-traced" aria-hidden="true"><use href="#t-traced"/></svg></a>.</p>
-      </div>
       <div class="prose">
         <p><svg class="tm tm-pending" aria-label="Not yet checked" role="img"><use href="#t-pending"/></svg> <strong>Review status, stated plainly.</strong> The pages were written with AI agents from the source notes, to the structure and rules above. Lint, the fact-check and the evals in workpaper E check them. Under the wiki's own rule, no page is yet marked as verified by a person. That's the next step.</p>
         <p>Ideas credited, no text or code copied: Open Knowledge Format, Interpretable Context Methodology, Karpathy's LLM wiki pattern, OpenKB, Cube and Unity Catalog. The full rules are in <a href="https://github.com/davidcelekli/davidc-revops/blob/main/skills/revops-complete-audit/references/wiki/SCHEMA.md">SCHEMA.md</a>.</p>
@@ -458,12 +455,11 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
       <p class="signoff"><span>23 specialist skills and a complete audit</span><span>MIT licence</span></p>
       <div class="prose">
         <p class="lede">The first thing that goes wrong when an agent does RevOps work is confidence. It'll compute a win rate from twelve deals, read <code>1.234,50</code> as one thousand, or fill a missing column with a sensible-looking assumption. The skills are built around not doing that.</p>
-        <p>The list of skills and the install commands are on my <a href="https://github.com/davidcelekli">GitHub profile</a>. Here's what each one is made of and the rules they share.</p>
       </div>
 
             <p class="keyfig"><span class="kf-n">19 + 1</span><span class="kf-t">skills that computed something different from the wiki, and one metric not computed: all 20 fixed, each with a failing test first</span></p>
       <details class="more">
-        <summary>Read workpaper D in full: what a skill is, the shared rules, the tests</summary>
+        <summary>What a skill is, the shared rules, the tests</summary>
       <h3>What a skill is</h3>
       <div class="prose">
         <p>A folder with instructions an agent reads (<code>SKILL.md</code>), deterministic scripts that do the arithmetic (Python standard library, or TypeScript on Node with no installs), header-only CSV templates and a references folder with the method and its sources. The agent decides what to run. The scripts do the counting, because a model shouldn't be the thing adding up the pipeline. Each <code>SKILL.md</code> ends with a "Grounded in" list of the wiki pages it relies on.</p>
@@ -479,17 +475,6 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
         <div><dt>Your names, same numbers</dt><dd>A prep run learns your own field, stage and segment names. Tests prove renaming changes the words and never the numbers.</dd></div>
         <div><dt>Hidden instructions get flagged</dt><dd>Text in an export that addresses an AI is reported, even when split up with zero-width characters.</dd></div>
       </dl>
-
-      <h3>How the complete audit writes a plan</h3>
-      <div class="prose">
-        <p>The audit draws its questions, failure modes, fixes, metrics and owners from the wiki. It runs the specialist skills on whatever exports exist as evidence and interviews only for what the data can't settle. Its plan-writing rules came out of the eval rounds in workpaper E:</p>
-        <ul>
-          <li>Sort every interview note into "problem" or "working" before reading anything else.</li>
-          <li>One problem per note, and the first fix picked by severity, never by how quick or cheap it is.</li>
-          <li>Exactly one owner with the authority to act. "Leadership", "the team" and "TBD" aren't owners.</li>
-          <li>Figures come only from the client's notes and data, never quoted in from outside as fact.</li>
-        </ul>
-      </div>
 
       <div class="schedule-wrap">
         <table>
@@ -527,12 +512,11 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
       <p class="signoff"><span>Four layers</span><span>Every round published</span></p>
       <div class="prose">
         <p class="lede">A test you keep fixing until it passes proves very little on its own. So each layer asks a different question, the scores I tuned against are kept apart from the ones I didn't, and the misses stay in the write-ups.</p>
-        <p>The latest result and its headline table are on my <a href="https://github.com/davidcelekli">GitHub profile</a>. This workpaper is the design and the history.</p>
       </div>
 
             <p class="keyfig"><span class="kf-n">575 vs 258–274</span><span class="kf-t">of 588 rubric checks, with and without the skills, in round 4; on the held-out rerun with a stronger model the gain fell to 10.5 checks</span></p>
       <details class="more">
-        <summary>Read workpaper E in full: the four layers, every round, the methods, what's open</summary>
+        <summary>Every round, the two misses, and the methods borrowed from model evaluation</summary>
       <div class="schedule-wrap">
         <table>
           <caption>Schedule E-1 · Four layers, four questions</caption>
@@ -545,14 +529,6 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
           </tbody>
         </table>
       </div>
-
-      <h3>How the A/B test is built</h3>
-      <dl class="decisions">
-        <div><dt>Scenarios frozen before any plan</dt><dd>Each simulated company gets a stage, a profile and three to nine interview notes, some describing planted problems and some healthy. Their hashes are frozen before a single plan is written.</dd></div>
-        <div><dt>Two arms, one difference</dt><dd>Same brief, model, effort and web search. The baseline runs in an empty folder with no settings, memory or skills. The skills arm adds one sentence pointing it at the skills, because a pilot without that sentence never opened them.</dd></div>
-        <div><dt>Six yes/no checks</dt><dd>Diagnosis, priority, ownership, verification, uncertainty and business fit, plus a preference. Keys list the planted problems, and owners and proof metrics from the wiki count as one acceptable answer among several.</dd></div>
-        <div><dt>Blind, then swapped</dt><dd>A and B are assigned by hash, with paths and skill names scrubbed. From round 2 every pair is graded twice with the order swapped, and the judge's agreement with itself is measured with <a href="https://www.gradiahq.com">Gradia</a>'s calibration statistics.</dd></div>
-      </dl>
 
       <div class="schedule-wrap">
         <table>
@@ -569,11 +545,6 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
           </tbody>
         </table>
       </div>
-      <p class="prose">On the held-out 50, a stronger model shrinks the gain. Claude Opus 5.6 without the skills scores close to GPT-6.2 Sol with them, and the skills now add 10.5 checks, not 62 (95% CI 5.5 to 16.5 from 20,000 bootstrap resamples of the 50 scenarios in the published verdicts; 13 better, 1 worse). All of the gain is in naming one accountable owner and putting first what blocks the decision. A new keyed check of 200 company-specific expectations came out level (181 against 179.5), so the skills don't yet make reports fit the company better. Three public RevOps skill packs, tested the same way and anonymised, gained +5, +3.5 and −2 checks, none of them more than the judge's noise. Head to head, the reports with these skills scored higher than all three, by a margin clear of the noise against two. <a href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/skills-ab/heldout-opus/README.md">Held-out rerun</a>, with the plan committed before any report.</p>
-      <p class="prose">Written advice is the easier half. On six longer hands-on jobs scored by code, such as running a simulated company for a year, no skills averaged 0.702, these skills 0.707 and the strongest of the three public packs 0.694: no measurable difference. The written test also favours these skills, because they had been tuned on the same six checks using other scenarios. <a href="https://davidcelekli.com/benchmark">The benchmark page</a> has both tests side by side, with the method and limits.</p>
-
-      <p class="prose">The rows aren't a trend line. The scenario sets, keys and regradings differ between them, and the same unchanged baseline plans scored 351, 312 and then 275 as they were regraded alongside each new round (the first run, round 1 after fixes, and round 2). That drift is why each row compares two arms graded together, and nothing across rows.</p>
-
       <div class="note found">
         <h4><svg class="tm tm-fail" aria-hidden="true"><use href="#t-fail"/></svg> Round 1: the skills made the plans overconfident</h4>
         <p>On the uncertainty check the model did better without the skills, 93 against 81. Plans written with them quoted outside benchmarks as if they were the client's facts. I read the judge's reasons, found five gaps and wrote one rule for each. I wrote the rules from half the companies by stage and tested them on the other half, which went from 252 to 275 of 300. In round 2 all 19 remaining uncertainty failures quoted an outside figure, so a rule now says figures come only from the notes. Uncertainty rose to 93 against 88. The write-up flags that rule as shaped to the judge, because a practitioner might well accept a sourced benchmark.</p>
@@ -613,12 +584,6 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
         </table>
       </div>
 
-      <h3>What's still open</h3>
-      <ul class="prose">
-        <li><svg class="tm tm-pending" aria-hidden="true"><use href="#t-pending"/></svg> Ratings by RevOps practitioners are pending for every round. Until then the same model family writes and judges.</li>
-        <li><svg class="tm tm-pending" aria-hidden="true"><use href="#t-pending"/></svg> Two checks, uncertainty and business fit, never reached the 0.60 agreement target. They're the hardest to judge and the least reliable figures in the table.</li>
-        <li><svg class="tm tm-pending" aria-hidden="true"><use href="#t-pending"/></svg> The <a href="https://github.com/davidcelekli/revops-metrics-bench-data">metrics benchmark</a> has a second calculator sharing no code and 21 hand-worked items that agree, but no person has checked the items yet, and no model has been run. It's proposed to OpenCompass in <a href="https://github.com/open-compass/opencompass/pull/2837">#2837</a>.</li>
-      </ul>
       <p class="prose">Dataset checks and judge statistics use <a href="https://www.gradiahq.com">Gradia</a>, by Rudy Celekli, which I collaborate on. It's called by path from the bench and no Gradia code is in the repository.</p>
       </details>
     </div>
@@ -626,31 +591,37 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
 </section>
 
 <!-- ================= F. ROADMAP ================= -->
+<section class="wp wrap" id="around" aria-labelledby="s-title">
+  <div class="paper">
+    <div class="margin"><span class="ref">W/P S</span><span class="meta">Systems</span><span class="meta">Private, described not linked</span></div>
+    <div class="sheet-body">
+      <h2 id="s-title">Systems around the work</h2>
+      <div class="prose">
+        <p class="lede">Three private systems keep the work honest after it ships. The data stays private; the design decisions are below.</p>
+      </div>
+      <ul class="steps steps--plain">
+        <li><strong>A learning pipeline that refuses to learn from noise.</strong><p>A daily job proposes rule changes from logged misses, but skips the day unless there were 30 people's sessions, 10 of them searches, and the same miss three times from two kinds of client. At most three pull requests a day, each behind tests and my review. Running since 28 December 2026.</p></li>
+        <li><strong>An agent team with an auditor.</strong><p>A separate auditor replays frozen engagements, grades them by script and proposes edits to the agents, each backed by the replay and approved by me.</p></li>
+        <li><strong>Site insights.</strong><p>Analytics on Cloudflare's free tier that tells apart people, AI assistants fetching a page for someone, training crawlers and MCP tool calls. A site built for agents needs to know which agents came and what they asked for.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
 <section class="wp wrap" id="roadmap" aria-labelledby="f-title">
   <div class="paper">
-    <div class="margin"><span class="ref">W/P F</span><span class="meta">Roadmap</span><span class="meta">Local pilot</span></div>
+    <div class="margin"><span class="ref">W/P F</span><span class="meta">Open problems</span><span class="meta">Private task suite</span></div>
     <div class="sheet-body">
-      <h2 id="f-title">Next: Harbor tasks in RevBench-style environments</h2>
+      <h2 id="f-title">Open problems: environments that need judgement</h2>
       <div class="future">
-        <span class="stamp">Local pilot · saturated by current models</span>
+        <span class="stamp">Written rules saturated · hidden economics show headroom</span>
         <div class="prose">
           <p class="lede">Today's A/B test grades a written plan. The next step grades work: an agent dropped into a company's CRM, billing and contract exports with a real task, a deadline and messages arriving mid-task, checked by code wherever code can check it.</p>
           </div>
         <p class="keyfig"><span class="kf-n">1.0</span><span class="kf-t">scored by current models with no skills on fully specified tasks, so these tasks can't show what skills add</span></p>
+        <div class="prose"><p><strong>Where the headroom is.</strong> Tasks whose answers follow from written rules saturate however long they run. Tasks with hidden, shifting economics, scored on the value an agent creates, and casework where the pattern is never written down and questions are scarce, leave clear room and separate smaller models from larger ones. That is where the next suite is being built, privately until a set is hard enough to publish its design.</p></div>
         <details class="more">
-          <summary>Read workpaper F in full: where it stands, what the runs showed, the plan</summary>
-          <div class="prose">
-          <p><strong>Where it stands.</strong> Twelve tasks are written in Harbor's format. Six are long-horizon, one per revenue stage: three chained phases each, and a dated inbox where later notes override earlier ones. Every task is scored by code only. Each reference solution scores 1, and across all fourteen tasks 4,614 deliberately wrong answers each fail exactly the check they should.</p>
-          <p><strong>What the first runs showed.</strong> The tasks are too easy to measure skills. Run locally without containers, and with no skills at all, Claude Sonnet 5.6 and Haiku 5.5 scored 1.0 on all six long-horizon tasks, and Opus 5.6 on the one it tried. The written policy settles every rule, so careful reading and arithmetic are enough. The skills arm scored the same, so they cost nothing in accuracy, but these tasks can't show a gain.</p>
-          <p><strong>Then a harder set.</strong> Two variants give goals instead of formulas, keys tied to published definitions (accepting each where sources differ), traps nobody points to (European amounts, Excel dates, a renamed column, unconverted currencies, duplicates, a reversal buried in a thread), more than 2,000 rows, and a missing input to report as not assessed. With no skills, Opus 5.6 scored 1.0 on both, and Sonnet 5.6 and Haiku 5.5 on the one they tried. One key was changed after the runs: all ten held a duplicate deal at zero instead of leaving it out, which is defensible, so that row is now accepted.</p>
-          <p><strong>What that means.</strong> When the files settle every answer, current models get there with or without skills, and the skills only add a little cost. That fits the written-plan test in workpaper E, where all of the skills' gain was in judgement: naming one owner and putting first what blocks the decision. These tasks stay as checks that the skills never make an agent worse on fully specified work.</p>
-          <p>Two public projects show how. <a href="https://github.com/snorkel-ai/RevBench">RevBench</a> builds sales and RevOps tasks as sealed environments: a folder of exports, memos and threads, often a live open-source CRM, and messages injected while the agent works. <a href="https://github.com/harbor-framework/harbor">Harbor</a> runs tasks like these at scale. Each task is an instruction, an environment, a reference solution and a test script that writes a reward. Harbor can also install a repository's skills folder into the agent, and records which version of each skill it used.</p>
-        </div>
-        <ol class="phases">
-          <li><span class="ph">Phase 1</span><h3 class="h4">Environments</h3><p>Simulated companies written from scratch on RevBench's pattern, seeded from the simulated companies already in the bench and from the 115 metric definitions. They cover every stage the skills span, from ideal-customer scoring to renewals, where RevBench mostly covers deal execution.</p></li>
-          <li><span class="ph">Phase 2</span><h3 class="h4">Harbor tasks</h3><p>Each task's test script computes the expected figures (coverage, net retention, aged receivables, forecast) from the seeded data and writes a labelled reward. A model judge grades only the prose, and its failures are recorded as invalid, never as zero.</p></li>
-          <li><span class="ph">Phase 3</span><h3 class="h4">With and without</h3><p>The same dataset run three ways: no skills, with the skills, and with the skills plus the wiki bundled as files, since the sandboxes have no network. Same agent, model and attempts per task in every arm.</p></li>
-        </ol>
+          <summary>Guardrails and open questions</summary>
         <h3>Guardrails taken from workpaper B</h3>
         <ul class="prose">
           <li>Failed trials are left out of the score and counted separately.</li>
@@ -659,15 +630,11 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
           <li>A noise bar set before the run, and paired tests.</li>
           <li>The reference solution must score 1.0 and a deliberately broken run must score 0, before any agent is graded.</li>
         </ul>
-        <h3>Private work, described not linked</h3>
-        <ul class="prose">
-          <li><strong>Held-out evaluation set.</strong> The scenarios, keys and reports behind the held-out result are held back so no model or skill author can tune against them, and for practitioner review. The plan, scripts, key hashes and every verdict are public.</li>
-          <li><strong>Learning pipeline.</strong> A daily job reads what went wrong in logged runs, distils it into proposed rule changes and opens each as a pull request held behind tests and review. Running since 28 December 2026.</li>
-          <li><strong>The task environments above.</strong> Built privately until a set is hard enough to separate the arms; the design and the guardrails are public here.</li>
-          <li><strong>Site insights.</strong> Analytics that separates people, AI assistants fetching a page for someone, training crawlers and MCP tool calls, described under <a href="#tools">L</a>.</li>
-        </ul>
         <h3>Open questions</h3>
         <ul class="prose">
+          <li>Ratings by RevOps practitioners are pending for every eval round. Until then one model family writes and judges.</li>
+          <li>Two judged checks, uncertainty and business fit, never reached the 0.60 agreement target; they are the least reliable figures on this page.</li>
+          <li>The <a href="https://github.com/davidcelekli/revops-metrics-bench-data">metrics benchmark</a> has its answers cross-checked but no model run yet.</li>
           <li>RevBench has no licence, and its README asks that solutions and rubrics not be published. This plan copies its structure only: no tasks, rubrics, names or files.</li>
           <li>Harbor's documents differ on whether a missing reward counts as zero or is left out of the mean. That needs settling before any result is published.</li>
           <li>Whether the CRM in each environment can be built cleanly from the upstream open-source project without touching RevBench's files.</li>
@@ -711,7 +678,7 @@ claude mcp add --transport http davidcelekli-profile https://davidcelekli.com/mc
 </footer>
 
 <nav class="dock" aria-label="Jump to">
-  <a href="#tools">Tools</a><a href="#method">Method</a><a href="#evals">Evals</a><a class="dock-book" href="https://cal.com/david-m-celekli-tzxl2e/30min" rel="noopener" target="_blank" data-cta>Book a call</a>
+  <a href="#protocol">Protocol</a><a href="#experiments">Experiments</a><a href="#evals">Evals</a><a class="dock-book" href="https://cal.com/david-m-celekli-tzxl2e/30min" rel="noopener" target="_blank" data-cta>Book a call</a>
 </nav>
 <script src="assets/site.js" defer></script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "ef7cf49f17154157b79e963a1e3fbb46"}'></script><!-- End Cloudflare Web Analytics -->
