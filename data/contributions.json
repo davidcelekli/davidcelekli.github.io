@@ -2237,6 +2237,10 @@
   "Hitheshkaranth/OpenTerminalUI#20": {
    "theme": "Q",
    "kind": "fix"
+  },
+  "Hitheshkaranth/OpenTerminalUI#21": {
+   "theme": "Q",
+   "kind": "fix"
   }
  },
  "stages": [
