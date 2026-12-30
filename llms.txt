@@ -1,6 +1,6 @@
 # David M. Celekli: workpapers
 
-> The method behind David M. Celekli's upstream open-source fixes, RevOps wiki, agent skills and evals, and the live tools built on them. AI-native revenue operations: agents, evals and the systems underneath revenue; more than 14 years in revenue operations. Figures as of 29 December 2026.
+> The method behind David M. Celekli's upstream open-source fixes, RevOps wiki, agent skills and evals, and the live tools built on them. AI-native revenue operations: 14+ years building the systems underneath revenue, now run by AI agents and checked with evals. Figures as of 29 December 2026.
 
 Career and results: https://davidcelekli.com
 Every merged upstream fix, one line each: https://github.com/davidcelekli/davidcelekli/blob/main/CONTRIBUTIONS.md
