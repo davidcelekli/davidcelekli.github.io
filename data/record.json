@@ -603,6 +603,7 @@
   {"pr": "zhayujie/CowAgent#4872", "created": "2026-12-31T07:01:46Z", "merged": "2026-12-31T08:11:49Z", "checks": ["ai_disclosed"]},
   {"pr": "zhayujie/CowAgent#4879", "created": "2026-12-31T07:42:57Z", "merged": "2026-12-31T08:11:06Z", "checks": ["ai_disclosed"]},
   {"pr": "zhukunpenglinyutong/jetbrains-cc-gui#2245", "created": "2026-12-29T22:59:25Z", "merged": "2026-12-30T02:32:06Z", "checks": ["ai_disclosed"]},
+  {"pr": "zioder/TaskbarQuota#191", "created": "2026-12-30T03:03:45Z", "merged": "2026-12-31T20:38:59Z", "checks": ["ai_disclosed"]},
   {"pr": "ZUGFeRD/mustangproject#1386", "created": "2026-12-16T06:00:42Z", "merged": "2026-12-16T13:21:28Z", "checks": ["fails_first", "ai_disclosed"]},
   {"pr": "ZUGFeRD/mustangproject#1387", "created": "2026-12-18T01:45:49Z", "merged": "2026-12-21T16:28:46Z", "checks": ["fails_first", "ai_disclosed"]},
   {"pr": "zugpferd-dev/zugpferd#70", "created": "2026-12-26T11:07:02Z", "merged": "2026-12-27T16:23:38Z", "checks": ["fails_first", "ai_disclosed"]},
@@ -908,8 +909,7 @@
   {"pr": "woocommerce/woocommerce#72623", "created": "2026-12-23T22:42:16Z"},
   {"pr": "wshobson/agents#964", "created": "2026-12-24T17:29:28Z"},
   {"pr": "wshobson/agents#973", "created": "2026-12-27T07:40:01Z"},
-  {"pr": "xiufengsun/TokenTracker#1417", "created": "2026-12-31T19:23:06Z"},
-  {"pr": "zioder/TaskbarQuota#191", "created": "2026-12-30T03:03:45Z"}
+  {"pr": "xiufengsun/TokenTracker#1417", "created": "2026-12-31T19:23:06Z"}
  ],
  "closed": [
   {"pr": "akaunting/akaunting#3467", "created": "2026-12-11T06:32:28Z", "closed": "2026-12-16T13:26:18Z"},
