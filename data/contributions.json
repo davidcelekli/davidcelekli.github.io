@@ -2529,6 +2529,10 @@
   "wealthfolio/wealthfolio#3186": {
    "theme": "D",
    "kind": "fix"
+  },
+  "thedotmack/claude-mem#8757": {
+   "theme": "M",
+   "kind": "fix"
   }
  },
  "stages": [
