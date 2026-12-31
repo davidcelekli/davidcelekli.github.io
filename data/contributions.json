@@ -2385,6 +2385,22 @@
   "Mintplex-Labs/anything-llm#8082": {
    "theme": "X",
    "kind": "fix"
+  },
+  "zencart/zencart#8230": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "Tencent/teamai-cli#2715": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "langchain-ai/langchain-azure#1538": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "Mintplex-Labs/anything-llm#8084": {
+   "theme": "X",
+   "kind": "fix"
   }
  },
  "stages": [
