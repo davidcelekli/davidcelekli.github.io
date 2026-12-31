@@ -2465,6 +2465,26 @@
   "ruvnet/ruflo#5570": {
    "theme": "M",
    "kind": "fix"
+  },
+  "bagisto/bagisto#11752": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "MemTensor/OmniMemEval#55": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "zhayujie/CowAgent#4872": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "zhayujie/CowAgent#4879": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "ruvnet/ruflo#5569": {
+   "theme": "M",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -2560,7 +2580,8 @@
     "Ade-Adeleke/judge-checker#88",
     "MigoXLab/dingo#587",
     "Ade-Adeleke/judge-checker#90",
-    "algorithmicsuperintelligence/optillm#380"
+    "algorithmicsuperintelligence/optillm#380",
+    "MemTensor/OmniMemEval#55"
    ],
    "open": [
     "Agenta-AI/agenta#9011"
