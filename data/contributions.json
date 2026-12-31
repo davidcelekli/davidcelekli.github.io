@@ -2445,6 +2445,26 @@
   "thedotmack/claude-mem#8621": {
    "theme": "M",
    "kind": "fix"
+  },
+  "NVIDIA/SkillEvaluator#1232": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "thedotmack/claude-mem#8629": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "thedotmack/claude-mem#8630": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "dokimos-dev/dokimos#342": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "ruvnet/ruflo#5570": {
+   "theme": "M",
+   "kind": "fix"
   }
  },
  "stages": [
