@@ -2485,6 +2485,50 @@
   "ruvnet/ruflo#5569": {
    "theme": "M",
    "kind": "fix"
+  },
+  "plausible/analytics#6998": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "opensourcepos/opensourcepos#4942": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "Mintplex-Labs/anything-llm#7926": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "idurar/idurar-erp-crm#1564": {
+   "theme": "R",
+   "kind": "fix"
+  },
+  "awslabs/stickler#909": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "splitrb/split#783": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "microsoft/conductor#780": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "cheaper-inference/OmniRoute#25155": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "l0ng-ai/openidea#15783": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "coollabsio/jean#1050": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "wealthfolio/wealthfolio#3186": {
+   "theme": "D",
+   "kind": "fix"
   }
  },
  "stages": [
