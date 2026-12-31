@@ -2365,6 +2365,18 @@
   "elie222/rakazo#11734": {
    "theme": "J",
    "kind": "fix"
+  },
+  "Mintplex-Labs/anything-llm#7915": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "career-ops-hq/career-ops#10538": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "genspark-ai/genoffice#3526": {
+   "theme": "X",
+   "kind": "fix"
   }
  },
  "stages": [
