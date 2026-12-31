@@ -127,7 +127,7 @@
 <!-- ================= EXPERIMENTS ================= -->
 <section class="wp wrap" id="experiments" aria-labelledby="x-title">
   <div class="paper">
-    <div class="margin"><span class="ref">W/P X</span><span class="meta">Experiment log</span><span class="meta">Source: bench/ and evals/ in davidc-revops</span></div>
+    <div class="margin"><span class="ref">W/P X</span><span class="meta">Experiment log</span><span class="meta">Source: bench/ and evals/ in davidc-revops; X-9 in price-sheet-transformer</span></div>
     <div class="sheet-body">
       <h2 id="x-title">Experiment log</h2>
       <div class="prose">
@@ -154,6 +154,11 @@
           <div><dt>Result</dt><dd>With no skills, current models scored <b>1.0</b>: the tasks saturated.</dd></div>
           <div><dt>Threats</dt><dd>Run locally without containers, on a few tasks per model.</dd></div>
           <div><dt>Changed</dt><dd>The probe-first rule (step 5), and a new task design built on hidden, shifting economics.</dd></div></dl></article>
+        <article class="exp"><h3><span class="xn">X-9</span>Can a transformer price a deal exactly, with no training?</h3><dl>
+          <div><dt>Plan</dt><dd>Calculate every weight from a price list, then compare each answer with an ordinary calculator that shares no code with the model. <a href="https://github.com/davidcelekli/price-sheet-transformer">Code and interactive page</a></dd></div>
+          <div><dt>Result</dt><dd><b>0 wrong</b> in all 149,985 quotes of a sample price sheet, and 0 wrong in 186,230 order-form lines and 4,000 made-up deals.</dd></div>
+          <div><dt>Threats</dt><dd>The prices are invented, and there are too many order forms to check them all. An ordinary formula does the same job faster, so this explains attention; it isn't a pricing tool.</dd></div>
+          <div><dt>Changed</dt><dd>Every amount can be followed back through the model's attention to the prices it read, which is now the first thing the page shows.</dd></div></dl></article>
       </div>
       <details class="more">
         <summary>Four more: public skill packs, judge agreement, long tasks, messy data</summary>
@@ -654,7 +659,8 @@
       <ul>
         <li><a href="https://github.com/davidcelekli/davidc-revops">davidc-revops</a>: skills, wiki source, bench, evals</li>
         <li><a href="https://github.com/davidcelekli/revops-metrics-bench-data">revops-metrics-bench-data</a>: the 147-item benchmark</li>
-        <li><a href="https://github.com/davidcelekli/zero-thesis">zero-thesis</a>: writing outside work</li>
+        <li><a href="https://github.com/davidcelekli/price-sheet-transformer">price-sheet-transformer</a>: a tiny transformer that shows where every amount came from</li>
+        <li><a href="https://github.com/davidcelekli/zero-thesis">zero-thesis</a>: The Complete State, writing outside work, revised December 2026</li>
       </ul>
     </div>
     <div>
