@@ -2413,6 +2413,18 @@
   "langchain-ai/langchain-azure#1541": {
    "theme": "J",
    "kind": "fix"
+  },
+  "zhayujie/CowAgent#4838": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "OpenDCAI/DataFlow#658": {
+   "theme": "X",
+   "kind": "fix"
+  },
+  "algorithmicsuperintelligence/optillm#380": {
+   "theme": "J",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -2447,7 +2459,8 @@
     "MigoXLab/dingo#570",
     "davidjurgens/potato#210",
     "NVIDIA/SkillEvaluator#1179",
-    "MemTensor/OmniMemEval#51"
+    "MemTensor/OmniMemEval#51",
+    "zhayujie/CowAgent#4838"
    ],
    "open": [
     "Giskard-AI/giskard-oss#3052"
@@ -2506,7 +2519,8 @@
     "MigoXLab/dingo#585",
     "Ade-Adeleke/judge-checker#88",
     "MigoXLab/dingo#587",
-    "Ade-Adeleke/judge-checker#90"
+    "Ade-Adeleke/judge-checker#90",
+    "algorithmicsuperintelligence/optillm#380"
    ],
    "open": [
     "Agenta-AI/agenta#9011"
@@ -2668,6 +2682,8 @@
   "SeraphimSerapis/tool-eval-bench": "tool-eval-bench",
   "davidjurgens/potato": "potato",
   "Ade-Adeleke/judge-checker": "judge-checker",
-  "MemTensor/OmniMemEval": "OmniMemEval"
+  "MemTensor/OmniMemEval": "OmniMemEval",
+  "zhayujie/CowAgent": "CowAgent",
+  "algorithmicsuperintelligence/optillm": "optillm"
  }
 }
