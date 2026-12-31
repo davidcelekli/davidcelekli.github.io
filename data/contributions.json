@@ -2377,6 +2377,14 @@
   "genspark-ai/genoffice#3526": {
    "theme": "X",
    "kind": "fix"
+  },
+  "schmitech/orbit#522": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "Mintplex-Labs/anything-llm#8082": {
+   "theme": "X",
+   "kind": "fix"
   }
  },
  "stages": [
