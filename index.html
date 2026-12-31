@@ -107,18 +107,18 @@
     <div class="sheet-body">
       <h2 id="p-title">How I start a new project</h2>
       <div class="prose">
-        <p class="lede">The same nine steps, whether it's a skill, an eval, an upstream fix or a new system. Each is there because a case taught it.</p>
+        <p class="lede">The same nine steps, whether it's a skill, an eval, an upstream fix or a new system. Open a step for the case that taught it.</p>
       </div>
-      <ol class="steps">
-        <li><strong>Start from a problem someone has, with evidence.</strong><p>Not from code: a user must reach it through a real screen, with data the product really produces. 6 of my first 16 closed pull requests had no shown need.</p></li>
-        <li><strong>Reproduce it with a worked number first.</strong><p>A judge asked for 0 to 10 said 85 and the tool stored 0.84; that is shown failing on the project's main branch before any fix (<a href="#judges">B</a>).</p></li>
-        <li><strong>Fix the bar before the output exists.</strong><p>Plans, noise rules and keys are committed first; a change of plan is a dated addendum (<a href="#evals">E</a>).</p></li>
-        <li><strong>Measure the noise first.</strong><p>Rewriting and regrading alone move results by about 6 points, so a 5-point "drop" I first called a regression was noise (<a href="#experiments">X-5</a>).</p></li>
-        <li><strong>Probe with the strongest model before building more.</strong><p>Twelve tasks were written before current models scored 1.0 on them; now one task of a new type is tried first (<a href="#experiments">X-7</a>).</p></li>
-        <li><strong>When models agree against the key, check the key.</strong><p>That found a missing renewal in one of my own answer keys. Before blaming a model for a hidden rule, count how often the data shows it.</p></li>
-        <li><strong>Agents choose, scripts count.</strong><p>A model decides what to run and how to explain it; deterministic scripts compute every count, rate and interval (<a href="#method">0</a>).</p></li>
-        <li><strong>Publish the miss, with the reason.</strong><p>A round that reached 63 of 64 doesn't count because its brief described the failing cases; only the blind 58 does (<a href="#experiments">X-3</a>).</p></li>
-        <li><strong>Change only through tested, reviewed pull requests.</strong><p>Maintainers decide every upstream merge, and my own learning pipeline only proposes (<a href="#around">S</a>).</p></li>
+      <ol class="steps steps--fold">
+        <li><details><summary>Start from a problem someone has, with evidence.</summary><p>Not from code: a user must reach it through a real screen, with data the product really produces. 6 of my first 16 closed pull requests had no shown need.</p></details></li>
+        <li><details><summary>Reproduce it with a worked number first.</summary><p>A judge asked for 0 to 10 said 85 and the tool stored 0.84; that is shown failing on the project's main branch before any fix (<a href="#judges">B</a>).</p></details></li>
+        <li><details><summary>Fix the bar before the output exists.</summary><p>Plans, noise rules and keys are committed first; a change of plan is a dated addendum (<a href="#evals">E</a>).</p></details></li>
+        <li><details><summary>Measure the noise first.</summary><p>Rewriting and regrading alone move results by about 6 points, so a 5-point "drop" I first called a regression was noise (<a href="#experiments">X-5</a>).</p></details></li>
+        <li><details><summary>Probe with the strongest model before building more.</summary><p>Twelve tasks were written before current models scored 1.0 on them; now one task of a new type is tried first (<a href="#experiments">X-7</a>).</p></details></li>
+        <li><details><summary>When models agree against the key, check the key.</summary><p>That found a missing renewal in one of my own answer keys. Before blaming a model for a hidden rule, count how often the data shows it.</p></details></li>
+        <li><details><summary>Agents choose, scripts count.</summary><p>A model decides what to run and how to explain it; deterministic scripts compute every count, rate and interval (<a href="#method">0</a>).</p></details></li>
+        <li><details><summary>Publish the miss, with the reason.</summary><p>A round that reached 63 of 64 doesn't count because its brief described the failing cases; only the blind 58 does (<a href="#experiments">X-3</a>).</p></details></li>
+        <li><details><summary>Change only through tested, reviewed pull requests.</summary><p>Maintainers decide every upstream merge, and my own learning pipeline only proposes (<a href="#around">S</a>).</p></details></li>
       </ol>
     </div>
   </div>
@@ -131,60 +131,75 @@
     <div class="sheet-body">
       <h2 id="x-title">Experiment log</h2>
       <div class="prose">
-        <p class="lede">Every experiment gets the same card: the question, the plan fixed before results, what came out, what could make the conclusion wrong, and what changed because of it. The misses are cards too.</p>
+        <p class="lede">Nine experiments, each with a plan fixed before the results. Three were misses, and they stay in. Each card gives the plan, the result, what could make the conclusion wrong and what changed because of it.</p>
       </div>
+      <figure class="fig">
+        <svg class="chart" viewBox="0 0 640 168" role="img" aria-label="Gain over no skills on 50 held-out scenarios, checks of 300, with 95% intervals: these skills +10.5 (5.5 to 16.5); public pack A +5 (−0.5 to 11); pack B +3.5 (−1.5 to 8.5); pack C −2 (−8 to 4). Only these skills stay clear of zero."><line class="grid" x1="130.0" x2="130.0" y1="8" y2="144"/><text class="tick" x="130.0" y="160" text-anchor="middle">−10</text><line class="grid" x1="203.3" x2="203.3" y1="8" y2="144"/><text class="tick" x="203.3" y="160" text-anchor="middle">−5</text><line class="zero" x1="276.7" x2="276.7" y1="8" y2="144"/><text class="tick" x="276.7" y="160" text-anchor="middle">0</text><line class="grid" x1="350.0" x2="350.0" y1="8" y2="144"/><text class="tick" x="350.0" y="160" text-anchor="middle">+5</text><line class="grid" x1="423.3" x2="423.3" y1="8" y2="144"/><text class="tick" x="423.3" y="160" text-anchor="middle">+10</text><line class="grid" x1="496.7" x2="496.7" y1="8" y2="144"/><text class="tick" x="496.7" y="160" text-anchor="middle">+15</text><line class="grid" x1="570.0" x2="570.0" y1="8" y2="144"/><text class="tick" x="570.0" y="160" text-anchor="middle">+20</text><text class="cat strong" x="118" y="29.0" text-anchor="end">These skills</text><line class="ci ours" x1="357.3" x2="518.7" y1="25.0" y2="25.0"/><circle class="pt ours" cx="430.7" cy="25.0" r="6"/><text class="val strong" x="580" y="29.0">+10.5</text><text class="cat" x="118" y="63.0" text-anchor="end">Public pack A</text><line class="ci other" x1="269.3" x2="438.0" y1="59.0" y2="59.0"/><circle class="pt other" cx="350.0" cy="59.0" r="6"/><text class="val" x="580" y="63.0">+5</text><text class="cat" x="118" y="97.0" text-anchor="end">Public pack B</text><line class="ci other" x1="254.7" x2="401.3" y1="93.0" y2="93.0"/><circle class="pt other" cx="328.0" cy="93.0" r="6"/><text class="val" x="580" y="97.0">+3.5</text><text class="cat" x="118" y="131.0" text-anchor="end">Public pack C</text><line class="ci other" x1="159.3" x2="335.3" y1="127.0" y2="127.0"/><circle class="pt other" cx="247.3" cy="127.0" r="6"/><text class="val" x="580" y="131.0">−2</text></svg>
+        <figcaption>Gain over no skills on 50 held-out decision cases, checks passed of 300, with 95% intervals. Only these skills stay clear of zero (<a href="#x-1">X-1</a>, <a href="#x-2">X-2</a>).</figcaption>
+      </figure>
+      <ol class="xboard" aria-label="Every experiment and its result">
+          <li><a href="#x-1"><span class="xb-n">X-1</span><span class="xb-q">Skills on cases they were never tuned on</span><span class="chip chip--win">Helped</span><span class="xb-r">+10.5 of 300 checks</span></a></li>
+          <li><a href="#x-2"><span class="xb-n">X-2</span><span class="xb-q">Three public RevOps skill packs</span><span class="chip chip--flat">No difference</span><span class="xb-r">+5 / +3.5 / −2</span></a></li>
+          <li><a href="#x-3"><span class="xb-n">X-3</span><span class="xb-q">Grounding the skills in a sourced wiki</span><span class="chip chip--win">Helped</span><span class="xb-r">35 → 58 of 64 cases</span></a></li>
+          <li><a href="#x-4"><span class="xb-n">X-4</span><span class="xb-q">Is the AI judge consistent?</span><span class="chip chip--win">Holds</span><span class="xb-r">90.9% self-agreement</span></a></li>
+          <li><a href="#x-5"><span class="xb-n">X-5</span><span class="xb-q">How far results move on their own</span><span class="chip chip--miss">Noise found</span><span class="xb-r">About 6 points</span></a></li>
+          <li><a href="#x-6"><span class="xb-n">X-6</span><span class="xb-q">Long tasks graded by code</span><span class="chip chip--miss">No difference</span><span class="xb-r">0.702 → 0.707</span></a></li>
+          <li><a href="#x-7"><span class="xb-n">X-7</span><span class="xb-q">Tasks with written rules</span><span class="chip chip--miss">Saturated</span><span class="xb-r">Models scored 1.0</span></a></li>
+          <li><a href="#x-8"><span class="xb-n">X-8</span><span class="xb-q">Script arithmetic on messy data</span><span class="chip chip--win">Holds</span><span class="xb-r">199,755 of 199,758</span></a></li>
+          <li><a href="#x-9"><span class="xb-n">X-9</span><span class="xb-q">A transformer pricing deals, untrained</span><span class="chip chip--win">Exact</span><span class="xb-r">0 wrong of 149,985</span></a></li>
+      </ol>
+      <details class="more" id="x-cards">
+        <summary>Every experiment card: plan, result, threats, what changed</summary>
       <div class="exps">
-        <article class="exp"><h3><span class="xn">X-1</span>Do the skills improve decisions on cases they were never tuned on?</h3><dl>
+        <article class="exp" id="x-1"><h3><span class="xn">X-1</span>Do the skills improve decisions on cases they were never tuned on?</h3><dl>
           <div><dt>Plan</dt><dd>50 held-out scenarios, six checks each, two blind order-swapped judges, noise rule committed first. <a href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/skills-ab/heldout-opus/README.md">Write-up</a></dd></div>
           <div><dt>Result</dt><dd><b>+10.5 of 300 checks</b> (95% CI 5.5 to 16.5); 13 scenarios better, 1 worse (sign test p = 0.002).</dd></div>
           <div><dt>Threats</dt><dd>One model family writes and judges; four of six checks are passed by both arms everywhere; the skills were tuned on the same checks with other scenarios.</dd></div>
           <div><dt>Changed</dt><dd>All of the gain was in naming one owner and putting first what blocks the decision, which is what the wiki supplies, so the wiki became the place to improve.</dd></div></dl></article>
-        <article class="exp"><h3><span class="xn">X-3</span>Does grounding skills in a sourced wiki make them more accurate?</h3><dl>
+        <article class="exp" id="x-2"><h3><span class="xn">X-2</span>Do public RevOps skill packs do the same?</h3><dl>
+          <div><dt>Plan</dt><dd>The same 50 cases, three public packs, anonymised before judging. <a href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/skills-ab/heldout-opus/README.md#against-three-public-revops-skill-packs">Write-up</a></dd></div>
+          <div><dt>Result</dt><dd>+5, +3.5 and −2 checks, with 95% CIs of −0.5 to 11, −1.5 to 8.5 and −8 to 4: none distinguishable from no skills.</dd></div>
+          <div><dt>Threats</dt><dd>Home advantage: the rubric's checks are the ones my skills were built for, so the comparison isn't neutral.</dd></div>
+          <div><dt>Changed</dt><dd>Next: a rubric written without these skills in view, so the comparison is fair to the other packs.</dd></div></dl></article>
+        <article class="exp" id="x-3"><h3><span class="xn">X-3</span>Does grounding skills in a sourced wiki make them more accurate?</h3><dl>
           <div><dt>Plan</dt><dd>64 held-out cases with keys taken from the wiki; one round of fixes made from the wiki and a gap report, without seeing the cases.</dd></div>
           <div><dt>Result</dt><dd><b>35 → 58 of 64</b> (55% → 91%; Wilson 95% intervals 43–66% and 81–96%).</dd></div>
           <div><dt>Threats</dt><dd>The keys come from the same wiki the fixes used. A second round reached 63, but its brief described the failing cases, so it doesn't count.</dd></div>
           <div><dt>Changed</dt><dd>Only blind rounds are reported as results; a round that saw failures is labelled as tuning.</dd></div></dl></article>
-        <article class="exp exp--miss"><h3><span class="xn">X-5</span>How much do results move on their own?</h3><dl>
+        <article class="exp" id="x-4"><h3><span class="xn">X-4</span>Is the AI judge consistent enough to trust?</h3><dl>
+          <div><dt>Plan</dt><dd>Every verdict regraded in swapped order; agreement reported per check, with statistics from <a href="https://www.gradiahq.com">Gradia</a>.</dd></div>
+          <div><dt>Result</dt><dd>Agrees with itself on <b>90.9%</b> of checks (κ 0.78); 5 of 600 verdicts changed on the held-out rerun.</dd></div>
+          <div><dt>Threats</dt><dd>Two checks never reached κ 0.60. They are reported as the weakest figures instead of being dropped.</dd></div>
+          <div><dt>Changed</dt><dd>Practitioner ratings are the next check; until then one model family writes and judges, and that is stated beside every result.</dd></div></dl></article>
+        <article class="exp exp--miss" id="x-5"><h3><span class="xn">X-5</span>How much do results move on their own?</h3><dl>
           <div><dt>Plan</dt><dd>The same skills written twice per scenario, and identical reports regraded, before reading any gap.</dd></div>
           <div><dt>Result</dt><dd>About <b>6 of 200</b> checks between two writings, and up to <b>6 of 300</b> from regrading alone.</dd></div>
           <div><dt>Threats</dt><dd>One writing per scenario is still the default, so small gaps stay unresolved unless more writings are run.</dd></div>
           <div><dt>Changed</dt><dd>A 5-point drop first read as a regression was reclassified as noise. Gaps under about 6 are now level.</dd></div></dl></article>
-        <article class="exp exp--miss"><h3><span class="xn">X-7</span>Can Harbor-format tasks with written rules show what skills add?</h3><dl>
+        <article class="exp exp--miss" id="x-6"><h3><span class="xn">X-6</span>Do the skills help on long tasks graded by code?</h3><dl>
+          <div><dt>Plan</dt><dd>Hands-on tasks with code-checked answers, three arms: no skills, my skills, the strongest public pack. <a href="https://davidcelekli.com/benchmark">Benchmark</a></dd></div>
+          <div><dt>Result</dt><dd><b>No measurable difference</b>: 0.702 without skills, 0.707 with them, 0.694 for the public pack.</dd></div>
+          <div><dt>Threats</dt><dd>When the files settle every answer, careful reading is enough; these tasks may not need judgement at all.</dd></div>
+          <div><dt>Changed</dt><dd>The next environments hide the rules that matter (<a href="#roadmap">F</a>).</dd></div></dl></article>
+        <article class="exp exp--miss" id="x-7"><h3><span class="xn">X-7</span>Can Harbor-format tasks with written rules show what skills add?</h3><dl>
           <div><dt>Plan</dt><dd>Twelve tasks scored by code only; each reference solution must score 1 and 4,614 deliberately wrong answers must each fail the right check.</dd></div>
           <div><dt>Result</dt><dd>With no skills, current models scored <b>1.0</b>: the tasks saturated.</dd></div>
           <div><dt>Threats</dt><dd>Run locally without containers, on a few tasks per model.</dd></div>
           <div><dt>Changed</dt><dd>The probe-first rule (step 5), and a new task design built on hidden, shifting economics.</dd></div></dl></article>
-        <article class="exp"><h3><span class="xn">X-9</span>Can a transformer price a deal exactly, with no training?</h3><dl>
+        <article class="exp" id="x-8"><h3><span class="xn">X-8</span>Do the skills' scripts get the arithmetic right on messy data?</h3><dl>
+          <div><dt>Plan</dt><dd>100 simulated companies with messy exports and planted decoys. <a href="https://github.com/davidcelekli/davidc-revops/tree/main/bench">Bench</a></dd></div>
+          <div><dt>Result</dt><dd><b>199,755 of 199,758</b> checks; 0 of 41,191 decoys flagged.</dd></div>
+          <div><dt>Threats</dt><dd>The companies are simulated, and the skills were built alongside them; 25 were kept aside and scored blind (98.3–99.6%).</dd></div>
+          <div><dt>Changed</dt><dd>The arithmetic is settled, so the open question moved to judgement (X-1, X-6).</dd></div></dl></article>
+        <article class="exp" id="x-9"><h3><span class="xn">X-9</span>Can a transformer price a deal exactly, with no training?</h3><dl>
           <div><dt>Plan</dt><dd>Calculate every weight from a price list, then compare each answer with an ordinary calculator that shares no code with the model. <a href="https://davidcelekli.github.io/price-sheet-transformer/">Try it in your browser</a> or <a href="https://github.com/davidcelekli/price-sheet-transformer">read the code</a></dd></div>
           <div><dt>Result</dt><dd><b>0 wrong</b> in all 149,985 quotes of a sample price sheet, and 0 wrong in 185,771 order-form lines and 4,000 made-up deals.</dd></div>
           <div><dt>Threats</dt><dd>The prices are invented, and there are too many order forms to check them all. An ordinary formula does the same job faster, so this explains attention; it isn't a pricing tool.</dd></div>
           <div><dt>Changed</dt><dd>The page now opens on a short film that follows one order through the model. On the order form, every amount can be followed back through the model's attention to the prices it read.</dd></div></dl></article>
       </div>
-      <details class="more">
-        <summary>Four more: public skill packs, judge agreement, long tasks, messy data</summary>
-      <div class="exps">
-        <article class="exp"><h3><span class="xn">X-2</span>Do public RevOps skill packs do the same?</h3><dl>
-          <div><dt>Plan</dt><dd>The same 50 cases, three public packs, anonymised before judging. <a href="https://github.com/davidcelekli/davidc-revops/blob/main/bench/skills-ab/heldout-opus/README.md#against-three-public-revops-skill-packs">Write-up</a></dd></div>
-          <div><dt>Result</dt><dd>+5, +3.5 and −2 checks, with 95% CIs of −0.5 to 11, −1.5 to 8.5 and −8 to 4: none distinguishable from no skills.</dd></div>
-          <div><dt>Threats</dt><dd>Home advantage: the rubric's checks are the ones my skills were built for, so the comparison isn't neutral.</dd></div>
-          <div><dt>Changed</dt><dd>Next: a rubric written without these skills in view, so the comparison is fair to the other packs.</dd></div></dl></article>
-        <article class="exp"><h3><span class="xn">X-4</span>Is the AI judge consistent enough to trust?</h3><dl>
-          <div><dt>Plan</dt><dd>Every verdict regraded in swapped order; agreement reported per check, with statistics from <a href="https://www.gradiahq.com">Gradia</a>.</dd></div>
-          <div><dt>Result</dt><dd>Agrees with itself on <b>90.9%</b> of checks (κ 0.78); 5 of 600 verdicts changed on the held-out rerun.</dd></div>
-          <div><dt>Threats</dt><dd>Two checks never reached κ 0.60. They are reported as the weakest figures instead of being dropped.</dd></div>
-          <div><dt>Changed</dt><dd>Practitioner ratings are the next check; until then one model family writes and judges, and that is stated beside every result.</dd></div></dl></article>
-        <article class="exp exp--miss"><h3><span class="xn">X-6</span>Do the skills help on long tasks graded by code?</h3><dl>
-          <div><dt>Plan</dt><dd>Hands-on tasks with code-checked answers, three arms: no skills, my skills, the strongest public pack. <a href="https://davidcelekli.com/benchmark">Benchmark</a></dd></div>
-          <div><dt>Result</dt><dd><b>No measurable difference</b>: 0.702 without skills, 0.707 with them, 0.694 for the public pack.</dd></div>
-          <div><dt>Threats</dt><dd>When the files settle every answer, careful reading is enough; these tasks may not need judgement at all.</dd></div>
-          <div><dt>Changed</dt><dd>The next environments hide the rules that matter (<a href="#roadmap">F</a>).</dd></div></dl></article>
-        <article class="exp"><h3><span class="xn">X-8</span>Do the skills' scripts get the arithmetic right on messy data?</h3><dl>
-          <div><dt>Plan</dt><dd>100 simulated companies with messy exports and planted decoys. <a href="https://github.com/davidcelekli/davidc-revops/tree/main/bench">Bench</a></dd></div>
-          <div><dt>Result</dt><dd><b>199,755 of 199,758</b> checks; 0 of 41,191 decoys flagged.</dd></div>
-          <div><dt>Threats</dt><dd>The companies are simulated, and the skills were built alongside them; 25 were kept aside and scored blind (98.3–99.6%).</dd></div>
-          <div><dt>Changed</dt><dd>The arithmetic is settled, so the open question moved to judgement (X-1, X-6).</dd></div></dl></article>
-      </div>
       </details>
+      <details class="more">
+        <summary>What the merged and closed pull requests taught</summary>
       <h3>What the merged pull requests taught</h3>
       <div class="prose">
         <ul>
@@ -197,10 +212,10 @@
       <h3>What the closed pull requests taught</h3>
       <div class="prose">
         <p>Of my first 16 upstream pull requests closed without merging, 3 had their change taken by the maintainers another way, 6 were overtaken by the maintainers' own change, 6 had no shown need and 1 was wrong about a vendor's field names. The avoidable ones started from code instead of a user's problem. They became the first step of the protocol, plus one check right before opening: read the new commits on the same files.</p>
-        <details class="more"><summary>And what silence taught</summary>
+        <h3>And what silence taught</h3>
         <p>Silence measured too, in a study taken at 203 merges: 83% had come within 3 days and 98% within 7, and silent pull requests looked like merged ones in size and linked issues. Test-only changes were twice as common among the silent ones (12% against 6%). The project matters more than the polish, so I now choose projects by how many outside changes they merged in the last month.</p>
-        </details>
       </div>
+      </details>
     </div>
   </div>
 </section>
@@ -262,6 +277,10 @@
       </div>
 
             <p class="keyfig"><span class="kf-n"><!--g:decided_pct-->96%<!--/g:decided_pct--></span><span class="kf-t">of decided pull requests merged: <!--g:merged-->609<!--/g:merged--> across <!--g:merged_projects-->160<!--/g:merged_projects--> projects, median <!--g:median_hours-->9.4<!--/g:median_hours--> hours to merge</span></p>
+      <div class="figs">
+        <figure class="fig"><figcaption>Opened and merged so far, by day</figcaption><!--g:growth_chart--><svg class="chart" viewBox="0 0 480 250" role="img" aria-label="Pull requests opened and merged, cumulative by day from 10 December to 31 December 2026: 934 opened, 609 merged."><line class="grid" x1="40" x2="388" y1="220.0" y2="220.0"/><text class="tick" x="32" y="224.0" text-anchor="end">0</text><line class="grid" x1="40" x2="388" y1="168.5" y2="168.5"/><text class="tick" x="32" y="172.5" text-anchor="end">250</text><line class="grid" x1="40" x2="388" y1="117.0" y2="117.0"/><text class="tick" x="32" y="121.0" text-anchor="end">500</text><line class="grid" x1="40" x2="388" y1="65.5" y2="65.5"/><text class="tick" x="32" y="69.5" text-anchor="end">750</text><line class="grid" x1="40" x2="388" y1="14.0" y2="14.0"/><text class="tick" x="32" y="18.0" text-anchor="end">1000</text><polyline class="opened" points="40.0,211.3 56.6,197.1 73.1,194.9 89.7,194.9 106.3,194.9 122.9,183.3 139.4,172.8 156.0,169.1 172.6,158.2 189.1,152.8 205.7,152.4 222.3,152.4 238.9,143.2 255.4,125.4 272.0,110.6 288.6,99.1 305.1,83.8 321.7,67.8 338.3,56.4 354.9,41.6 371.4,33.0 388.0,27.6"/><text class="end opened" x="396.0" y="31.6">934 opened</text><polygon class="area" points="40.0,220.0 40.0,219.4 56.6,218.6 73.1,217.5 89.7,217.3 106.3,217.3 122.9,215.9 139.4,212.8 156.0,209.7 172.6,203.5 189.1,199.8 205.7,198.2 222.3,196.3 238.9,193.0 255.4,178.0 272.0,165.8 288.6,155.9 305.1,147.5 321.7,132.4 338.3,119.9 354.9,109.6 371.4,99.9 388.0,94.5 388.0,220.0"/><polyline class="merged" points="40.0,219.4 56.6,218.6 73.1,217.5 89.7,217.3 106.3,217.3 122.9,215.9 139.4,212.8 156.0,209.7 172.6,203.5 189.1,199.8 205.7,198.2 222.3,196.3 238.9,193.0 255.4,178.0 272.0,165.8 288.6,155.9 305.1,147.5 321.7,132.4 338.3,119.9 354.9,109.6 371.4,99.9 388.0,94.5"/><text class="end merged" x="396.0" y="98.5">609 merged</text><text class="tick" x="40" y="242">10 Dec</text><text class="tick" x="388" y="242" text-anchor="end">31 Dec</text></svg><!--/g:growth_chart--></figure>
+        <figure class="fig"><figcaption>Merged, by what was wrong</figcaption><!--g:theme_chart--><svg class="chart" viewBox="0 0 480 256" role="img" aria-label="Merged pull requests by theme: revenue lifecycle 114; eval harnesses 112; money arithmetic 107; AI-judge output 65; product 49; quant and statistics 47; dates and time zones 45; payment files and data contracts 34; AI assistants in finance/CRM apps 24; report tests 12."><text class="cat" x="216" y="19.5" text-anchor="end">Revenue lifecycle</text><rect class="bar" x="226" y="8" width="216.0" height="15"/><text class="val" x="448.0" y="19.5">114</text><text class="cat" x="216" y="44.5" text-anchor="end">Eval harnesses</text><rect class="bar" x="226" y="33" width="212.2" height="15"/><text class="val" x="444.2" y="44.5">112</text><text class="cat" x="216" y="69.5" text-anchor="end">Money arithmetic</text><rect class="bar" x="226" y="58" width="202.7" height="15"/><text class="val" x="434.7" y="69.5">107</text><text class="cat" x="216" y="94.5" text-anchor="end">AI-judge output</text><rect class="bar" x="226" y="83" width="123.2" height="15"/><text class="val" x="355.2" y="94.5">65</text><text class="cat" x="216" y="119.5" text-anchor="end">Product</text><rect class="bar" x="226" y="108" width="92.8" height="15"/><text class="val" x="324.8" y="119.5">49</text><text class="cat" x="216" y="144.5" text-anchor="end">Quant and statistics</text><rect class="bar" x="226" y="133" width="89.1" height="15"/><text class="val" x="321.1" y="144.5">47</text><text class="cat" x="216" y="169.5" text-anchor="end">Dates and time zones</text><rect class="bar" x="226" y="158" width="85.3" height="15"/><text class="val" x="317.3" y="169.5">45</text><text class="cat" x="216" y="194.5" text-anchor="end">Payment files and data contracts</text><rect class="bar" x="226" y="183" width="64.4" height="15"/><text class="val" x="296.4" y="194.5">34</text><text class="cat" x="216" y="219.5" text-anchor="end">AI assistants in finance/CRM apps</text><rect class="bar" x="226" y="208" width="45.5" height="15"/><text class="val" x="277.5" y="219.5">24</text><text class="cat" x="216" y="244.5" text-anchor="end">Report tests</text><rect class="bar" x="226" y="233" width="22.7" height="15"/><text class="val" x="254.7" y="244.5">12</text></svg><!--/g:theme_chart--></figure>
+      </div>
       <details class="more">
         <summary>Read workpaper A in full: the gate, the procedure, the rules applied, the record</summary>
       <h3>The gate: before any code</h3>

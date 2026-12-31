@@ -52,3 +52,14 @@
     if (el) io.observe(el);
   });
 })();
+
+// 3. A link to an experiment card opens the folded list it sits in.
+(function () {
+  function open() {
+    var el = location.hash && document.getElementById(location.hash.slice(1));
+    for (var p = el; p; p = p.parentElement) if (p.tagName === "DETAILS") p.open = true;
+    if (el) el.scrollIntoView();
+  }
+  window.addEventListener("hashchange", open);
+  if (location.hash) open();
+})();

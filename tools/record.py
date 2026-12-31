@@ -234,7 +234,20 @@ def figures(record, data):
         "money_prs": sum(len(keys) for _, keys in rows[3:6]),
         "modes": len(data["judge_modes"]),
         "judge_projects": len(judge_projects),
+        "by_day": by_day(everything, record["merged"], first, asof),
     }
+
+
+def by_day(everything, merged, first, last):
+    """[(date, opened so far, merged so far)] for each New York day from the first PR to the last event."""
+    from datetime import timedelta
+    opened = sorted(day(when(r["created"])) for r in everything)
+    done = sorted(day(when(r["merged"])) for r in merged)
+    out, d = [], first
+    while d <= last:
+        out.append((d, sum(x <= d for x in opened), sum(x <= d for x in done)))
+        d += timedelta(days=1)
+    return out
 
 
 # ---------- index.html ----------
@@ -249,6 +262,61 @@ def link(key, labels):
 def block(lines, indent):
     """Inner text of a block marker: each line on its own row, closing marker back at the parent's indent."""
     return "".join(f"\n{indent}  {line}" for line in lines) + f"\n{indent}"
+
+
+def nice_step(top, lines=4):
+    raw = top / lines
+    for step in (1, 2, 5, 10, 20, 25, 50, 100, 200, 250, 500, 1000):
+        if step >= raw:
+            return step
+    return 1000 * round(raw / 1000 + 0.5)
+
+
+def growth_chart(f):
+    """Opened and merged so far, by day: an inline SVG the page styles, with the numbers in its label."""
+    days = f["by_day"]
+    w, h, l, r, t, b = 480, 250, 40, 92, 14, 30
+    top = max(o for _, o, _ in days)
+    step = nice_step(top)
+    ymax = step * -(-top // step)
+    x = lambda i: l + (w - l - r) * (i / max(len(days) - 1, 1))
+    y = lambda v: t + (h - t - b) * (1 - v / ymax)
+    parts = []
+    for v in range(0, ymax + 1, step):
+        parts.append(f'<line class="grid" x1="{l}" x2="{w - r}" y1="{y(v):.1f}" y2="{y(v):.1f}"/>'
+                     f'<text class="tick" x="{l - 8}" y="{y(v) + 4:.1f}" text-anchor="end">{v}</text>')
+    for series, cls in ((1, "opened"), (2, "merged")):
+        pts = " ".join(f"{x(i):.1f},{y(d[series]):.1f}" for i, d in enumerate(days))
+        if cls == "merged":
+            parts.append(f'<polygon class="area" points="{x(0):.1f},{y(0):.1f} {pts} {x(len(days) - 1):.1f},{y(0):.1f}"/>')
+        parts.append(f'<polyline class="{cls}" points="{pts}"/>')
+        end = days[-1][series]
+        parts.append(f'<text class="end {cls}" x="{x(len(days) - 1) + 8:.1f}" y="{y(end) + 4:.1f}">{end} {cls}</text>')
+    first, last = days[0][0], days[-1][0]
+    parts.append(f'<text class="tick" x="{l}" y="{h - 8}">{first.day} {first:%b}</text>'
+                 f'<text class="tick" x="{w - r}" y="{h - 8}" text-anchor="end">{last.day} {last:%b}</text>')
+    label = (f"Pull requests opened and merged, cumulative by day from {first.day} {first:%B} to {last.day} {last:%B} {last.year}: "
+             f"{days[-1][1]} opened, {days[-1][2]} merged.")
+    return (f'<svg class="chart" viewBox="0 0 {w} {h}" role="img" aria-label="{label}">'
+            + "".join(parts) + "</svg>")
+
+
+def theme_chart(f):
+    """Merged pull requests by theme, largest first."""
+    rows = sorted(((t["short"], len(k)) for t, k in f["theme_rows"]), key=lambda r: -r[1])
+    w, rh, l, r = 480, 25, 226, 38
+    h = rh * len(rows) + 6
+    top = max(n for _, n in rows)
+    parts = []
+    for i, (name, n) in enumerate(rows):
+        yy = 3 + i * rh
+        bw = (w - l - r) * n / top
+        label = name[0].upper() + name[1:]
+        parts.append(f'<text class="cat" x="{l - 10}" y="{yy + rh / 2 + 4:.1f}" text-anchor="end">{html.escape(label)}</text>'
+                     f'<rect class="bar" x="{l}" y="{yy + 5}" width="{bw:.1f}" height="{rh - 10}"/>'
+                     f'<text class="val" x="{l + bw + 6:.1f}" y="{yy + rh / 2 + 4:.1f}">{n}</text>')
+    label = "Merged pull requests by theme: " + "; ".join(f"{n} {c}" for n, c in rows) + "."
+    return f'<svg class="chart" viewBox="0 0 {w} {h}" role="img" aria-label="{html.escape(label)}">' + "".join(parts) + "</svg>"
 
 
 def html_values(f, data):
@@ -275,7 +343,7 @@ def html_values(f, data):
     filters += [f'<button type="button" data-stage="{s["id"]}" aria-pressed="false">{s["name"]}<span class="c">'
                 f'{sum(m["stage"] == s["id"] for m in data["judge_modes"])}</span></button>' for s in data["stages"]]
     plain = {k: str(v) for k, v in f.items() if isinstance(v, (int, str))}
-    return {**plain, "a1_rows": block(a1, " " * 10), "a2_rows": block(a2, " " * 10), "b1_rows": block(b1, " " * 10),
+    return {**plain, "growth_chart": growth_chart(f), "theme_chart": theme_chart(f), "a1_rows": block(a1, " " * 10), "a2_rows": block(a2, " " * 10), "b1_rows": block(b1, " " * 10),
             "b1_filters": block(filters, " " * 6)}
 
 
