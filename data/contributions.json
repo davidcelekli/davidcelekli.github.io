@@ -2409,6 +2409,10 @@
   "splunk/token-meter#194": {
    "theme": "M",
    "kind": "fix"
+  },
+  "langchain-ai/langchain-azure#1541": {
+   "theme": "J",
+   "kind": "fix"
   }
  },
  "stages": [
