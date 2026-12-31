@@ -2429,6 +2429,22 @@
   "gotempsh/temps#2800": {
    "theme": "R",
    "kind": "fix"
+  },
+  "tradermonty/claude-trading-skills#1354": {
+   "theme": "Q",
+   "kind": "feature"
+  },
+  "rowboatlabs/rowboat#1945": {
+   "theme": "D",
+   "kind": "fix"
+  },
+  "davidjurgens/potato#222": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "thedotmack/claude-mem#8621": {
+   "theme": "M",
+   "kind": "fix"
   }
  },
  "stages": [
