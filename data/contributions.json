@@ -2401,6 +2401,14 @@
   "Mintplex-Labs/anything-llm#8084": {
    "theme": "X",
    "kind": "fix"
+  },
+  "Canner/WrenAI#2968": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "splunk/token-meter#194": {
+   "theme": "M",
+   "kind": "fix"
   }
  },
  "stages": [
