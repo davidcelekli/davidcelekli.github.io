@@ -2605,6 +2605,22 @@
   "radzenhq/radzen-blazor#2958": {
    "theme": "M",
    "kind": "fix"
+  },
+  "ahaan-shah/opentern#177": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "google-deepmind/gbench#286": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "btsouth/toolport#1574": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "warmbly/warmbly#1645": {
+   "theme": "X",
+   "kind": "fix"
   }
  },
  "stages": [
