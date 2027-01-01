@@ -2593,6 +2593,10 @@
   "llmmanorg/llmman#1416": {
    "theme": "D",
    "kind": "feature"
+  },
+  "algorithmicsuperintelligence/optillm#387": {
+   "theme": "J",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -2689,7 +2693,8 @@
     "MigoXLab/dingo#587",
     "Ade-Adeleke/judge-checker#90",
     "algorithmicsuperintelligence/optillm#380",
-    "MemTensor/OmniMemEval#55"
+    "MemTensor/OmniMemEval#55",
+    "algorithmicsuperintelligence/optillm#387"
    ],
    "open": [
     "Agenta-AI/agenta#9011"
