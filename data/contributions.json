@@ -2637,6 +2637,26 @@
   "d-kavinraja/revora#146": {
    "theme": "M",
    "kind": "feature"
+  },
+  "IamRamgarhia/Free-GST-Billing-Software#352": {
+   "theme": "P",
+   "kind": "fix"
+  },
+  "OpnForm/OpnForm#1623": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "algorithmicsuperintelligence/optillm#388": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "algorithmicsuperintelligence/optillm#389": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "shopperlabs/shopper#860": {
+   "theme": "D",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -2734,7 +2754,8 @@
     "Ade-Adeleke/judge-checker#90",
     "algorithmicsuperintelligence/optillm#380",
     "MemTensor/OmniMemEval#55",
-    "algorithmicsuperintelligence/optillm#387"
+    "algorithmicsuperintelligence/optillm#387",
+    "algorithmicsuperintelligence/optillm#389"
    ],
    "open": [
     "Agenta-AI/agenta#9011"
