@@ -2621,6 +2621,10 @@
   "warmbly/warmbly#1645": {
    "theme": "X",
    "kind": "fix"
+  },
+  "shopperlabs/shopper#857": {
+   "theme": "D",
+   "kind": "fix"
   }
  },
  "stages": [
