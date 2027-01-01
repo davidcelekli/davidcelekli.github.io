@@ -2657,6 +2657,34 @@
   "shopperlabs/shopper#860": {
    "theme": "D",
    "kind": "fix"
+  },
+  "openqodex/openqodex#659": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "igerber/diff-diff#1470": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "Dolibarr/dolibarr#45059": {
+   "theme": "M",
+   "kind": "fix"
+  },
+  "mikekeith52/scalecast#290": {
+   "theme": "Q",
+   "kind": "fix"
+  },
+  "davidjurgens/potato#223": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "davidjurgens/potato#224": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "DRYTRIX/TimeTracker#1193": {
+   "theme": "R",
+   "kind": "fix"
   }
  },
  "stages": [
