@@ -2585,6 +2585,10 @@
   "rasonyang/ai-native-callcenter#1242": {
    "theme": "R",
    "kind": "fix"
+  },
+  "GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK#1290": {
+   "theme": "E",
+   "kind": "fix"
   }
  },
  "stages": [
