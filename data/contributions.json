@@ -2561,6 +2561,22 @@
   "cheaper-inference/OmniRoute#25157": {
    "theme": "E",
    "kind": "fix"
+  },
+  "google-deepmind/gbench#239": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "google-deepmind/gbench#281": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "rasonyang/ai-native-callcenter#1238": {
+   "theme": "R",
+   "kind": "feature"
+  },
+  "rasonyang/ai-native-callcenter#1239": {
+   "theme": "D",
+   "kind": "fix"
   }
  },
  "stages": [
