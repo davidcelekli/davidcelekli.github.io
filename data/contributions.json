@@ -2549,6 +2549,18 @@
   "genspark-ai/genoffice#3551": {
    "theme": "M",
    "kind": "fix"
+  },
+  "GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK#1227": {
+   "theme": "E",
+   "kind": "feature"
+  },
+  "xiufengsun/TokenTracker#1417": {
+   "theme": "E",
+   "kind": "fix"
+  },
+  "cheaper-inference/OmniRoute#25157": {
+   "theme": "E",
+   "kind": "fix"
   }
  },
  "stages": [
