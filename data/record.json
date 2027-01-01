@@ -941,7 +941,8 @@
   {"pr": "wealthfolio/wealthfolio#3283", "created": "2027-01-01T10:48:44Z"},
   {"pr": "woocommerce/woocommerce#72623", "created": "2026-12-23T22:42:16Z"},
   {"pr": "wshobson/agents#964", "created": "2026-12-24T17:29:28Z"},
-  {"pr": "wshobson/agents#973", "created": "2026-12-27T07:40:01Z"}
+  {"pr": "wshobson/agents#973", "created": "2026-12-27T07:40:01Z"},
+  {"pr": "yagobski/agentleak#212", "created": "2027-01-01T11:56:42Z"}
  ],
  "closed": [
   {"pr": "akaunting/akaunting#3467", "created": "2026-12-11T06:32:28Z", "closed": "2026-12-16T13:26:18Z"},
