@@ -2589,6 +2589,10 @@
   "GoogleCloudPlatform/BigQuery-Agent-Analytics-SDK#1290": {
    "theme": "E",
    "kind": "fix"
+  },
+  "llmmanorg/llmman#1416": {
+   "theme": "D",
+   "kind": "feature"
   }
  },
  "stages": [
