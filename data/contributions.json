@@ -2685,6 +2685,14 @@
   "DRYTRIX/TimeTracker#1193": {
    "theme": "R",
    "kind": "fix"
+  },
+  "MervinPraison/PraisonAI#9116": {
+   "theme": "J",
+   "kind": "fix"
+  },
+  "QWED-AI/qwed-verification#894": {
+   "theme": "E",
+   "kind": "fix"
   }
  },
  "stages": [
@@ -2783,7 +2791,8 @@
     "algorithmicsuperintelligence/optillm#380",
     "MemTensor/OmniMemEval#55",
     "algorithmicsuperintelligence/optillm#387",
-    "algorithmicsuperintelligence/optillm#389"
+    "algorithmicsuperintelligence/optillm#389",
+    "MervinPraison/PraisonAI#9116"
    ],
    "open": [
     "Agenta-AI/agenta#9011"
@@ -2947,6 +2956,7 @@
   "moshood-adekunjo/judge-checker": "judge-checker",
   "MemTensor/OmniMemEval": "OmniMemEval",
   "zhayujie/CowAgent": "CowAgent",
-  "algorithmicsuperintelligence/optillm": "optillm"
+  "algorithmicsuperintelligence/optillm": "optillm",
+  "MervinPraison/PraisonAI": "PraisonAI"
  }
 }
