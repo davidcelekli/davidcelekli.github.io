@@ -702,11 +702,11 @@
    "theme": "E",
    "kind": "test"
   },
-  "Ade-Adeleke/judge-checker#49": {
+  "moshood-adekunjo/judge-checker#49": {
    "theme": "E",
    "kind": "feature"
   },
-  "Ade-Adeleke/judge-checker#50": {
+  "moshood-adekunjo/judge-checker#50": {
    "theme": "J",
    "kind": "fix"
   },
@@ -762,7 +762,7 @@
    "theme": "R",
    "kind": "fix"
   },
-  "Ade-Adeleke/judge-checker#51": {
+  "moshood-adekunjo/judge-checker#51": {
    "theme": "E",
    "kind": "feature"
   },
@@ -822,11 +822,11 @@
    "theme": "P",
    "kind": "feature"
   },
-  "Ade-Adeleke/judge-checker#52": {
+  "moshood-adekunjo/judge-checker#52": {
    "theme": "E",
    "kind": "feature"
   },
-  "Ade-Adeleke/judge-checker#53": {
+  "moshood-adekunjo/judge-checker#53": {
    "theme": "E",
    "kind": "feature"
   },
@@ -878,7 +878,7 @@
    "theme": "P",
    "kind": "feature"
   },
-  "Ade-Adeleke/judge-checker#55": {
+  "moshood-adekunjo/judge-checker#55": {
    "theme": "E",
    "kind": "feature"
   },
@@ -970,7 +970,7 @@
    "theme": "J",
    "kind": "fix"
   },
-  "Ade-Adeleke/judge-checker#66": {
+  "moshood-adekunjo/judge-checker#66": {
    "theme": "E",
    "kind": "feature"
   },
@@ -1658,7 +1658,7 @@
    "theme": "M",
    "kind": "fix"
   },
-  "Ade-Adeleke/judge-checker#82": {
+  "moshood-adekunjo/judge-checker#82": {
    "theme": "E",
    "kind": "fix"
   },
@@ -1722,7 +1722,7 @@
    "theme": "M",
    "kind": "fix"
   },
-  "Ade-Adeleke/judge-checker#85": {
+  "moshood-adekunjo/judge-checker#85": {
    "theme": "J",
    "kind": "fix"
   },
@@ -1774,7 +1774,7 @@
    "theme": "M",
    "kind": "fix"
   },
-  "Ade-Adeleke/judge-checker#88": {
+  "moshood-adekunjo/judge-checker#88": {
    "theme": "J",
    "kind": "fix"
   },
@@ -1854,7 +1854,7 @@
    "theme": "M",
    "kind": "fix"
   },
-  "Ade-Adeleke/judge-checker#90": {
+  "moshood-adekunjo/judge-checker#90": {
    "theme": "J",
    "kind": "fix"
   },
@@ -2777,9 +2777,9 @@
     "google-deepmind/gbench#136",
     "MigoXLab/dingo#575",
     "MigoXLab/dingo#585",
-    "Ade-Adeleke/judge-checker#88",
+    "moshood-adekunjo/judge-checker#88",
     "MigoXLab/dingo#587",
-    "Ade-Adeleke/judge-checker#90",
+    "moshood-adekunjo/judge-checker#90",
     "algorithmicsuperintelligence/optillm#380",
     "MemTensor/OmniMemEval#55",
     "algorithmicsuperintelligence/optillm#387",
@@ -2944,7 +2944,7 @@
   "google-deepmind/gbench": "gbench",
   "SeraphimSerapis/tool-eval-bench": "tool-eval-bench",
   "davidjurgens/potato": "potato",
-  "Ade-Adeleke/judge-checker": "judge-checker",
+  "moshood-adekunjo/judge-checker": "judge-checker",
   "MemTensor/OmniMemEval": "OmniMemEval",
   "zhayujie/CowAgent": "CowAgent",
   "algorithmicsuperintelligence/optillm": "optillm"
